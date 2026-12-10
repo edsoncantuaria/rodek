@@ -50,7 +50,10 @@ test('register, dispatch, deliver with the code and keep the receipt', async ({
   await page.getByRole('button', { name: 'Concluir' }).click();
 
   await page.getByRole('button', { name: 'Atribuir entregador' }).click();
-  await page.locator('.modal').getByRole('button', { name: /^Atribuir/ }).click();
+  await page
+    .locator('.modal')
+    .getByRole('button', { name: /^Atribuir/ })
+    .click();
   await expect(page.locator('#inspetor')).toContainText('Coletando');
 
   await app.locator('#refresh').click();

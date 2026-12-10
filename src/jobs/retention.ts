@@ -18,7 +18,10 @@ export const NO_POSITION = { lastLat: null, lastLng: null, lastSeenAt: null } as
 export async function purge(db: AppDb, days: number, now: number): Promise<void> {
   await db.batch([
     db.delete(positions).where(lt(positions.at, now - days * DAY)),
-    db.update(couriers).set(NO_POSITION).where(lt(couriers.lastSeenAt, now - days * DAY)),
+    db
+      .update(couriers)
+      .set(NO_POSITION)
+      .where(lt(couriers.lastSeenAt, now - days * DAY)),
     db.delete(sessions).where(lt(sessions.expiresAt, now)),
     db.delete(passwordResets).where(lt(passwordResets.expiresAt, now)),
     db.delete(rateLimits).where(lt(rateLimits.windowStart, now - DAY)),

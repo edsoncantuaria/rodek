@@ -61,7 +61,10 @@ async function flow(browser, frames) {
   await frame();
   await page.getByRole('button', { name: 'Assign courier' }).click();
   await frame();
-  await page.locator('.modal').getByRole('button', { name: /^Assign/ }).click();
+  await page
+    .locator('.modal')
+    .getByRole('button', { name: /^Assign/ })
+    .click();
   await frame();
   await page.locator('#lista .pedido', { hasText: 'R-2041' }).click();
   await frame();

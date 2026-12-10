@@ -9,3 +9,4 @@ docs/assets
 playwright-report
 test-results
 package-lock.json
+apps
