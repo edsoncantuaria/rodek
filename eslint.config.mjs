@@ -13,6 +13,7 @@ export default tseslint.config(
       'playwright-report/**',
       'test-results/**',
       'migrations/**',
+      'public/vendor/**',
     ],
   },
   js.configs.recommended,
@@ -26,6 +27,11 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'no-console': ['error', { allow: ['warn', 'error'] }],
     },
+  },
+  {
+    // Callbacks of page.evaluate run inside the browser.
+    files: ['scripts/**/*.mjs', 'e2e/**/*.ts'],
+    languageOptions: { globals: { ...globals.browser } },
   },
   {
     files: ['public/js/**/*.js'],

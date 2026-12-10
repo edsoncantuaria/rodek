@@ -20,11 +20,14 @@
     "build": "wrangler deploy --dry-run --outdir dist",
     "screenshots": "node scripts/screenshots.mjs",
     "mail-relay": "node scripts/mail-relay.mjs",
-    "e2e:prepare": "rm -rf .wrangler/e2e && wrangler d1 migrations apply ronda-db --local --persist-to .wrangler/e2e && RONDA_PERSIST_TO=\"$PWD/.wrangler/e2e/v3\" tsx scripts/seed-demo.ts"
+    "e2e:prepare": "node scripts/vendor.mjs && rm -rf .wrangler/e2e && wrangler d1 migrations apply ronda-db --local --persist-to .wrangler/e2e && RONDA_PERSIST_TO=\"$PWD/.wrangler/e2e/v3\" tsx scripts/seed-demo.ts",
+    "postinstall": "node scripts/vendor.mjs",
+    "predev": "node scripts/vendor.mjs"
   },
   "dependencies": {
     "drizzle-orm": "^0.44.0",
     "hono": "^4.8.0",
+    "maplibre-gl": "^5.24.1",
     "zod": "^3.25.0"
   },
   "devDependencies": {
