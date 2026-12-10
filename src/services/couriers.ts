@@ -33,17 +33,15 @@ export async function createCourier(
 ): Promise<{ id: string; invite: string }> {
   const id = newId();
   const { invite, fields } = await inviteFields(now);
-  await db
-    .insert(couriers)
-    .values({
-      id,
-      businessId,
-      name: input.name,
-      phone: input.phone,
-      vehicle: input.vehicle,
-      createdAt: now,
-      ...fields,
-    });
+  await db.insert(couriers).values({
+    id,
+    businessId,
+    name: input.name,
+    phone: input.phone,
+    vehicle: input.vehicle,
+    createdAt: now,
+    ...fields,
+  });
   return { id, invite };
 }
 

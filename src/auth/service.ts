@@ -34,14 +34,12 @@ export type RegisterInput = z.infer<typeof registerInput>;
 
 async function startSession(db: AppDb, userId: string, now: number): Promise<string> {
   const token = randomToken();
-  await db
-    .insert(sessions)
-    .values({
-      tokenHash: await sha256Hex(token),
-      userId,
-      expiresAt: now + SESSION_TTL,
-      createdAt: now,
-    });
+  await db.insert(sessions).values({
+    tokenHash: await sha256Hex(token),
+    userId,
+    expiresAt: now + SESSION_TTL,
+    createdAt: now,
+  });
   return token;
 }
 

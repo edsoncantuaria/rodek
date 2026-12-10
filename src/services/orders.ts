@@ -29,16 +29,14 @@ export async function recordEvent(
   at: number,
   extra: { courierId?: string | null; detail?: string } = {},
 ): Promise<void> {
-  await db
-    .insert(orderEvents)
-    .values({
-      id: newId(),
-      orderId,
-      type,
-      at,
-      courierId: extra.courierId ?? null,
-      detail: extra.detail ?? '',
-    });
+  await db.insert(orderEvents).values({
+    id: newId(),
+    orderId,
+    type,
+    at,
+    courierId: extra.courierId ?? null,
+    detail: extra.detail ?? '',
+  });
 }
 
 export async function findOrder(

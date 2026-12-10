@@ -117,15 +117,13 @@ async function insertOrder(ctx: Ctx, d: DemoOrder, number: number): Promise<void
   ];
   for (const [type, at] of events) {
     if (at !== null)
-      await ctx.db
-        .insert(orderEvents)
-        .values({
-          id: newId(),
-          orderId: id,
-          type,
-          at,
-          courierId: type === 'created' ? null : courierId,
-        });
+      await ctx.db.insert(orderEvents).values({
+        id: newId(),
+        orderId: id,
+        type,
+        at,
+        courierId: type === 'created' ? null : courierId,
+      });
   }
   if (courierId && d.state === 'assigned')
     await ctx.db
@@ -183,14 +181,12 @@ export async function seedDemo(
     .get();
   if (existing) return { email: DEMO_EMAIL, password: DEMO_PASSWORD };
   const businessId = newId();
-  await db
-    .insert(businesses)
-    .values({
-      id: businessId,
-      name: 'Rota Horizonte Entregas',
-      nextOrderNumber: 2048,
-      createdAt: now - 20 * DAY,
-    });
+  await db.insert(businesses).values({
+    id: businessId,
+    name: 'Rota Horizonte Entregas',
+    nextOrderNumber: 2048,
+    createdAt: now - 20 * DAY,
+  });
   await db.insert(users).values({
     id: newId(),
     businessId,
