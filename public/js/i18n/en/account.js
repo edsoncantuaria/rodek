@@ -44,4 +44,14 @@ export default {
   'auth.strength4': 'Strong.',
   'auth.logout': 'Sign out',
   'auth.note': 'Each operation sees only its own data.',
+  'account.export': 'Export my data',
+  'account.exported': 'File ronda-export.json generated.',
+  'account.delete': 'Delete account',
+  'account.deleteTitle': 'Delete the account?',
+  'account.deleteText':
+    'Orders, receipts, routes, team and access for this operation are erased for good. This cannot be undone. Export first if you need to keep them.',
+  'account.deleteKeep': 'Keep account',
+  'account.deleteConfirm': 'Delete everything',
+  'account.passwordNeeded': 'Type your password to confirm.',
+  'account.wrongPassword': 'Wrong password.',
 };

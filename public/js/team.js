@@ -76,7 +76,7 @@ function renderDetail() {
   if (!c) return void (box.innerHTML = '');
   const o = activeOrder(c.id);
   box.innerHTML = `${detailHeader(t('order.courier'), c.name, `<span class="menu-wrap"><button class="btn btn--icone" id="menu-eq" type="button" aria-label="${t('team.moreActions')}">${icon('menu')}</button></span>`)}
-    <div class="inspetor__corpo">
+    <div class="inspetor__corpo" tabindex="0" role="group" aria-label="${t('team.detail')}">
       <div class="entregador-card"><div class="avatar" aria-hidden="true">${esc(c.firstName[0])}</div><div><b>${esc(c.name)}</b>
         <div class="meta"><span>${t(`vehicle.${c.vehicle}`)}</span><span class="num">${esc(formatPhone(c.phone))}</span></div><div style="margin-top:6px">${stateHtml(c)}</div></div></div>
       <div class="bloco"><span class="rotulo">${t('team.signal')}</span><dl class="dados"><div><dt>${t('team.battery')}</dt><dd class="num">${c.battery ?? '—'}${c.battery !== null ? '%' : ''}</dd></div>
@@ -231,6 +231,7 @@ async function start() {
     q = e.target.value.trim();
     renderList();
   });
+  $('#convidar').disabled = false;
   $('#convidar').addEventListener('click', inviteForm);
   await load();
   connectLive({

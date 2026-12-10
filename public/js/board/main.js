@@ -1,5 +1,5 @@
 /* Dispatch board: loads the queue, listens to the live socket, wires the three panels and the map. */
-import { get, post } from '../api.js';
+import { get } from '../api.js';
 import { loadCity } from '../city.js';
 import { LANGS, lang, setLang, t } from '../i18n.js';
 import { connectLive } from '../live.js';
@@ -7,6 +7,7 @@ import { createMap } from '../live-map.js';
 import { pinIcon } from '../pins.js';
 import { boot, icon, menu, toast } from '../ui.js';
 import { progressOf } from '../geo.js';
+import { accountItems } from './account.js';
 import { assign, cancelOrder, newOrder } from './actions.js';
 import { renderInspector, tickPing } from './inspector.js';
 import { renderQueue, skeleton } from './list.js';
@@ -158,16 +159,10 @@ function wire(map) {
       action: () => setLang(code),
     })),
     '-',
-    {
-      label: t('auth.logout'),
-      icon: 'sair',
-      action: async () => {
-        await post('/api/auth/logout');
-        location.href = '/';
-      },
-    },
+    ...accountItems(),
   ]);
 
+  $('#novo').disabled = false;
   $('#novo').addEventListener('click', () =>
     newOrder((id) => refresh({ fresh: true, newId: id }).then(() => select(id, false))),
   );

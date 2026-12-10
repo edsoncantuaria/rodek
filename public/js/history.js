@@ -66,7 +66,7 @@ function renderDetail() {
     ? `<div class="recebedor"><span class="micro">${t('receipt.orderNote')}</span><b>${esc(o.note)}</b></div>`
     : '';
   box.innerHTML = `${detailHeader(t('history.receipt'), o.label, `<span class="status status--ok"><i></i>${t('status.delivered')}</span>`)}
-    <div class="inspetor__corpo">
+    <div class="inspetor__corpo" tabindex="0" role="group" aria-label="${t('history.receipt')}">
       <div class="bloco"><span class="rotulo">${t('receipt.deliveredAt')}</span><p class="comprovante-hora num">${clock(o.deliveredAt)}</p><p class="bloco__sec">${longDay(o.deliveredAt)}</p></div>
       <div class="bloco"><span class="rotulo">${t('order.customer')}</span><p class="bloco__valor">${esc(o.customer)}</p><p class="bloco__sec">${esc(o.address)}, ${esc(o.regionName)}</p>
         <p class="micro num">${esc(formatPhone(o.customerPhone))}</p></div>

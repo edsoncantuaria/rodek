@@ -24,6 +24,13 @@ function pinElement(kind, letter, scale) {
   return { node, offset: [x * scale, y * scale] };
 }
 
+/** The map is one labelled image: MapLibre marks every marker as a button, which they are not. */
+function decorative(node) {
+  node.removeAttribute('role');
+  node.removeAttribute('tabindex');
+  node.setAttribute('aria-hidden', 'true');
+}
+
 export function createMap(container, city, label) {
   const maplibre = window.maplibregl;
   const view = cameraFor(city);
@@ -55,9 +62,13 @@ export function createMap(container, city, label) {
   for (const l of cityShapes(city).labels) {
     const node = element(`mp-rotulo ${l.cls}`);
     node.textContent = l.text;
-    new maplibre.Marker({ element: node, rotation: l.rot, rotationAlignment: 'map' })
-      .setLngLat(view.lngLat([l.x, l.y]))
-      .addTo(gl);
+    const marker = new maplibre.Marker({
+      element: node,
+      rotation: l.rot,
+      rotationAlignment: 'map',
+    });
+    marker.setLngLat(view.lngLat([l.x, l.y])).addTo(gl);
+    decorative(node);
   }
 
   const routes = new Map();
@@ -101,6 +112,7 @@ export function createMap(container, city, label) {
       const marker = new maplibre.Marker({ element: node, anchor: 'top-left', offset })
         .setLngLat(view.lngLat([x, y]))
         .addTo(gl);
+      decorative(node);
       pins.set(id, marker);
     },
     move(id, x, y) {

@@ -44,4 +44,14 @@ export default {
   'auth.strength4': 'Forte.',
   'auth.logout': 'Sair da conta',
   'auth.note': 'Cada operação enxerga só os próprios dados.',
+  'account.export': 'Exportar meus dados',
+  'account.exported': 'Arquivo ronda-export.json gerado.',
+  'account.delete': 'Apagar conta',
+  'account.deleteTitle': 'Apagar a conta?',
+  'account.deleteText':
+    'Pedidos, comprovantes, trajetos, equipe e acessos desta operação são apagados de vez. Não há como desfazer. Exporte antes se precisar guardar.',
+  'account.deleteKeep': 'Manter conta',
+  'account.deleteConfirm': 'Apagar tudo',
+  'account.passwordNeeded': 'Digite a senha para confirmar.',
+  'account.wrongPassword': 'Senha incorreta.',
 };

@@ -50,5 +50,10 @@ function frame(points) {
   const top = notice.hidden
     ? topBar
     : Math.max(topBar, notice.getBoundingClientRect().bottom - app.top);
-  A.map.camera(bbox(points, 110), { e: 8, d: 8, t: top + 64, b: app.bottom - sheet.top + 12 }, 1.6, 0.45);
+  A.map.camera(
+    bbox(points, 110),
+    { e: 8, d: 8, t: top + 64, b: app.bottom - sheet.top + 12 },
+    1.6,
+    0.45,
+  );
 }

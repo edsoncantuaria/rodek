@@ -45,4 +45,14 @@ export default {
   'auth.strength4': 'Fuerte.',
   'auth.logout': 'Cerrar sesión',
   'auth.note': 'Cada operación ve solo sus propios datos.',
+  'account.export': 'Exportar mis datos',
+  'account.exported': 'Archivo ronda-export.json generado.',
+  'account.delete': 'Eliminar cuenta',
+  'account.deleteTitle': '¿Eliminar la cuenta?',
+  'account.deleteText':
+    'Pedidos, comprobantes, trayectos, equipo y accesos de esta operación se borran para siempre. No se puede deshacer. Exporta antes si necesitas guardarlos.',
+  'account.deleteKeep': 'Mantener cuenta',
+  'account.deleteConfirm': 'Borrar todo',
+  'account.passwordNeeded': 'Escribe la contraseña para confirmar.',
+  'account.wrongPassword': 'Contraseña incorrecta.',
 };

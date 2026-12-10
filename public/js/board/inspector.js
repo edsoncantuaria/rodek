@@ -84,7 +84,7 @@ export function renderInspector() {
   box.innerHTML = `<div class="inspetor__topo"><button class="btn btn--icone inspetor__voltar" type="button" id="voltar" aria-label="${t('order.backToQueue')}">${icon('voltar')}</button>
     <div class="t"><span class="rotulo num">${t('order.order')}</span><h2 class="num">${esc(o.label)}</h2></div>
     <div style="margin-left:auto;display:flex;gap:6px;align-items:center">${statusHtml(o)}${menuBtn}<button class="btn btn--icone folha-alca" id="alca-ins" type="button" aria-label="${t('board.toggleDetail')}">${icon('baixo')}</button></div></div>
-    <div class="inspetor__corpo">
+    <div class="inspetor__corpo" tabindex="0" role="group" aria-label="${t('board.detail')}">
       <div class="bloco"><span class="rotulo">${t('order.customer')}</span><p class="bloco__valor">${esc(o.customer)}</p>
         <p class="bloco__sec">${esc(o.address)}${o.note ? `<br>${t('order.note')}: ${esc(o.note)}` : ''}</p>
         <div class="contato"><span class="num micro">${esc(formatPhone(o.customerPhone))}</span>${telLink(o.customerPhone, t('order.callCustomer'))}</div></div>
