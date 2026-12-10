@@ -246,6 +246,12 @@
 .teclado button:disabled {
   opacity: 1;
 }
+/* short screens: the keypad folds into two rows so the confirm button stays in view */
+@media (max-height: 820px) {
+  .teclado {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
 
 /* segurar para confirmar: ícone de toque, trilha de progresso e preenchimento (só transform) */
 .segurar {
