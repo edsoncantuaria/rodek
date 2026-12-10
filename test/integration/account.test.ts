@@ -101,6 +101,10 @@ describe('account removal and retention', () => {
     expect(await countPositions()).toBe(before);
     await purge(getDb(t.env.DB), 90, Date.now() + 91 * DAY);
     expect(await countPositions()).toBe(0);
+    const pins = await t.db
+      .prepare('select count(*) as n from couriers where last_lat is not null')
+      .first<{ n: number }>();
+    expect(pins?.n).toBe(0);
     expect(retentionDays('30')).toBe(30);
     expect(retentionDays('-1')).toBe(DEFAULT_RETENTION_DAYS);
     expect(retentionDays(undefined)).toBe(DEFAULT_RETENTION_DAYS);

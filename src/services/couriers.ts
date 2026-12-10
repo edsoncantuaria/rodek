@@ -3,6 +3,7 @@ import type { z } from 'zod';
 import type { courierInput, enrollInput } from '../domain/validation';
 import type { AppDb } from '../db/client';
 import { couriers, orders } from '../db/schema';
+import { NO_POSITION } from '../jobs/retention';
 import { newId, randomToken, sha256Hex } from '../lib/crypto';
 import { DAY } from '../lib/time';
 import { recordEvent } from './orders';
@@ -135,6 +136,7 @@ export async function removeCourier(
       deviceTokenHash: null,
       inviteHash: null,
       sharing: false,
+      ...NO_POSITION,
     })
     .where(eq(couriers.id, id));
   if (open.length > 0) {
@@ -162,6 +164,7 @@ export async function leave(db: AppDb, courierId: string): Promise<void> {
       inviteHash: null,
       inviteExpiresAt: null,
       sharing: false,
+      ...NO_POSITION,
     })
     .where(eq(couriers.id, courierId));
 }
