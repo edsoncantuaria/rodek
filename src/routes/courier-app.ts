@@ -8,14 +8,12 @@ import {
   sharingInput,
 } from '../domain/validation';
 import { getDb } from '../db/client';
-import { businesses } from '../db/schema';
-import { eq } from 'drizzle-orm';
 import type { AppBindings } from '../env';
 import { notify } from '../live/notify';
 import { allow } from '../lib/rate-limit';
 import { deliver, courierHome, pickUp, reportIssue, setSharing } from '../services/courier-flow';
 import { ENROLL_LIMIT, enrollCourier, leave } from '../services/couriers';
-import { loadContext, routeOf, toCourierDto } from '../services/order-dto';
+import { courierView } from '../services/courier-view';
 import { POSITION_LIMIT, ingestPositions } from '../services/positions';
 import { clientIp, readBody } from './http';
 
@@ -39,42 +37,8 @@ courierAppRoutes.use('*', requireCourier);
 
 courierAppRoutes.get('/me', async (c) => {
   const { courierId, businessId } = c.get('courier');
-  const db = getDb(c.env.DB);
-  const home = await courierHome(db, courierId, Date.now());
-  if (!home) return c.json({ error: 'not_found' }, 404);
-  const ctx = await loadContext(db, businessId);
-  const business = await db
-    .select({ name: businesses.name })
-    .from(businesses)
-    .where(eq(businesses.id, businessId))
-    .get();
-  const orders = home.active.flatMap((o) => {
-    const store = ctx.stores.get(o.storeId);
-    if (!store) return [];
-    return [
-      {
-        id: o.id,
-        label: `R-${o.number}`,
-        status: o.status,
-        customer: o.customer,
-        customerPhone: o.customerPhone,
-        address: o.address,
-        note: o.note,
-        store: { name: store.name, lat: store.lat, lng: store.lng },
-        dest: { lat: o.destLat, lng: o.destLng },
-        route: routeOf(o, store),
-        dueAt: o.dueAt,
-        pickedUpAt: o.pickedUpAt,
-        attemptsLeft: Math.max(0, 3 - o.codeAttempts),
-      },
-    ];
-  });
-  return c.json({
-    business: business?.name ?? '',
-    courier: toCourierDto(home.courier),
-    orders,
-    stats: home.stats,
-  });
+  const view = await courierView(getDb(c.env.DB), courierId, businessId, Date.now());
+  return view ? c.json(view) : c.json({ error: 'not_found' }, 404);
 });
 
 courierAppRoutes.post('/positions', async (c) => {

@@ -1,4 +1,4 @@
-import { and, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { gridPoint, STORE_CATALOG, regionPoint } from '../domain/city';
 import { planRoute, routeLengthM, type LatLng } from '../domain/geo';
 import { PROMISE_MS } from '../domain/orders';
@@ -74,18 +74,77 @@ async function insertTrail(
   return last;
 }
 
+const minutesAfter = (start: number, minutes: number): number => start + minutes * MINUTE;
+
+/** When each step of a demo order happened, derived from its state. */
+function timeline(ctx: Ctx, d: DemoOrder, assigned: boolean) {
+  const createdAt = ctx.now - d.createdAgo * MINUTE;
+  const collected = d.state === 'picked_up' || d.state === 'delivered';
+  return {
+    createdAt,
+    assignedAt: assigned ? minutesAfter(createdAt, 2) : null,
+    pickedUpAt: collected ? minutesAfter(createdAt, 6) : null,
+    deliveredAt: d.state === 'delivered' ? ctx.now - (d.deliveredAgo ?? 0) * MINUTE : null,
+  };
+}
+
+type Timeline = ReturnType<typeof timeline>;
+
+async function insertEvents(
+  ctx: Ctx,
+  orderId: string,
+  courierId: string | null,
+  times: Timeline,
+): Promise<void> {
+  const events: [string, number | null][] = [
+    ['created', times.createdAt],
+    ['assigned', times.assignedAt],
+    ['picked_up', times.pickedUpAt],
+    ['delivered', times.deliveredAt],
+  ];
+  for (const [type, at] of events) {
+    if (at !== null)
+      await ctx.db.insert(orderEvents).values({
+        id: newId(),
+        orderId,
+        type,
+        at,
+        courierId: type === 'created' ? null : courierId,
+      });
+  }
+}
+
+async function placeCourier(ctx: Ctx, id: string, at: LatLng, seenAt: number): Promise<void> {
+  await ctx.db
+    .update(couriers)
+    .set({ lastLat: at.lat, lastLng: at.lng, lastSeenAt: seenAt })
+    .where(eq(couriers.id, id));
+}
+
+/** Positions the courier on the map: at the store while collecting, along the route afterwards. */
+async function insertMovement(
+  ctx: Ctx,
+  d: DemoOrder,
+  order: { id: string; courierId: string; store: LatLng; route: LatLng[] },
+  times: Timeline,
+): Promise<void> {
+  const { id, courierId, store, route } = order;
+  if (d.state === 'assigned') return placeCourier(ctx, courierId, store, ctx.now - 7000);
+  if (times.pickedUpAt === null) return;
+  const end = times.deliveredAt ?? ctx.now;
+  const progress = d.state === 'delivered' ? 1 : (d.progress ?? 0.5);
+  const last = await insertTrail(ctx, id, courierId, route, times.pickedUpAt, end, progress);
+  if (d.state === 'picked_up') await placeCourier(ctx, courierId, last, end - 4000);
+}
+
 async function insertOrder(ctx: Ctx, d: DemoOrder, number: number): Promise<void> {
   const store = ctx.storeIds.get(d.store);
   if (!store) throw new Error(`demo store missing: ${d.store}`);
   const id = newId();
   const dest = regionPoint(d.region);
   const route = planRoute(store, dest);
-  const createdAt = ctx.now - d.createdAgo * MINUTE;
   const courierId = d.courier ? (ctx.courierIds.get(d.courier) ?? null) : null;
-  const assignedAt = courierId ? createdAt + 2 * MINUTE : null;
-  const pickedUpAt =
-    d.state === 'picked_up' || d.state === 'delivered' ? createdAt + 6 * MINUTE : null;
-  const deliveredAt = d.state === 'delivered' ? ctx.now - (d.deliveredAgo ?? 0) * MINUTE : null;
+  const times = timeline(ctx, d, courierId !== null);
   await ctx.db.insert(orders).values({
     id,
     businessId: ctx.businessId,
@@ -101,52 +160,13 @@ async function insertOrder(ctx: Ctx, d: DemoOrder, number: number): Promise<void
     status: d.state,
     courierId,
     codeHash: await codeHash(id, DEMO_CODE),
-    dueAt: createdAt + PROMISE_MS,
-    createdAt,
-    assignedAt,
-    pickedUpAt,
-    deliveredAt,
+    dueAt: times.createdAt + PROMISE_MS,
+    ...times,
     receivedBy: d.state === 'delivered' ? 'Recepção' : '',
-    distanceM: deliveredAt ? Math.round(routeLengthM(route)) : null,
+    distanceM: times.deliveredAt ? Math.round(routeLengthM(route)) : null,
   });
-  const events: [string, number | null][] = [
-    ['created', createdAt],
-    ['assigned', assignedAt],
-    ['picked_up', pickedUpAt],
-    ['delivered', deliveredAt],
-  ];
-  for (const [type, at] of events) {
-    if (at !== null)
-      await ctx.db.insert(orderEvents).values({
-        id: newId(),
-        orderId: id,
-        type,
-        at,
-        courierId: type === 'created' ? null : courierId,
-      });
-  }
-  if (courierId && d.state === 'assigned')
-    await ctx.db
-      .update(couriers)
-      .set({ lastLat: store.lat, lastLng: store.lng, lastSeenAt: ctx.now - 7000 })
-      .where(eq(couriers.id, courierId));
-  if (courierId && pickedUpAt !== null && (d.state === 'picked_up' || d.state === 'delivered')) {
-    const end = deliveredAt ?? ctx.now;
-    const last = await insertTrail(
-      ctx,
-      id,
-      courierId,
-      route,
-      pickedUpAt,
-      end,
-      d.state === 'delivered' ? 1 : (d.progress ?? 0.5),
-    );
-    if (d.state === 'picked_up')
-      await ctx.db
-        .update(couriers)
-        .set({ lastLat: last.lat, lastLng: last.lng, lastSeenAt: end - 4000 })
-        .where(eq(couriers.id, courierId));
-  }
+  await insertEvents(ctx, id, courierId, times);
+  if (courierId) await insertMovement(ctx, d, { id, courierId, store, route }, times);
 }
 
 async function insertPast(
@@ -169,17 +189,8 @@ async function insertPast(
   );
 }
 
-/** Creates the demo business (stores, couriers, queue, history). Returns what the README documents. */
-export async function seedDemo(
-  db: AppDb,
-  now = Date.now(),
-): Promise<{ email: string; password: string }> {
-  const existing = await db
-    .select({ id: users.id })
-    .from(users)
-    .where(eq(users.email, DEMO_EMAIL))
-    .get();
-  if (existing) return { email: DEMO_EMAIL, password: DEMO_PASSWORD };
+/** The demo business and its dispatcher. */
+async function insertOwner(db: AppDb, now: number): Promise<string> {
   const businessId = newId();
   await db.insert(businesses).values({
     id: businessId,
@@ -195,13 +206,22 @@ export async function seedDemo(
     passwordHash: await hashPassword(DEMO_PASSWORD),
     createdAt: now - 20 * DAY,
   });
-  const ctx: Ctx = { db, businessId, now, storeIds: new Map(), courierIds: new Map() };
+  return businessId;
+}
+
+async function insertStores(ctx: Ctx): Promise<void> {
+  const { db, businessId } = ctx;
   for (const s of STORE_CATALOG) {
     const id = newId();
     const at = gridPoint(s.at);
     await db.insert(stores).values({ id, businessId, name: s.name, ...at });
     ctx.storeIds.set(s.name, { id, ...at });
   }
+}
+
+/** The active team plus one invited courier, so the app can be tried from scratch. */
+async function insertCouriers(ctx: Ctx): Promise<void> {
+  const { db, businessId, now } = ctx;
   for (const c of DEMO_COURIERS) {
     const id = newId();
     await db.insert(couriers).values({
@@ -232,12 +252,26 @@ export async function seedDemo(
     inviteExpiresAt: now + 7 * DAY,
     createdAt: now,
   });
+}
+
+/** Creates the demo business (stores, couriers, queue, history). Returns what the README documents. */
+export async function seedDemo(
+  db: AppDb,
+  now = Date.now(),
+): Promise<{ email: string; password: string }> {
+  const existing = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.email, DEMO_EMAIL))
+    .get();
+  if (existing) return { email: DEMO_EMAIL, password: DEMO_PASSWORD };
+  const businessId = await insertOwner(db, now);
+  const ctx: Ctx = { db, businessId, now, storeIds: new Map(), courierIds: new Map() };
+  await insertStores(ctx);
+  await insertCouriers(ctx);
   let number = 2041;
   for (const o of [...OPEN_ORDERS, ...DELIVERED_TODAY]) await insertOrder(ctx, o, number++);
   for (const p of DELIVERED_PAST) await insertPast(ctx, p, number++);
-  await db
-    .update(businesses)
-    .set({ nextOrderNumber: number })
-    .where(and(eq(businesses.id, businessId)));
+  await db.update(businesses).set({ nextOrderNumber: number }).where(eq(businesses.id, businessId));
   return { email: DEMO_EMAIL, password: DEMO_PASSWORD };
 }

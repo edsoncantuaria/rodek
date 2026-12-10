@@ -142,7 +142,7 @@ function legend() {
     `<li class="micro">${t('legend.city')}</li>`;
 }
 
-function wire(map) {
+function wireChrome() {
   $('#ico-busca').innerHTML = icon('busca');
   $('#z-mais').innerHTML = icon('zoommais');
   $('#z-menos').innerHTML = icon('zoommenos');
@@ -161,7 +161,9 @@ function wire(map) {
     '-',
     ...accountItems(),
   ]);
+}
 
+function wireQueue() {
   $('#novo').disabled = false;
   $('#novo').addEventListener('click', () =>
     newOrder((id) => refresh({ fresh: true, newId: id }).then(() => select(id, false))),
@@ -185,6 +187,9 @@ function wire(map) {
     S.q = e.target.value.trim();
     renderQueue();
   });
+}
+
+function wireSheets() {
   $('#inspetor').addEventListener('click', (e) => {
     if (e.target.closest('#voltar')) {
       document.body.dataset.vista = 'fila';
@@ -194,6 +199,9 @@ function wire(map) {
     if (e.target.closest('#alca-ins')) toggleSheet();
   });
   $('#alca-fila').addEventListener('click', toggleSheet);
+}
+
+function wireReplay() {
   $('#regua').addEventListener('input', (e) => {
     stop();
     S.mode = 'replay';
@@ -215,6 +223,9 @@ function wire(map) {
       .querySelectorAll('#vel button')
       .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   });
+}
+
+function wireMap(map) {
   $('#z-mais').addEventListener('click', () => map.zoom(1.3));
   $('#z-menos').addEventListener('click', () => map.zoom(1 / 1.3));
   $('#z-foco').addEventListener('click', frame);
@@ -228,6 +239,9 @@ function wire(map) {
     const id = pin?.dataset.id.replace(/^[a-z]-/, '');
     if (id && S.orders.some((o) => o.id === id)) select(id, true);
   });
+}
+
+function wireActions() {
   $('#reconectar').addEventListener('click', () => live.retry());
   window.addEventListener('resize', frame);
   document.addEventListener('ronda:act', (e) => {
@@ -240,6 +254,15 @@ function wire(map) {
     const b = e.target.closest('[data-acao]');
     if (b) document.dispatchEvent(new CustomEvent('ronda:act', { detail: b.dataset.acao }));
   });
+}
+
+function wire(map) {
+  wireChrome();
+  wireQueue();
+  wireSheets();
+  wireReplay();
+  wireMap(map);
+  wireActions();
 }
 
 async function start() {
