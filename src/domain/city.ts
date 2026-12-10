@@ -14,7 +14,14 @@ export const GRID = {
   y: [80, 210, 340, 470, 600, 730],
 } as const;
 
-export const STREETS_H = ['R. das Acácias', 'R. do Mercado', 'R. dos Ipês', 'R. Vila Nova', 'R. da Estação', 'R. Beira-Rio'];
+export const STREETS_H = [
+  'R. das Acácias',
+  'R. do Mercado',
+  'R. dos Ipês',
+  'R. Vila Nova',
+  'R. da Estação',
+  'R. Beira-Rio',
+];
 export const STREETS_V = [
   'R. Jasmim',
   'R. Souza',

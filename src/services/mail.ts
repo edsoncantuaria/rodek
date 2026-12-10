@@ -12,7 +12,10 @@ export async function sendMail(env: Env, mail: Mail): Promise<boolean> {
   try {
     const res = await fetch(env.MAIL_RELAY_URL, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-ronda-secret': env.MAIL_RELAY_SECRET ?? '' },
+      headers: {
+        'content-type': 'application/json',
+        'x-ronda-secret': env.MAIL_RELAY_SECRET ?? '',
+      },
       body: JSON.stringify(mail),
     });
     return res.ok;

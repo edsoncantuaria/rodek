@@ -17,8 +17,15 @@ courierRoutes.get('/', async (c) => {
   const now = Date.now();
   const ctx = await loadContext(db, businessId);
   const list = [...ctx.couriers.values()].filter((x) => x.state !== 'removed');
-  const points = await pointsTodayByCourier(db, list.map((x) => x.id), startOfLocalDay(now));
-  return c.json({ now, couriers: list.map((x) => ({ ...toCourierDto(x), pointsToday: points.get(x.id) ?? 0 })) });
+  const points = await pointsTodayByCourier(
+    db,
+    list.map((x) => x.id),
+    startOfLocalDay(now),
+  );
+  return c.json({
+    now,
+    couriers: list.map((x) => ({ ...toCourierDto(x), pointsToday: points.get(x.id) ?? 0 })),
+  });
 });
 
 courierRoutes.post('/', async (c) => {

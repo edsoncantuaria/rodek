@@ -1,7 +1,13 @@
 import { eq } from 'drizzle-orm';
 import { REGIONS, type RegionId } from '../domain/city';
 import { haversineM, planRoute, progressOnRoute, routeLengthM, type LatLng } from '../domain/geo';
-import { etaMinutes, minutesLate, shownStatus, type StoredStatus, type Vehicle } from '../domain/orders';
+import {
+  etaMinutes,
+  minutesLate,
+  shownStatus,
+  type StoredStatus,
+  type Vehicle,
+} from '../domain/orders';
 import type { AppDb } from '../db/client';
 import { couriers, orderEvents, orders, positions, stores } from '../db/schema';
 
@@ -28,7 +34,13 @@ export async function loadContext(db: AppDb, businessId: string): Promise<Busine
 export const label = (number: number): string => `R-${number}`;
 
 export function courierPoint(courier: CourierRow | undefined): (LatLng & { at: number }) | null {
-  if (!courier || courier.lastLat === null || courier.lastLng === null || courier.lastSeenAt === null) return null;
+  if (
+    !courier ||
+    courier.lastLat === null ||
+    courier.lastLng === null ||
+    courier.lastSeenAt === null
+  )
+    return null;
   return { lat: courier.lastLat, lng: courier.lastLng, at: courier.lastSeenAt };
 }
 
@@ -48,6 +60,7 @@ export function toCourierDto(c: CourierRow) {
     id: c.id,
     name: c.name,
     firstName: c.name.split(' ')[0] ?? c.name,
+    phone: c.phone,
     vehicle: c.vehicle as Vehicle,
     state: c.state,
     sharing: c.sharing,
@@ -78,6 +91,7 @@ export function toOrderDto(order: OrderRow, ctx: BusinessContext, now: number) {
     status: shownStatus(status, order.dueAt, now),
     storedStatus: status,
     customer: order.customer,
+    customerPhone: order.customerPhone,
     address: order.address,
     region: order.region,
     regionName: REGIONS[order.region as RegionId]?.name ?? order.region,
@@ -88,7 +102,10 @@ export function toOrderDto(order: OrderRow, ctx: BusinessContext, now: number) {
     courier: courier ? toCourierDto(courier) : null,
     position: point,
     progress,
-    etaMin: live && courier ? etaMinutes(remainingM(order, route, point), courier.vehicle as Vehicle) : null,
+    etaMin:
+      live && courier
+        ? etaMinutes(remainingM(order, route, point), courier.vehicle as Vehicle)
+        : null,
     lateMin: minutesLate(status, order.dueAt, now),
     locked: order.codeAttempts >= 3,
     createdAt: order.createdAt,
@@ -105,11 +122,24 @@ export type OrderDto = ReturnType<typeof toOrderDto>;
 /** Detail adds the timeline, the recorded trail and the receipt data. */
 export async function toOrderDetail(db: AppDb, order: OrderRow, ctx: BusinessContext, now: number) {
   const [events, trail] = await Promise.all([
-    db.select().from(orderEvents).where(eq(orderEvents.orderId, order.id)).orderBy(orderEvents.at).all(),
-    db.select().from(positions).where(eq(positions.orderId, order.id)).orderBy(positions.at).limit(2000).all(),
+    db
+      .select()
+      .from(orderEvents)
+      .where(eq(orderEvents.orderId, order.id))
+      .orderBy(orderEvents.at)
+      .all(),
+    db
+      .select()
+      .from(positions)
+      .where(eq(positions.orderId, order.id))
+      .orderBy(positions.at)
+      .limit(2000)
+      .all(),
   ]);
   const base = toOrderDto(order, ctx, now);
-  const enRoute = trail.find((p) => order.pickedUpAt !== null && p.at >= order.pickedUpAt)?.at ?? order.pickedUpAt;
+  const enRoute =
+    trail.find((p) => order.pickedUpAt !== null && p.at >= order.pickedUpAt)?.at ??
+    order.pickedUpAt;
   return {
     ...base,
     events: events.map((e) => ({ type: e.type, at: e.at, detail: e.detail })),
@@ -117,6 +147,8 @@ export async function toOrderDetail(db: AppDb, order: OrderRow, ctx: BusinessCon
     enRouteAt: enRoute,
     receivedBy: order.receivedBy,
     distanceM: order.distanceM,
-    durationMin: order.deliveredAt ? Math.max(1, Math.round((order.deliveredAt - order.createdAt) / 60_000)) : null,
+    durationMin: order.deliveredAt
+      ? Math.max(1, Math.round((order.deliveredAt - order.createdAt) / 60_000))
+      : null,
   };
 }

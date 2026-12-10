@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "2801de5b-0aa0-4a3e-922c-76fcf4e60c59",
+  "id": "ba2bd581-c752-4e46-82b8-10c541805418",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "businesses": {
@@ -66,6 +66,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "phone": {
+          "name": "phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
         },
         "vehicle": {
           "name": "vehicle",
@@ -323,6 +331,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "customer_phone": {
+          "name": "customer_phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
         },
         "address": {
           "name": "address",

@@ -9,7 +9,9 @@ const proxy = await getPlatformProxy<{ DB: D1Database }>({
 });
 try {
   const result = await seedDemo(getDb(proxy.env.DB));
-  process.stdout.write(`Demo business ready.\n  e-mail:   ${result.email}\n  password: ${result.password}\n  courier app invite: ${DEMO_INVITE}\n`);
+  process.stdout.write(
+    `Demo business ready.\n  e-mail:   ${result.email}\n  password: ${result.password}\n  courier app invite: ${DEMO_INVITE}\n`,
+  );
 } finally {
   await proxy.dispose();
 }

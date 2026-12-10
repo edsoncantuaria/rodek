@@ -47,7 +47,9 @@ export async function ingestPositions(
     .all();
   const placed: { point: Point; orderId: string }[] = [];
   for (const point of points) {
-    const hit = windows.find((w) => w.from !== null && point.at >= w.from && point.at <= (w.to ?? now + CLOCK_SKEW));
+    const hit = windows.find(
+      (w) => w.from !== null && point.at >= w.from && point.at <= (w.to ?? now + CLOCK_SKEW),
+    );
     if (hit && point.at <= now + CLOCK_SKEW) placed.push({ point, orderId: hit.id });
   }
   let accepted = 0;
@@ -74,7 +76,10 @@ export async function ingestPositions(
     accepted += stored.length;
     stored.forEach((s) => touched.add(s.orderId));
   }
-  const newest = placed.reduce<Point | null>((best, { point }) => (!best || point.at > best.at ? point : best), null);
+  const newest = placed.reduce<Point | null>(
+    (best, { point }) => (!best || point.at > best.at ? point : best),
+    null,
+  );
   await touchCourier(db, courierId, newest, battery, now);
   return {
     accepted,
@@ -85,19 +90,38 @@ export async function ingestPositions(
   };
 }
 
-async function touchCourier(db: AppDb, courierId: string, newest: Point | null, battery: number | undefined, now: number): Promise<void> {
+async function touchCourier(
+  db: AppDb,
+  courierId: string,
+  newest: Point | null,
+  battery: number | undefined,
+  now: number,
+): Promise<void> {
   const set: Partial<typeof couriers.$inferInsert> = {};
   if (battery !== undefined) set.battery = battery;
-  if (newest) Object.assign(set, { lastLat: newest.lat, lastLng: newest.lng, lastSeenAt: newest.at });
+  if (newest)
+    Object.assign(set, { lastLat: newest.lat, lastLng: newest.lng, lastSeenAt: newest.at });
   if (Object.keys(set).length === 0) return;
   // Only move the "last seen" forward: a late flush must not rewind the pin.
   await db
     .update(couriers)
     .set(set)
-    .where(and(eq(couriers.id, courierId), or(sql`${couriers.lastSeenAt} is null`, sql`${couriers.lastSeenAt} <= ${newest?.at ?? now}`)));
+    .where(
+      and(
+        eq(couriers.id, courierId),
+        or(
+          sql`${couriers.lastSeenAt} is null`,
+          sql`${couriers.lastSeenAt} <= ${newest?.at ?? now}`,
+        ),
+      ),
+    );
 }
 
-export async function pointsTodayByCourier(db: AppDb, courierIds: string[], dayStart: number): Promise<Map<string, number>> {
+export async function pointsTodayByCourier(
+  db: AppDb,
+  courierIds: string[],
+  dayStart: number,
+): Promise<Map<string, number>> {
   if (courierIds.length === 0) return new Map();
   const rows = await db
     .select({ id: positions.courierId, n: sql<number>`count(*)` })

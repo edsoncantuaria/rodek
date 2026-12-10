@@ -8,7 +8,11 @@ export interface Limit {
   windowMs: number;
 }
 
-export async function isThrottled(db: AppDb, { key, max, windowMs }: Limit, now: number): Promise<boolean> {
+export async function isThrottled(
+  db: AppDb,
+  { key, max, windowMs }: Limit,
+  now: number,
+): Promise<boolean> {
   const row = await db.select().from(rateLimits).where(eq(rateLimits.key, key)).get();
   return !!row && now - row.windowStart < windowMs && row.count >= max;
 }
@@ -22,7 +26,10 @@ export async function recordHit(db: AppDb, { key, windowMs }: Limit, now: number
       .onConflictDoUpdate({ target: rateLimits.key, set: { count: 1, windowStart: now } });
     return;
   }
-  await db.update(rateLimits).set({ count: row.count + 1 }).where(eq(rateLimits.key, key));
+  await db
+    .update(rateLimits)
+    .set({ count: row.count + 1 })
+    .where(eq(rateLimits.key, key));
 }
 
 export async function clearHits(db: AppDb, key: string): Promise<void> {

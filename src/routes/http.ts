@@ -5,7 +5,10 @@ import type { AppBindings } from '../env';
 type Ctx = Context<AppBindings>;
 
 /** Reads and validates the JSON body; returns the ready 400 response when invalid. */
-export async function readBody<T>(c: Ctx, schema: ZodType<T, ZodTypeDef, unknown>): Promise<{ data: T } | { response: Response }> {
+export async function readBody<T>(
+  c: Ctx,
+  schema: ZodType<T, ZodTypeDef, unknown>,
+): Promise<{ data: T } | { response: Response }> {
   const raw = await c.req.json().catch(() => null);
   const parsed = schema.safeParse(raw);
   if (parsed.success) return { data: parsed.data };

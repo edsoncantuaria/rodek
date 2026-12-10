@@ -3,15 +3,27 @@ import { REGION_IDS } from './city';
 
 const text = (min: number, max: number) => z.string().trim().min(min).max(max);
 
+/** Brazilian phone: 10 or 11 digits (area code + number); +55, spaces, dashes and parentheses are dropped. */
+export const phone = z
+  .string()
+  .trim()
+  .transform((v) => v.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''))
+  .pipe(z.string().regex(/^[1-9]{2}9?\d{8}$/, 'invalid_phone'));
+
 export const orderInput = z.object({
   customer: text(3, 80),
+  customerPhone: phone,
   address: text(6, 120),
   region: z.enum(REGION_IDS),
   storeId: z.string().uuid(),
   note: z.string().trim().max(140).default(''),
 });
 
-export const courierInput = z.object({ name: text(3, 60), vehicle: z.enum(['bike', 'moto']) });
+export const courierInput = z.object({
+  name: text(3, 60),
+  phone,
+  vehicle: z.enum(['bike', 'moto']),
+});
 
 export const assignInput = z.object({
   courierId: z.string().uuid(),
@@ -20,7 +32,11 @@ export const assignInput = z.object({
 });
 
 export const enrollInput = z.object({
-  invite: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{8}$/, 'invalid_invite'),
+  invite: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^[A-Z0-9]{8}$/, 'invalid_invite'),
   consent: z.literal(true),
   consentVersion: text(1, 20),
 });

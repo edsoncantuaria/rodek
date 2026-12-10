@@ -46,15 +46,29 @@ function pointAt(route: readonly LatLng[], p: number): LatLng {
   return route[route.length - 1] as LatLng;
 }
 
-async function insertTrail(ctx: Ctx, orderId: string, courierId: string, route: LatLng[], from: number, to: number, upTo: number): Promise<LatLng> {
+async function insertTrail(
+  ctx: Ctx,
+  orderId: string,
+  courierId: string,
+  route: LatLng[],
+  from: number,
+  to: number,
+  upTo: number,
+): Promise<LatLng> {
   const steps = 14;
   let last = route[0] as LatLng;
   for (let i = 0; i <= steps; i += 1) {
     const p = (upTo * i) / steps;
     last = pointAt(route, p);
     await ctx.db.insert(positions).values({
-      courierId, pointId: newId(), orderId, lat: last.lat, lng: last.lng, accuracy: 8,
-      at: Math.round(from + ((to - from) * i) / steps), receivedAt: to,
+      courierId,
+      pointId: newId(),
+      orderId,
+      lat: last.lat,
+      lng: last.lng,
+      accuracy: 8,
+      at: Math.round(from + ((to - from) * i) / steps),
+      receivedAt: to,
     });
   }
   return last;
@@ -67,44 +81,123 @@ async function insertOrder(ctx: Ctx, d: DemoOrder, number: number): Promise<void
   const dest = regionPoint(d.region);
   const route = planRoute(store, dest);
   const createdAt = ctx.now - d.createdAgo * MINUTE;
-  const courierId = d.courier ? ctx.courierIds.get(d.courier) ?? null : null;
+  const courierId = d.courier ? (ctx.courierIds.get(d.courier) ?? null) : null;
   const assignedAt = courierId ? createdAt + 2 * MINUTE : null;
-  const pickedUpAt = d.state === 'picked_up' || d.state === 'delivered' ? createdAt + 6 * MINUTE : null;
+  const pickedUpAt =
+    d.state === 'picked_up' || d.state === 'delivered' ? createdAt + 6 * MINUTE : null;
   const deliveredAt = d.state === 'delivered' ? ctx.now - (d.deliveredAgo ?? 0) * MINUTE : null;
   await ctx.db.insert(orders).values({
-    id, businessId: ctx.businessId, number, customer: d.customer, address: d.address, region: d.region, note: d.note,
-    storeId: store.id, destLat: dest.lat, destLng: dest.lng, status: d.state, courierId, codeHash: await codeHash(id, DEMO_CODE),
-    dueAt: createdAt + PROMISE_MS, createdAt, assignedAt, pickedUpAt, deliveredAt,
-    receivedBy: d.state === 'delivered' ? 'Recepção' : '', distanceM: deliveredAt ? Math.round(routeLengthM(route)) : null,
+    id,
+    businessId: ctx.businessId,
+    number,
+    customer: d.customer,
+    customerPhone: `2190000${String(number).slice(-4)}`,
+    address: d.address,
+    region: d.region,
+    note: d.note,
+    storeId: store.id,
+    destLat: dest.lat,
+    destLng: dest.lng,
+    status: d.state,
+    courierId,
+    codeHash: await codeHash(id, DEMO_CODE),
+    dueAt: createdAt + PROMISE_MS,
+    createdAt,
+    assignedAt,
+    pickedUpAt,
+    deliveredAt,
+    receivedBy: d.state === 'delivered' ? 'Recepção' : '',
+    distanceM: deliveredAt ? Math.round(routeLengthM(route)) : null,
   });
-  const events: [string, number | null][] = [['created', createdAt], ['assigned', assignedAt], ['picked_up', pickedUpAt], ['delivered', deliveredAt]];
+  const events: [string, number | null][] = [
+    ['created', createdAt],
+    ['assigned', assignedAt],
+    ['picked_up', pickedUpAt],
+    ['delivered', deliveredAt],
+  ];
   for (const [type, at] of events) {
-    if (at !== null) await ctx.db.insert(orderEvents).values({ id: newId(), orderId: id, type, at, courierId: type === 'created' ? null : courierId });
+    if (at !== null)
+      await ctx.db
+        .insert(orderEvents)
+        .values({
+          id: newId(),
+          orderId: id,
+          type,
+          at,
+          courierId: type === 'created' ? null : courierId,
+        });
   }
+  if (courierId && d.state === 'assigned')
+    await ctx.db
+      .update(couriers)
+      .set({ lastLat: store.lat, lastLng: store.lng, lastSeenAt: ctx.now - 7000 })
+      .where(eq(couriers.id, courierId));
   if (courierId && pickedUpAt !== null && (d.state === 'picked_up' || d.state === 'delivered')) {
     const end = deliveredAt ?? ctx.now;
-    const last = await insertTrail(ctx, id, courierId, route, pickedUpAt, end, d.state === 'delivered' ? 1 : d.progress ?? 0.5);
-    if (d.state === 'picked_up') await ctx.db.update(couriers).set({ lastLat: last.lat, lastLng: last.lng, lastSeenAt: end - 4000 }).where(eq(couriers.id, courierId));
+    const last = await insertTrail(
+      ctx,
+      id,
+      courierId,
+      route,
+      pickedUpAt,
+      end,
+      d.state === 'delivered' ? 1 : (d.progress ?? 0.5),
+    );
+    if (d.state === 'picked_up')
+      await ctx.db
+        .update(couriers)
+        .set({ lastLat: last.lat, lastLng: last.lng, lastSeenAt: end - 4000 })
+        .where(eq(couriers.id, courierId));
   }
 }
 
-async function insertPast(ctx: Ctx, d: (typeof DELIVERED_PAST)[number], number: number): Promise<void> {
-  const deliveredAt = startOfLocalDay(ctx.now) - d.daysAgo * DAY + (d.hour * 60 + d.minute) * MINUTE;
+async function insertPast(
+  ctx: Ctx,
+  d: (typeof DELIVERED_PAST)[number],
+  number: number,
+): Promise<void> {
+  const deliveredAt =
+    startOfLocalDay(ctx.now) - d.daysAgo * DAY + (d.hour * 60 + d.minute) * MINUTE;
   await insertOrder(
     ctx,
-    { ...d, note: '', state: 'delivered', createdAgo: (ctx.now - deliveredAt) / MINUTE + d.durationMin, deliveredAgo: (ctx.now - deliveredAt) / MINUTE },
+    {
+      ...d,
+      note: '',
+      state: 'delivered',
+      createdAgo: (ctx.now - deliveredAt) / MINUTE + d.durationMin,
+      deliveredAgo: (ctx.now - deliveredAt) / MINUTE,
+    },
     number,
   );
 }
 
 /** Creates the demo business (stores, couriers, queue, history). Returns what the README documents. */
-export async function seedDemo(db: AppDb, now = Date.now()): Promise<{ email: string; password: string }> {
-  const existing = await db.select({ id: users.id }).from(users).where(eq(users.email, DEMO_EMAIL)).get();
+export async function seedDemo(
+  db: AppDb,
+  now = Date.now(),
+): Promise<{ email: string; password: string }> {
+  const existing = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.email, DEMO_EMAIL))
+    .get();
   if (existing) return { email: DEMO_EMAIL, password: DEMO_PASSWORD };
   const businessId = newId();
-  await db.insert(businesses).values({ id: businessId, name: 'Rota Horizonte Entregas', nextOrderNumber: 2048, createdAt: now - 20 * DAY });
+  await db
+    .insert(businesses)
+    .values({
+      id: businessId,
+      name: 'Rota Horizonte Entregas',
+      nextOrderNumber: 2048,
+      createdAt: now - 20 * DAY,
+    });
   await db.insert(users).values({
-    id: newId(), businessId, email: DEMO_EMAIL, name: 'Dora Despacho', passwordHash: await hashPassword(DEMO_PASSWORD), createdAt: now - 20 * DAY,
+    id: newId(),
+    businessId,
+    email: DEMO_EMAIL,
+    name: 'Dora Despacho',
+    passwordHash: await hashPassword(DEMO_PASSWORD),
+    createdAt: now - 20 * DAY,
   });
   const ctx: Ctx = { db, businessId, now, storeIds: new Map(), courierIds: new Map() };
   for (const s of STORE_CATALOG) {
@@ -116,19 +209,39 @@ export async function seedDemo(db: AppDb, now = Date.now()): Promise<{ email: st
   for (const c of DEMO_COURIERS) {
     const id = newId();
     await db.insert(couriers).values({
-      id, businessId, name: c.name, vehicle: c.vehicle, state: 'active', sharing: !c.paused,
-      sharingChangedAt: c.paused ? now - 40 * MINUTE : null, deviceTokenHash: await sha256Hex(randomToken()),
-      consentVersion: '1', consentedAt: now - 8 * DAY, battery: c.battery, createdAt: now - 10 * DAY,
+      id,
+      businessId,
+      name: c.name,
+      phone: `2191111${String(1000 + ctx.courierIds.size)}`,
+      vehicle: c.vehicle,
+      state: 'active',
+      sharing: !c.paused,
+      sharingChangedAt: c.paused ? now - 40 * MINUTE : null,
+      deviceTokenHash: await sha256Hex(randomToken()),
+      consentVersion: '1',
+      consentedAt: now - 8 * DAY,
+      battery: c.battery,
+      createdAt: now - 10 * DAY,
     });
     ctx.courierIds.set(c.key, id);
   }
   await db.insert(couriers).values({
-    id: newId(), businessId, name: 'Rui Camargo', vehicle: 'bike', state: 'invited',
-    inviteHash: await sha256Hex(DEMO_INVITE), inviteExpiresAt: now + 7 * DAY, createdAt: now,
+    id: newId(),
+    businessId,
+    name: 'Rui Camargo',
+    phone: '21911110000',
+    vehicle: 'bike',
+    state: 'invited',
+    inviteHash: await sha256Hex(DEMO_INVITE),
+    inviteExpiresAt: now + 7 * DAY,
+    createdAt: now,
   });
   let number = 2041;
   for (const o of [...OPEN_ORDERS, ...DELIVERED_TODAY]) await insertOrder(ctx, o, number++);
   for (const p of DELIVERED_PAST) await insertPast(ctx, p, number++);
-  await db.update(businesses).set({ nextOrderNumber: number }).where(and(eq(businesses.id, businessId)));
+  await db
+    .update(businesses)
+    .set({ nextOrderNumber: number })
+    .where(and(eq(businesses.id, businessId)));
   return { email: DEMO_EMAIL, password: DEMO_PASSWORD };
 }

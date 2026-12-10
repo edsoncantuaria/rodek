@@ -34,7 +34,14 @@ export type RegisterInput = z.infer<typeof registerInput>;
 
 async function startSession(db: AppDb, userId: string, now: number): Promise<string> {
   const token = randomToken();
-  await db.insert(sessions).values({ tokenHash: await sha256Hex(token), userId, expiresAt: now + SESSION_TTL, createdAt: now });
+  await db
+    .insert(sessions)
+    .values({
+      tokenHash: await sha256Hex(token),
+      userId,
+      expiresAt: now + SESSION_TTL,
+      createdAt: now,
+    });
   return token;
 }
 
@@ -43,7 +50,11 @@ export async function register(
   input: RegisterInput,
   now: number,
 ): Promise<{ token: string } | { error: 'email_taken' }> {
-  const taken = await db.select({ id: users.id }).from(users).where(eq(users.email, input.email)).get();
+  const taken = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.email, input.email))
+    .get();
   if (taken) return { error: 'email_taken' };
   const businessId = newId();
   const userId = newId();
@@ -56,9 +67,11 @@ export async function register(
     passwordHash: await hashPassword(input.password),
     createdAt: now,
   });
-  await db.insert(stores).values(
-    STORE_CATALOG.map((s) => ({ id: newId(), businessId, name: s.name, ...gridPoint(s.at) })),
-  );
+  await db
+    .insert(stores)
+    .values(
+      STORE_CATALOG.map((s) => ({ id: newId(), businessId, name: s.name, ...gridPoint(s.at) })),
+    );
   return { token: await startSession(db, userId, now) };
 }
 
@@ -84,9 +97,18 @@ export async function logout(db: AppDb, token: string): Promise<void> {
   await db.delete(sessions).where(eq(sessions.tokenHash, await sha256Hex(token)));
 }
 
-export async function sessionUser(db: AppDb, token: string, now: number): Promise<SessionUser | null> {
+export async function sessionUser(
+  db: AppDb,
+  token: string,
+  now: number,
+): Promise<SessionUser | null> {
   const row = await db
-    .select({ userId: users.id, businessId: users.businessId, name: users.name, email: users.email })
+    .select({
+      userId: users.id,
+      businessId: users.businessId,
+      name: users.name,
+      email: users.email,
+    })
     .from(sessions)
     .innerJoin(users, eq(users.id, sessions.userId))
     .where(and(eq(sessions.tokenHash, await sha256Hex(token)), gt(sessions.expiresAt, now)))
@@ -95,11 +117,18 @@ export async function sessionUser(db: AppDb, token: string, now: number): Promis
 }
 
 /** Issues a one-time reset link and mails it. `false` when the mail relay is not configured or failed. */
-export async function requestReset(db: AppDb, env: Env, email: string, now: number): Promise<boolean> {
+export async function requestReset(
+  db: AppDb,
+  env: Env,
+  email: string,
+  now: number,
+): Promise<boolean> {
   const user = await db.select().from(users).where(eq(users.email, email)).get();
   if (!user) return env.MAIL_RELAY_URL !== undefined;
   const token = randomToken();
-  await db.insert(passwordResets).values({ tokenHash: await sha256Hex(token), userId: user.id, expiresAt: now + RESET_TTL });
+  await db
+    .insert(passwordResets)
+    .values({ tokenHash: await sha256Hex(token), userId: user.id, expiresAt: now + RESET_TTL });
   return sendMail(env, {
     to: user.email,
     subject: 'Reset your Ronda password / Redefina sua senha do Ronda',
@@ -116,11 +145,20 @@ export async function resetPassword(
   const row = await db
     .select()
     .from(passwordResets)
-    .where(and(eq(passwordResets.tokenHash, hash), isNull(passwordResets.usedAt), gt(passwordResets.expiresAt, now)))
+    .where(
+      and(
+        eq(passwordResets.tokenHash, hash),
+        isNull(passwordResets.usedAt),
+        gt(passwordResets.expiresAt, now),
+      ),
+    )
     .get();
   if (!row) return 'invalid_token';
   await db.update(passwordResets).set({ usedAt: now }).where(eq(passwordResets.tokenHash, hash));
-  await db.update(users).set({ passwordHash: await hashPassword(input.password) }).where(eq(users.id, row.userId));
+  await db
+    .update(users)
+    .set({ passwordHash: await hashPassword(input.password) })
+    .where(eq(users.id, row.userId));
   await db.delete(sessions).where(eq(sessions.userId, row.userId));
   return 'ok';
 }

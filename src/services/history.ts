@@ -45,7 +45,13 @@ export async function historyFor(db: AppDb, businessId: string, query: Query, no
       distanceM: o.distanceM,
       durationMin: Math.max(1, Math.round(((o.deliveredAt ?? now) - o.createdAt) / 60_000)),
     }))
-    .filter((o) => !needle || norm([o.label, o.customer, o.courier?.name ?? '', o.store.name, o.address].join(' ')).includes(needle));
+    .filter(
+      (o) =>
+        !needle ||
+        norm(
+          [o.label, o.customer, o.courier?.name ?? '', o.store.name, o.address].join(' '),
+        ).includes(needle),
+    );
 }
 
 export type HistoryItem = Awaited<ReturnType<typeof historyFor>>[number];
@@ -58,7 +64,18 @@ const csvCell = (value: string | number): string => {
 };
 
 export function historyCsv(items: readonly HistoryItem[]): string {
-  const header = ['order', 'delivered_at', 'customer', 'courier', 'store', 'region', 'address', 'duration_min', 'distance_km', 'received_by'];
+  const header = [
+    'order',
+    'delivered_at',
+    'customer',
+    'courier',
+    'store',
+    'region',
+    'address',
+    'duration_min',
+    'distance_km',
+    'received_by',
+  ];
   const rows = items.map((o) =>
     [
       o.label,

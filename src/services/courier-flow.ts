@@ -11,18 +11,33 @@ import { routeOf } from './order-dto';
 
 type OrderRow = typeof orders.$inferSelect;
 
-async function ownOrder(db: AppDb, courierId: string, orderId: string): Promise<OrderRow | undefined> {
-  return db.select().from(orders).where(and(eq(orders.id, orderId), eq(orders.courierId, courierId))).get();
+async function ownOrder(
+  db: AppDb,
+  courierId: string,
+  orderId: string,
+): Promise<OrderRow | undefined> {
+  return db
+    .select()
+    .from(orders)
+    .where(and(eq(orders.id, orderId), eq(orders.courierId, courierId)))
+    .get();
 }
 
-export async function pickUp(db: AppDb, courierId: string, orderId: string, now: number): Promise<'ok' | 'not_found' | 'invalid_state'> {
+export async function pickUp(
+  db: AppDb,
+  courierId: string,
+  orderId: string,
+  now: number,
+): Promise<'ok' | 'not_found' | 'invalid_state'> {
   const order = await ownOrder(db, courierId, orderId);
   if (!order) return 'not_found';
   if (!canDo('pickup', order.status as StoredStatus)) return 'invalid_state';
   const moved = await db
     .update(orders)
     .set({ status: 'picked_up', pickedUpAt: now })
-    .where(and(eq(orders.id, orderId), eq(orders.status, 'assigned'), eq(orders.courierId, courierId)))
+    .where(
+      and(eq(orders.id, orderId), eq(orders.status, 'assigned'), eq(orders.courierId, courierId)),
+    )
     .returning({ id: orders.id })
     .get();
   if (!moved) return 'invalid_state';
@@ -36,7 +51,12 @@ export type DeliverResult =
   | { ok: false; error: 'wrong_code'; attemptsLeft: number };
 
 async function trailLength(db: AppDb, order: OrderRow, route: LatLng[]): Promise<number> {
-  const trail = await db.select({ lat: positions.lat, lng: positions.lng }).from(positions).where(eq(positions.orderId, order.id)).orderBy(positions.at).all();
+  const trail = await db
+    .select({ lat: positions.lat, lng: positions.lng })
+    .from(positions)
+    .where(eq(positions.orderId, order.id))
+    .orderBy(positions.at)
+    .all();
   return Math.round(routeLengthM(trail.length >= 2 ? trail : route));
 }
 
@@ -73,7 +93,13 @@ export async function deliver(
   const closed = await db
     .update(orders)
     .set({ status: 'delivered', deliveredAt: now, receivedBy: input.receivedBy, distanceM })
-    .where(and(eq(orders.id, orderId), eq(orders.status, 'picked_up'), sql`${orders.codeAttempts} < ${CODE_ATTEMPTS}`))
+    .where(
+      and(
+        eq(orders.id, orderId),
+        eq(orders.status, 'picked_up'),
+        sql`${orders.codeAttempts} < ${CODE_ATTEMPTS}`,
+      ),
+    )
     .returning({ id: orders.id })
     .get();
   if (!closed) return { ok: false, error: 'invalid_state' };
@@ -95,8 +121,16 @@ export async function reportIssue(
   return 'ok';
 }
 
-export async function setSharing(db: AppDb, courierId: string, sharing: boolean, now: number): Promise<void> {
-  await db.update(couriers).set({ sharing, sharingChangedAt: now }).where(eq(couriers.id, courierId));
+export async function setSharing(
+  db: AppDb,
+  courierId: string,
+  sharing: boolean,
+  now: number,
+): Promise<void> {
+  await db
+    .update(couriers)
+    .set({ sharing, sharingChangedAt: now })
+    .where(eq(couriers.id, courierId));
 }
 
 /** What the app shows: the courier, the order in hand (one at a time) and today's numbers. */
@@ -112,7 +146,13 @@ export async function courierHome(db: AppDb, courierId: string, now: number) {
   const today = await db
     .select()
     .from(orders)
-    .where(and(eq(orders.courierId, courierId), eq(orders.status, 'delivered'), gte(orders.deliveredAt, startOfLocalDay(now))))
+    .where(
+      and(
+        eq(orders.courierId, courierId),
+        eq(orders.status, 'delivered'),
+        gte(orders.deliveredAt, startOfLocalDay(now)),
+      ),
+    )
     .all();
   const minutes = today.map((o) => ((o.deliveredAt ?? 0) - (o.assignedAt ?? o.createdAt)) / 60_000);
   return {
@@ -120,7 +160,9 @@ export async function courierHome(db: AppDb, courierId: string, now: number) {
     active,
     stats: {
       deliveries: today.length,
-      avgMinutes: today.length ? Math.round(minutes.reduce((a, b) => a + b, 0) / today.length) : null,
+      avgMinutes: today.length
+        ? Math.round(minutes.reduce((a, b) => a + b, 0) / today.length)
+        : null,
       distanceM: today.reduce((sum, o) => sum + (o.distanceM ?? 0), 0),
     },
   };

@@ -38,7 +38,8 @@ authRoutes.post('/register', async (c) => {
   if ('response' in body) return body.response;
   const db = getDb(c.env.DB);
   const now = Date.now();
-  if (!(await allow(db, { key: `register:${clientIp(c)}`, ...REGISTER_LIMIT }, now))) return c.json({ error: 'too_many_attempts' }, 429);
+  if (!(await allow(db, { key: `register:${clientIp(c)}`, ...REGISTER_LIMIT }, now)))
+    return c.json({ error: 'too_many_attempts' }, 429);
   const result = await register(db, body.data, now);
   if ('error' in result) return c.json({ error: result.error }, 409);
   startCookie(c, result.token);
@@ -49,7 +50,8 @@ authRoutes.post('/login', async (c) => {
   const body = await readBody(c, loginInput);
   if ('response' in body) return body.response;
   const result = await login(getDb(c.env.DB), body.data, clientIp(c), Date.now());
-  if ('error' in result) return c.json({ error: result.error }, result.error === 'too_many_attempts' ? 429 : 401);
+  if ('error' in result)
+    return c.json({ error: result.error }, result.error === 'too_many_attempts' ? 429 : 401);
   startCookie(c, result.token);
   return c.json({ ok: true });
 });
@@ -66,7 +68,8 @@ authRoutes.post('/forgot', async (c) => {
   if ('response' in body) return body.response;
   const db = getDb(c.env.DB);
   const now = Date.now();
-  if (!(await allow(db, { key: `reset:${clientIp(c)}`, ...RESET_LIMIT }, now))) return c.json({ error: 'too_many_attempts' }, 429);
+  if (!(await allow(db, { key: `reset:${clientIp(c)}`, ...RESET_LIMIT }, now)))
+    return c.json({ error: 'too_many_attempts' }, 429);
   const sent = await requestReset(db, c.env, body.data.email, now);
   return sent ? c.json({ ok: true }) : c.json({ error: 'email_unavailable' }, 503);
 });

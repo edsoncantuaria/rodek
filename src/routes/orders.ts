@@ -5,12 +5,25 @@ import type { AppBindings } from '../env';
 import { notify } from '../live/notify';
 import { historyCsv, historyFor } from '../services/history';
 import { loadContext, toCourierDto, toOrderDetail, toOrderDto } from '../services/order-dto';
-import { assignOrder, cancelOrder, candidatesFor, createOrder, findOrder, listOrders } from '../services/orders';
+import {
+  assignOrder,
+  cancelOrder,
+  candidatesFor,
+  createOrder,
+  findOrder,
+  listOrders,
+} from '../services/orders';
 import { readBody } from './http';
 
 export const orderRoutes = new Hono<AppBindings>();
 
-const ASSIGN_STATUS = { not_found: 404, invalid_state: 409, conflict: 409, courier_unavailable: 409, courier_busy: 409 } as const;
+const ASSIGN_STATUS = {
+  not_found: 404,
+  invalid_state: 409,
+  conflict: 409,
+  courier_unavailable: 409,
+  courier_busy: 409,
+} as const;
 
 orderRoutes.get('/', async (c) => {
   const { businessId } = c.get('user');
@@ -34,7 +47,10 @@ orderRoutes.post('/', async (c) => {
   if ('error' in created) return c.json({ error: created.error }, 404);
   await notify(c.env, businessId, { type: 'order', orderId: created.order.id });
   const ctx = await loadContext(db, businessId);
-  return c.json({ order: toOrderDto(created.order, ctx, Date.now()), deliveryCode: created.code }, 201);
+  return c.json(
+    { order: toOrderDto(created.order, ctx, Date.now()), deliveryCode: created.code },
+    201,
+  );
 });
 
 orderRoutes.get('/history', async (c) => {
@@ -49,7 +65,10 @@ orderRoutes.get('/history.csv', async (c) => {
   const parsed = historyQuery.safeParse(c.req.query());
   if (!parsed.success) return c.json({ error: 'invalid_data' }, 400);
   const csv = historyCsv(await historyFor(getDb(c.env.DB), businessId, parsed.data, Date.now()));
-  return c.body(csv, 200, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="ronda-history.csv"' });
+  return c.body(csv, 200, {
+    'content-type': 'text/csv; charset=utf-8',
+    'content-disposition': 'attachment; filename="ronda-history.csv"',
+  });
 });
 
 orderRoutes.get('/:id', async (c) => {
@@ -57,7 +76,9 @@ orderRoutes.get('/:id', async (c) => {
   const db = getDb(c.env.DB);
   const order = await findOrder(db, businessId, c.req.param('id'));
   if (!order) return c.json({ error: 'not_found' }, 404);
-  return c.json({ order: await toOrderDetail(db, order, await loadContext(db, businessId), Date.now()) });
+  return c.json({
+    order: await toOrderDetail(db, order, await loadContext(db, businessId), Date.now()),
+  });
 });
 
 orderRoutes.get('/:id/candidates', async (c) => {

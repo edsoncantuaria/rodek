@@ -19,7 +19,8 @@ import { courierPoint, loadContext, routeOf, toCourierDto } from './order-dto';
 
 type OrderRow = typeof orders.$inferSelect;
 
-export const codeHash = (orderId: string, code: string): Promise<string> => sha256Hex(`${orderId}:${code}`);
+export const codeHash = (orderId: string, code: string): Promise<string> =>
+  sha256Hex(`${orderId}:${code}`);
 
 export async function recordEvent(
   db: AppDb,
@@ -28,18 +29,40 @@ export async function recordEvent(
   at: number,
   extra: { courierId?: string | null; detail?: string } = {},
 ): Promise<void> {
-  await db.insert(orderEvents).values({ id: newId(), orderId, type, at, courierId: extra.courierId ?? null, detail: extra.detail ?? '' });
+  await db
+    .insert(orderEvents)
+    .values({
+      id: newId(),
+      orderId,
+      type,
+      at,
+      courierId: extra.courierId ?? null,
+      detail: extra.detail ?? '',
+    });
 }
 
-export async function findOrder(db: AppDb, businessId: string, id: string): Promise<OrderRow | undefined> {
-  return db.select().from(orders).where(and(eq(orders.id, id), eq(orders.businessId, businessId))).get();
+export async function findOrder(
+  db: AppDb,
+  businessId: string,
+  id: string,
+): Promise<OrderRow | undefined> {
+  return db
+    .select()
+    .from(orders)
+    .where(and(eq(orders.id, id), eq(orders.businessId, businessId)))
+    .get();
 }
 
 export async function listOrders(db: AppDb, businessId: string): Promise<OrderRow[]> {
   return db
     .select()
     .from(orders)
-    .where(and(eq(orders.businessId, businessId), inArray(orders.status, ['pending', 'assigned', 'picked_up', 'delivered', 'canceled'])))
+    .where(
+      and(
+        eq(orders.businessId, businessId),
+        inArray(orders.status, ['pending', 'assigned', 'picked_up', 'delivered', 'canceled']),
+      ),
+    )
     .orderBy(desc(orders.createdAt))
     .limit(300)
     .all();
@@ -68,6 +91,7 @@ export async function createOrder(
     businessId,
     number: (counter?.next ?? 1) - 1,
     customer: input.customer,
+    customerPhone: input.customerPhone,
     address: input.address,
     region: input.region,
     note: input.note,
@@ -94,7 +118,8 @@ export async function activeCount(db: AppDb, courierId: string): Promise<number>
   return row?.n ?? 0;
 }
 
-export type AssignResult = 'ok' | 'not_found' | 'invalid_state' | 'conflict' | 'courier_unavailable' | 'courier_busy';
+export type AssignResult =
+  'ok' | 'not_found' | 'invalid_state' | 'conflict' | 'courier_unavailable' | 'courier_busy';
 
 /**
  * Assigns or reassigns. The write only lands if the order still has the courier the dispatcher
@@ -117,7 +142,11 @@ export async function assignOrder(
     .where(and(eq(couriers.id, input.courierId), eq(couriers.businessId, businessId)))
     .get();
   if (!courier || courier.state !== 'active' || !courier.sharing) return 'courier_unavailable';
-  if (courier.id !== order.courierId && (await activeCount(db, courier.id)) >= MAX_ACTIVE_PER_COURIER) return 'courier_busy';
+  if (
+    courier.id !== order.courierId &&
+    (await activeCount(db, courier.id)) >= MAX_ACTIVE_PER_COURIER
+  )
+    return 'courier_busy';
   const moved = await db
     .update(orders)
     .set({ courierId: courier.id, status: 'assigned', assignedAt: now, pickedUpAt: null })
@@ -125,21 +154,33 @@ export async function assignOrder(
       and(
         eq(orders.id, orderId),
         inArray(orders.status, ['pending', 'assigned', 'picked_up']),
-        order.courierId === null ? sql`${orders.courierId} is null` : eq(orders.courierId, order.courierId),
+        order.courierId === null
+          ? sql`${orders.courierId} is null`
+          : eq(orders.courierId, order.courierId),
       ),
     )
     .returning({ id: orders.id })
     .get();
   if (!moved) return 'conflict';
-  await recordEvent(db, orderId, order.courierId ? 'reassigned' : 'assigned', now, { courierId: courier.id });
+  await recordEvent(db, orderId, order.courierId ? 'reassigned' : 'assigned', now, {
+    courierId: courier.id,
+  });
   return 'ok';
 }
 
-export async function cancelOrder(db: AppDb, businessId: string, orderId: string, now: number): Promise<'ok' | 'not_found' | 'invalid_state'> {
+export async function cancelOrder(
+  db: AppDb,
+  businessId: string,
+  orderId: string,
+  now: number,
+): Promise<'ok' | 'not_found' | 'invalid_state'> {
   const order = await findOrder(db, businessId, orderId);
   if (!order) return 'not_found';
   if (!canDo('cancel', order.status as StoredStatus)) return 'invalid_state';
-  await db.update(orders).set({ status: 'canceled', canceledAt: now }).where(eq(orders.id, orderId));
+  await db
+    .update(orders)
+    .set({ status: 'canceled', canceledAt: now })
+    .where(eq(orders.id, orderId));
   await recordEvent(db, orderId, 'canceled', now, { courierId: order.courierId });
   return 'ok';
 }
@@ -154,12 +195,17 @@ export async function candidatesFor(db: AppDb, businessId: string, order: OrderR
   const open = await db
     .select()
     .from(orders)
-    .where(and(eq(orders.businessId, businessId), inArray(orders.status, ['assigned', 'picked_up'])))
+    .where(
+      and(eq(orders.businessId, businessId), inArray(orders.status, ['assigned', 'picked_up'])),
+    )
     .all();
   const ranked = active.map((c) => {
     const point = courierPoint(c);
     const mine = open.filter((o) => o.courierId === c.id);
-    const lateMin = Math.max(0, ...mine.map((o) => (now > o.dueAt ? Math.ceil((now - o.dueAt) / 60_000) : 0)));
+    const lateMin = Math.max(
+      0,
+      ...mine.map((o) => (now > o.dueAt ? Math.ceil((now - o.dueAt) / 60_000) : 0)),
+    );
     return {
       courierId: c.id,
       distanceM: point ? haversineM(point, pickup) : Number.MAX_SAFE_INTEGER,

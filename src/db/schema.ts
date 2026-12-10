@@ -1,4 +1,12 @@
-import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import {
+  index,
+  integer,
+  primaryKey,
+  real,
+  sqliteTable,
+  text,
+  uniqueIndex,
+} from 'drizzle-orm/sqlite-core';
 
 export const businesses = sqliteTable('businesses', {
   id: text('id').primaryKey(),
@@ -65,6 +73,7 @@ export const couriers = sqliteTable(
       .notNull()
       .references(() => businesses.id),
     name: text('name').notNull(),
+    phone: text('phone').notNull().default(''),
     vehicle: text('vehicle').notNull(),
     /** invited → active (after enrolment + consent) → removed. */
     state: text('state').notNull().default('invited'),
@@ -98,6 +107,7 @@ export const orders = sqliteTable(
       .references(() => businesses.id),
     number: integer('number').notNull(),
     customer: text('customer').notNull(),
+    customerPhone: text('customer_phone').notNull().default(''),
     address: text('address').notNull(),
     region: text('region').notNull(),
     note: text('note').notNull().default(''),
@@ -159,5 +169,8 @@ export const positions = sqliteTable(
     at: integer('at').notNull(),
     receivedAt: integer('received_at').notNull(),
   },
-  (t) => [primaryKey({ columns: [t.courierId, t.pointId] }), index('positions_order_idx').on(t.orderId, t.at)],
+  (t) => [
+    primaryKey({ columns: [t.courierId, t.pointId] }),
+    index('positions_order_idx').on(t.orderId, t.at),
+  ],
 );

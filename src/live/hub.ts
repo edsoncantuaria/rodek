@@ -33,7 +33,8 @@ export class LiveHub extends DurableObject<Env> {
       }
       return new Response(null, { status: 204 });
     }
-    if (request.headers.get('upgrade') !== 'websocket') return new Response('expected websocket', { status: 426 });
+    if (request.headers.get('upgrade') !== 'websocket')
+      return new Response('expected websocket', { status: 426 });
     const pair = new WebSocketPair();
     this.ctx.acceptWebSocket(pair[1]);
     pair[1].send(JSON.stringify({ type: 'hello' }));
