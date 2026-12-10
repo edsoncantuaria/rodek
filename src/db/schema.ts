@@ -1,0 +1,163 @@
+import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+
+export const businesses = sqliteTable('businesses', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  nextOrderNumber: integer('next_order_number').notNull().default(2041),
+  createdAt: integer('created_at').notNull(),
+});
+
+export const users = sqliteTable(
+  'users',
+  {
+    id: text('id').primaryKey(),
+    businessId: text('business_id')
+      .notNull()
+      .references(() => businesses.id),
+    email: text('email').notNull(),
+    name: text('name').notNull(),
+    passwordHash: text('password_hash').notNull(),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [uniqueIndex('users_email_uq').on(t.email)],
+);
+
+export const sessions = sqliteTable('sessions', {
+  tokenHash: text('token_hash').primaryKey(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => users.id),
+  expiresAt: integer('expires_at').notNull(),
+  createdAt: integer('created_at').notNull(),
+});
+
+export const passwordResets = sqliteTable('password_resets', {
+  tokenHash: text('token_hash').primaryKey(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => users.id),
+  expiresAt: integer('expires_at').notNull(),
+  usedAt: integer('used_at'),
+});
+
+/** Fixed-window counters for the sensitive routes (login, register, reset, enrolment, positions). */
+export const rateLimits = sqliteTable('rate_limits', {
+  key: text('key').primaryKey(),
+  count: integer('count').notNull(),
+  windowStart: integer('window_start').notNull(),
+});
+
+export const stores = sqliteTable('stores', {
+  id: text('id').primaryKey(),
+  businessId: text('business_id')
+    .notNull()
+    .references(() => businesses.id),
+  name: text('name').notNull(),
+  lat: real('lat').notNull(),
+  lng: real('lng').notNull(),
+});
+
+export const couriers = sqliteTable(
+  'couriers',
+  {
+    id: text('id').primaryKey(),
+    businessId: text('business_id')
+      .notNull()
+      .references(() => businesses.id),
+    name: text('name').notNull(),
+    vehicle: text('vehicle').notNull(),
+    /** invited → active (after enrolment + consent) → removed. */
+    state: text('state').notNull().default('invited'),
+    sharing: integer('sharing', { mode: 'boolean' }).notNull().default(true),
+    sharingChangedAt: integer('sharing_changed_at'),
+    inviteHash: text('invite_hash'),
+    inviteExpiresAt: integer('invite_expires_at'),
+    deviceTokenHash: text('device_token_hash'),
+    consentVersion: text('consent_version'),
+    consentedAt: integer('consented_at'),
+    battery: integer('battery'),
+    lastSeenAt: integer('last_seen_at'),
+    lastLat: real('last_lat'),
+    lastLng: real('last_lng'),
+    createdAt: integer('created_at').notNull(),
+    removedAt: integer('removed_at'),
+  },
+  (t) => [
+    index('couriers_business_idx').on(t.businessId),
+    uniqueIndex('couriers_invite_uq').on(t.inviteHash),
+    uniqueIndex('couriers_device_uq').on(t.deviceTokenHash),
+  ],
+);
+
+export const orders = sqliteTable(
+  'orders',
+  {
+    id: text('id').primaryKey(),
+    businessId: text('business_id')
+      .notNull()
+      .references(() => businesses.id),
+    number: integer('number').notNull(),
+    customer: text('customer').notNull(),
+    address: text('address').notNull(),
+    region: text('region').notNull(),
+    note: text('note').notNull().default(''),
+    storeId: text('store_id')
+      .notNull()
+      .references(() => stores.id),
+    destLat: real('dest_lat').notNull(),
+    destLng: real('dest_lng').notNull(),
+    /** pending | assigned | picked_up | delivered | canceled. "late" is derived, never stored. */
+    status: text('status').notNull().default('pending'),
+    courierId: text('courier_id').references(() => couriers.id),
+    codeHash: text('code_hash').notNull(),
+    codeAttempts: integer('code_attempts').notNull().default(0),
+    dueAt: integer('due_at').notNull(),
+    createdAt: integer('created_at').notNull(),
+    assignedAt: integer('assigned_at'),
+    pickedUpAt: integer('picked_up_at'),
+    deliveredAt: integer('delivered_at'),
+    canceledAt: integer('canceled_at'),
+    receivedBy: text('received_by').notNull().default(''),
+    distanceM: integer('distance_m'),
+  },
+  (t) => [
+    uniqueIndex('orders_number_uq').on(t.businessId, t.number),
+    index('orders_business_status_idx').on(t.businessId, t.status),
+    index('orders_courier_idx').on(t.courierId),
+  ],
+);
+
+export const orderEvents = sqliteTable(
+  'order_events',
+  {
+    id: text('id').primaryKey(),
+    orderId: text('order_id')
+      .notNull()
+      .references(() => orders.id),
+    type: text('type').notNull(),
+    at: integer('at').notNull(),
+    courierId: text('courier_id'),
+    detail: text('detail').notNull().default(''),
+  },
+  (t) => [index('order_events_order_idx').on(t.orderId, t.at)],
+);
+
+export const positions = sqliteTable(
+  'positions',
+  {
+    courierId: text('courier_id')
+      .notNull()
+      .references(() => couriers.id),
+    /** Client-generated id: re-sending the same point is a no-op (offline queue flush). */
+    pointId: text('point_id').notNull(),
+    orderId: text('order_id')
+      .notNull()
+      .references(() => orders.id),
+    lat: real('lat').notNull(),
+    lng: real('lng').notNull(),
+    accuracy: real('accuracy'),
+    at: integer('at').notNull(),
+    receivedAt: integer('received_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.courierId, t.pointId] }), index('positions_order_idx').on(t.orderId, t.at)],
+);

@@ -1,0 +1,59 @@
+import { z } from 'zod';
+import { REGION_IDS } from './city';
+
+const text = (min: number, max: number) => z.string().trim().min(min).max(max);
+
+export const orderInput = z.object({
+  customer: text(3, 80),
+  address: text(6, 120),
+  region: z.enum(REGION_IDS),
+  storeId: z.string().uuid(),
+  note: z.string().trim().max(140).default(''),
+});
+
+export const courierInput = z.object({ name: text(3, 60), vehicle: z.enum(['bike', 'moto']) });
+
+export const assignInput = z.object({
+  courierId: z.string().uuid(),
+  /** Courier the dispatcher saw on screen (null = none). A mismatch means someone else changed it first. */
+  expectedCourierId: z.string().uuid().nullable(),
+});
+
+export const enrollInput = z.object({
+  invite: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{8}$/, 'invalid_invite'),
+  consent: z.literal(true),
+  consentVersion: text(1, 20),
+});
+
+const lat = z.number().min(-90).max(90);
+const lng = z.number().min(-180).max(180);
+
+export const pointInput = z.object({
+  id: z.string().uuid(),
+  lat,
+  lng,
+  accuracy: z.number().min(0).max(5000).optional(),
+  at: z.number().int().positive(),
+});
+
+export const positionsInput = z.object({
+  points: z.array(pointInput).min(1).max(200),
+  battery: z.number().int().min(0).max(100).optional(),
+});
+
+export const deliverInput = z.object({
+  code: z.string().regex(/^\d{4}$/, 'invalid_code'),
+  receivedBy: z.string().trim().max(60).default(''),
+});
+
+export const ISSUE_KINDS = ['absent', 'address', 'no_code', 'other'] as const;
+export const issueInput = z.object({ kind: z.enum(ISSUE_KINDS) });
+
+export const sharingInput = z.object({ sharing: z.boolean() });
+
+export const PERIODS = ['today', 'yesterday', '7d', 'all'] as const;
+export const historyQuery = z.object({
+  period: z.enum(PERIODS).default('today'),
+  courierId: z.string().uuid().optional(),
+  q: z.string().trim().max(80).default(''),
+});

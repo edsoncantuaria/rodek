@@ -1,0 +1,31 @@
+name = "ronda"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static pages. API routes and the dispatcher pages go through the Worker first (session check).
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/painel", "/historico", "/equipe", "/painel.html", "/historico.html", "/equipe.html"]
+not_found_handling = "404-page"
+
+# One LiveHub per business fans position and order events out to the dispatch boards (WebSocket).
+[[durable_objects.bindings]]
+name = "LIVE"
+class_name = "LiveHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LiveHub"]
+
+# database_id is the placeholder used by `wrangler dev --local`. The real id is set only at
+# deploy time (wrangler d1 create ronda-db) — see "Deploying" in the README.
+[[d1_databases]]
+binding = "DB"
+database_name = "ronda-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+APP_URL = "http://127.0.0.1:8861"
