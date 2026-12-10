@@ -3,8 +3,10 @@ import { getCookie } from 'hono/cookie';
 import { requireSession, sameOriginOnly, SESSION_COOKIE } from './auth/middleware';
 import { sessionUser } from './auth/service';
 import { getDb } from './db/client';
-import type { AppBindings } from './env';
+import type { AppBindings, Env } from './env';
+import { purge, retentionDays } from './jobs/retention';
 import { openSocket } from './live/notify';
+import { accountRoutes } from './routes/account';
 import { authRoutes } from './routes/auth';
 import { cityRoutes } from './routes/city';
 import { courierAppRoutes } from './routes/courier-app';
@@ -24,6 +26,7 @@ app.route('/api/courier', courierAppRoutes);
 
 // Everything below needs a dispatcher session and only touches that business's data.
 app.use('/api/*', requireSession);
+app.route('/api/account', accountRoutes);
 app.route('/api/orders', orderRoutes);
 app.route('/api/couriers', courierRoutes);
 app.get('/api/live', (c) => {
@@ -43,4 +46,9 @@ app.get('/*', async (c) => {
   return c.env.ASSETS.fetch(c.req.raw);
 });
 
-export default app;
+export default {
+  fetch: app.fetch,
+  async scheduled(_event, env) {
+    await purge(getDb(env.DB), retentionDays(env.POSITION_RETENTION_DAYS), Date.now());
+  },
+} satisfies ExportedHandler<Env>;

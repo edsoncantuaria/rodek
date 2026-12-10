@@ -73,3 +73,5 @@ export const historyQuery = z.object({
   courierId: z.string().uuid().optional(),
   q: z.string().trim().max(80).default(''),
 });
+
+export const deleteAccountInput = z.object({ password: z.string().min(1).max(200) });

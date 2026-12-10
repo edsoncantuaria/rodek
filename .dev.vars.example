@@ -2,3 +2,5 @@
 # Password-reset e-mail goes through the mail relay (scripts/mail-relay.mjs), which speaks SMTP.
 MAIL_RELAY_URL=http://127.0.0.1:8791/send
 MAIL_RELAY_SECRET=
+# Days a recorded route is kept (default 90).
+POSITION_RETENTION_DAYS=
