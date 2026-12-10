@@ -1,11 +1,10 @@
 /* Writes capturas/<screen>-<width>.png for every screen at the four widths. Starts its own server. */
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { BASE_URL, prepare, startServer } from './server.mjs';
+import { enrolWithOrder } from './courier-demo.mjs';
+import { BASE_URL, DEMO, prepare, startServer } from './server.mjs';
 
 const SIZES = { 390: 844, 768: 1024, 1366: 768, 1440: 900 };
-const DEMO = { email: 'demo@ronda.test', password: 'demo-ronda-2026' };
-const INVITE = 'ROTA2026';
 
 const PUBLIC_PAGES = [
   ['landing', '/'],
@@ -79,22 +78,10 @@ async function run() {
 /** The courier app, enrolled with the demo invite and carrying an assigned order. */
 async function courierShots(browser, problems) {
   const dispatcher = await browser.newContext();
-  await dispatcher.request.post(`${BASE_URL}/api/auth/login`, { data: DEMO });
   const courier = await browser.newContext({ locale: 'pt-BR', reducedMotion: 'reduce' });
   const page = await courier.newPage();
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${BASE_URL}/app.html`);
-  await page.fill('#invite', INVITE);
-  await page.check('#consent');
-  await page.click('#start');
-  await page.waitForSelector('#refresh');
-  const queue = await (await dispatcher.request.get(`${BASE_URL}/api/orders`)).json();
-  const order = queue.orders.find((o) => o.label === 'R-2044');
-  const rui = queue.couriers.find((c) => c.name === 'Rui Camargo');
-  await dispatcher.request.post(`${BASE_URL}/api/orders/${order.id}/assign`, {
-    data: { courierId: rui.id, expectedCourierId: null },
-  });
-  await page.click('#refresh');
+  await enrolWithOrder(page, dispatcher);
   const states = [
     ['app-coleta', '#picked'],
     ['app-rota', '#arrived'],
