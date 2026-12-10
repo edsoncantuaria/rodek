@@ -7,7 +7,7 @@ compatibility_flags = ["nodejs_compat"]
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/api/*", "/painel", "/historico", "/equipe", "/painel.html", "/historico.html", "/equipe.html"]
+run_worker_first = ["/api/*", "/health", "/robots.txt", "/sitemap.xml", "/painel", "/historico", "/equipe", "/painel.html", "/historico.html", "/equipe.html"]
 not_found_handling = "404-page"
 
 # Daily clean-up of old routes and expired sessions (src/jobs/retention.ts).

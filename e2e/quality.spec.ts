@@ -41,6 +41,12 @@ for (const size of SIZES) {
   });
 }
 
+test('reduced motion shows the landing content at once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.revela:not(.on)')).toHaveCount(0);
+});
+
 test('dispatcher pages send visitors to sign-in', async ({ page }) => {
   await page.goto('/painel.html');
   await expect(page).toHaveURL(/entrar(\.html)?\?next=/);

@@ -12,12 +12,14 @@ import { cityRoutes } from './routes/city';
 import { courierAppRoutes } from './routes/courier-app';
 import { courierRoutes } from './routes/couriers';
 import { orderRoutes } from './routes/orders';
+import { seoRoutes } from './routes/seo';
 
 export { LiveHub } from './live/hub';
 
 export const app = new Hono<AppBindings>();
 
-app.get('/api/health', (c) => c.json({ ok: true }));
+app.on('GET', ['/health', '/api/health'], (c) => c.json({ ok: true }));
+app.route('/', seoRoutes);
 app.use('/api/*', sameOriginOnly);
 app.route('/api/city', cityRoutes);
 app.route('/api/auth', authRoutes);

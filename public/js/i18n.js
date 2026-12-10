@@ -1,4 +1,4 @@
-/* Ronda i18n: EN (default for new visitors outside Brazil), pt-BR and es. One flat dictionary per language. */
+/* Ronda i18n: EN by default, pt-BR and es follow the browser language. One flat dictionary per language. */
 import en from './i18n/en.js';
 import es from './i18n/es.js';
 import ptBR from './i18n/pt-BR.js';
@@ -20,14 +20,14 @@ function detect() {
     if (wanted?.toLowerCase().startsWith('es')) return 'es';
     if (wanted?.toLowerCase().startsWith('en')) return 'en';
   }
-  return 'pt-BR';
+  return 'en';
 }
 
 export const lang = detect();
 document.documentElement.lang = lang;
 
 export function t(key, vars = {}) {
-  const text = DICTS[lang][key] ?? ptBR[key] ?? key;
+  const text = DICTS[lang][key] ?? en[key] ?? key;
   return text.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''));
 }
 
