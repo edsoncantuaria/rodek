@@ -1,0 +1,219 @@
+/* Ronda shared UI: escaping, info popovers, menu, system modal (never alert/confirm/prompt), toast. */
+import { icon } from './icons.js';
+import { applyStatic, t } from './i18n.js';
+
+export { icon };
+
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+
+export const logoMark = () =>
+  '<svg viewBox="0 0 28 34" aria-hidden="true"><path d="M14 33C7 25 2 20.5 2 13.5a12 12 0 0 1 24 0C26 20.5 21 25 14 33z" fill="#d2380f"/><circle cx="14" cy="13.5" r="6.6" fill="#f6f8f7"/><path d="M14 13.5 18.5 9" stroke="#15181b" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="13.5" r="1.9" fill="#15181b"/></svg>';
+
+const CLOSE_ALL = 'ronda:close-popovers';
+
+/** ⓘ popover: <span class="info" data-info="text"> becomes a button that opens a small note. */
+export function initInfos(root = document) {
+  for (const wrap of root.querySelectorAll('.info[data-info]:not([data-ready])')) {
+    wrap.dataset.ready = '1';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', wrap.dataset.label ?? t('common.moreInfo'));
+    button.setAttribute('aria-expanded', 'false');
+    button.textContent = 'i';
+    wrap.appendChild(button);
+    let pop = null;
+    const close = () => {
+      pop?.remove();
+      pop = null;
+      button.setAttribute('aria-expanded', 'false');
+    };
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (pop) return close();
+      document.dispatchEvent(new CustomEvent(CLOSE_ALL));
+      pop = document.createElement('div');
+      pop.className = `popover ${wrap.dataset.pos ?? ''}`;
+      pop.setAttribute('role', 'status');
+      pop.textContent = wrap.dataset.info;
+      wrap.appendChild(pop);
+      button.setAttribute('aria-expanded', 'true');
+      const box = pop.getBoundingClientRect();
+      if (box.right > innerWidth - 8)
+        Object.assign(pop.style, { transform: 'none', left: 'auto', right: '0' });
+      else if (box.left < 8) Object.assign(pop.style, { transform: 'none', left: '0' });
+    });
+    document.addEventListener(CLOSE_ALL, close);
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', (event) => event.key === 'Escape' && close());
+  }
+}
+
+/** ⋯ menu. items: [{label, action, danger, icon} | '-'] or a function returning them. */
+export function menu(button, items, { above = false } = {}) {
+  let open = null;
+  const close = (restoreFocus) => {
+    if (!open) return;
+    open.remove();
+    open = null;
+    button.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) button.focus();
+  };
+  button.setAttribute('aria-haspopup', 'menu');
+  button.setAttribute('aria-expanded', 'false');
+  button.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (open) return close(true);
+    document.dispatchEvent(new CustomEvent(CLOSE_ALL));
+    const box = document.createElement('div');
+    box.className = `menu${above ? ' acima' : ''}`;
+    box.setAttribute('role', 'menu');
+    for (const item of typeof items === 'function' ? items() : items) {
+      if (item === '-') {
+        box.appendChild(document.createElement('hr'));
+        continue;
+      }
+      const entry = document.createElement('button');
+      entry.type = 'button';
+      entry.setAttribute('role', 'menuitem');
+      if (item.danger) entry.className = 'perigo';
+      entry.innerHTML = `${item.icon ? icon(item.icon) : ''}<span>${esc(item.label)}</span>`;
+      entry.addEventListener('click', () => {
+        close(false);
+        item.action();
+      });
+      box.appendChild(entry);
+    }
+    button.parentNode.appendChild(box);
+    open = box;
+    button.setAttribute('aria-expanded', 'true');
+    if (box.getBoundingClientRect().left < 8)
+      Object.assign(box.style, { right: 'auto', left: '0' });
+    box.querySelector('button')?.focus();
+    box.addEventListener('keydown', (e) => {
+      const all = [...box.querySelectorAll('button')];
+      const at = all.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        all[(at + 1) % all.length].focus();
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        all[(at - 1 + all.length) % all.length].focus();
+      }
+    });
+  });
+  document.addEventListener('click', () => close(false));
+  document.addEventListener(CLOSE_ALL, () => close(false));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && open && close(true));
+}
+
+/**
+ * System modal. actions: [{label, primary, run(modalEl) -> false to keep open}].
+ * Has its own close button, Esc, focus trap and returns focus to the opener.
+ */
+export function modal({ title, body = '', actions = [], alert = false, onClose }) {
+  const opener = document.activeElement;
+  const veil = document.createElement('div');
+  veil.className = 'veu';
+  const box = document.createElement('div');
+  box.className = 'modal placa';
+  box.setAttribute('role', alert ? 'alertdialog' : 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  const titleId = `m${Math.random().toString(36).slice(2, 7)}`;
+  box.setAttribute('aria-labelledby', titleId);
+  box.innerHTML = `<button class="btn btn--icone modal__fechar" type="button" aria-label="${esc(t('common.close'))}">${icon('fechar')}</button><h2 id="${titleId}">${esc(title)}</h2>${body}<div class="modal__acoes"></div>`;
+  const bar = box.querySelector('.modal__acoes');
+  const close = () => {
+    veil.remove();
+    document.removeEventListener('keydown', onKey, true);
+    opener?.focus?.();
+    onClose?.();
+  };
+  for (const action of actions) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `btn${action.primary ? ' btn--acao' : ''}`;
+    b.textContent = action.label;
+    b.addEventListener('click', async () => {
+      if ((await action.run?.(box, b)) !== false) close();
+    });
+    bar.appendChild(b);
+  }
+  box.querySelector('.modal__fechar').addEventListener('click', close);
+  function onKey(e) {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      close();
+    }
+    if (e.key !== 'Tab') return;
+    const focusable = box.querySelectorAll(
+      'button:not([disabled]), input, select, textarea, [href], [role=combobox]',
+    );
+    if (!focusable.length) return;
+    const [first, last] = [focusable[0], focusable[focusable.length - 1]];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+  document.addEventListener('keydown', onKey, true);
+  veil.appendChild(box);
+  document.body.appendChild(veil);
+  veil.addEventListener('mousedown', (e) => e.target === veil && !alert && close());
+  initInfos(box);
+  (
+    box.querySelector('[autofocus]') ??
+    box.querySelector('input, select, textarea') ??
+    (alert ? bar.querySelector('.btn:not(.btn--acao)') : null) ??
+    bar.querySelector('.btn')
+  )?.focus();
+  return { close, el: box };
+}
+
+export function confirmDialog({ title, text, cancel, confirm, run }) {
+  return modal({
+    title,
+    alert: true,
+    body: `<p>${esc(text)}</p>`,
+    actions: [{ label: cancel ?? t('common.back') }, { label: confirm, primary: true, run }],
+  });
+}
+
+export function toast(text) {
+  let host = document.querySelector('.toasts');
+  if (!host) {
+    host = document.createElement('div');
+    host.className = 'toasts';
+    host.setAttribute('aria-live', 'polite');
+    document.body.appendChild(host);
+  }
+  const node = document.createElement('div');
+  node.className = 'toast';
+  node.textContent = text;
+  host.appendChild(node);
+  setTimeout(() => node.remove(), 3800);
+}
+
+/** Language buttons (aria-pressed); the page reloads in the new language. */
+export function langSwitch(host, setLang, current, langs) {
+  host.innerHTML = langs
+    .map(
+      ([code, label]) =>
+        `<button type="button" data-lang="${code}" aria-pressed="${code === current}" lang="${code}">${esc(label)}</button>`,
+    )
+    .join('');
+  host.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-lang]');
+    if (b && b.dataset.lang !== current) setLang(b.dataset.lang);
+  });
+}
+
+export function boot() {
+  applyStatic();
+  initInfos();
+  for (const node of document.querySelectorAll('[data-marca]')) node.innerHTML = logoMark();
+}

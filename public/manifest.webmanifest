@@ -1,0 +1,10 @@
+{
+  "name": "Ronda",
+  "short_name": "Ronda",
+  "description": "Last-mile dispatch board and courier app",
+  "start_url": "/app.html",
+  "display": "standalone",
+  "background_color": "#e4e7e6",
+  "theme_color": "#e4e7e6",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

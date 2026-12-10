@@ -1,0 +1,332 @@
+/* Ronda — status, popover, menu, modal, aviso, toast, marca e movimento. */
+/* status: ícone + texto, nunca só cor */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: var(--t-micro);
+  white-space: nowrap;
+}
+.status i {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  flex: none;
+  border: 2px solid currentColor;
+}
+.status--sem i {
+  border-radius: 2px;
+  background: transparent;
+}
+.status--caminho i {
+  border-radius: 50%;
+  background: var(--asfalto);
+  border-color: var(--asfalto);
+}
+.status--coleta i {
+  border-radius: 50%;
+  background: transparent;
+  border-color: var(--asfalto);
+}
+.status--ok {
+  color: var(--ok);
+}
+.status--ok i {
+  border-radius: 50%;
+  background: var(--ok);
+}
+.status--atraso {
+  color: var(--aviso);
+}
+.status--atraso i {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-bottom: 10px solid var(--aviso);
+  border-top: 0;
+  background: none;
+}
+.status--cancelado {
+  color: var(--sinal);
+  text-decoration: line-through;
+}
+.status--cancelado i {
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* popover ⓘ */
+.info {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+.info > button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin: -10px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: var(--sinal);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1;
+  font-family: var(--fonte);
+}
+.info > button::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+.info > button span,
+.info > button {
+  text-align: center;
+}
+.info > button:hover {
+  color: var(--asfalto);
+}
+.popover {
+  position: absolute;
+  z-index: 60;
+  left: 50%;
+  top: calc(100% + 8px);
+  width: min(280px, 78vw);
+  transform: translateX(-50%);
+  padding: 12px 14px;
+  font-size: var(--t-micro);
+  line-height: 1.4;
+  font-weight: 500;
+  background: var(--asfalto);
+  color: var(--chapa);
+  border-radius: var(--raio-pequeno);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.popover.esq {
+  left: 0;
+  transform: none;
+}
+.popover.dir {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.popover.acima {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+/* menu ⋯ */
+.menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.menu {
+  position: absolute;
+  z-index: 70;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 230px;
+  padding: 6px;
+  background: var(--chapa);
+  border: 1px solid var(--asfalto);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+.menu.acima {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.menu button:hover,
+.menu button:focus-visible {
+  background: var(--concreto);
+}
+.menu hr {
+  border: 0;
+  border-top: 1px solid var(--meio-fio);
+  margin: 4px 0;
+}
+.menu .perigo {
+  color: var(--vermelhao-escuro);
+}
+
+/* modal do sistema */
+.veu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--e3);
+  background: rgba(21, 24, 27, 0.55);
+  animation: veu-in var(--m-transicao) var(--curva);
+}
+.modal {
+  width: min(460px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: var(--e4) var(--e4) var(--e3);
+  animation: modal-in var(--m-transicao) var(--curva);
+}
+.modal h2 {
+  font-size: var(--t-h3);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--e2);
+}
+.modal p {
+  color: var(--sinal);
+}
+.modal__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  justify-content: flex-end;
+  margin-top: var(--e3);
+  padding-top: var(--e3);
+}
+.modal .campo {
+  margin-top: var(--e3);
+}
+.modal .grade2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e3);
+}
+@keyframes veu-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* aviso inline */
+.aviso {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: var(--raio-pequeno);
+  background: var(--aviso-fundo);
+  color: #4d3400;
+  font-weight: 600;
+  font-size: var(--t-micro);
+}
+.aviso--ok {
+  background: var(--ok-fundo);
+  color: #0f4a33;
+}
+.aviso--neutro {
+  background: var(--concreto);
+  color: var(--asfalto);
+}
+
+/* toast */
+.toasts {
+  position: fixed;
+  z-index: 120;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 8px;
+  width: min(420px, calc(100vw - 24px));
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  padding: 12px 16px;
+  background: var(--asfalto);
+  color: var(--chapa);
+  border-radius: var(--raio-pequeno);
+  font-weight: 600;
+  animation: toast-in var(--m-transicao) var(--curva);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* marca */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.marca svg {
+  width: 28px;
+  height: 34px;
+}
+
+/* movimento: entrada de item novo */
+.entra {
+  animation: entra var(--m-transicao) var(--curva) both;
+}
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
