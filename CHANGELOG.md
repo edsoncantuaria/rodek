@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.0 - 2026-12-11
+
+Production readiness: real providers, real charges, real tiles, wider tests.
+
+- **Payments**: charge the delivery fee (and an optional monthly subscription) through
+  Mercado Pago or Stripe, chosen by `PAYMENT_PROVIDER`. Pix with a copy-and-paste code, card
+  through the hosted checkout with up to 12 installments, and partial payments (part now, the
+  rest later). Provider webhooks are verified in constant time (Mercado Pago `x-signature`
+  manifest, Stripe raw-body signature) and settle real state: payment rows, the order timeline
+  and the subscription. The receipt shows the fee and what was actually paid.
+- **Map**: the board draws raster tiles from the source in `MAP_TILE_URL` (with attribution),
+  falling back to the drawn city offline. Address search through a geocoding provider
+  (`nominatim` by default, `photon` or `mapbox` by env, deployment identified by
+  `GEOCODE_CONTACT`); the picked address becomes the order's destination.
+- **E-mail**: password reset goes through SMTP directly from the Worker (`SMTP_*` env), replacing
+  the external relay script. Without SMTP the failure is visible (503), never a fake "ok", and
+  the reset token is never exposed in the response.
+- **Tests**: 63 unit/integration tests and 38 end-to-end tests, covering sign-up, orders,
+  assignment, the courier round (offline queue, lock on the third wrong code), payment,
+  password recovery and the tiled map, at 390, 768, 1366 and 1440 px.
+- **Config**: `wrangler.toml` no longer carries a placeholder `database_id` (the deploy step
+  creates the D1 database and you paste the id); every provider credential is an environment
+  variable; `.env.example` and `.dev.vars.example` hold only the names. The demo seed is an
+  explicit optional command and no credentials live in the README.
+
 ## 1.0.0 - 2026-12-10
 
 First version.

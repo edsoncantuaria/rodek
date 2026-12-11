@@ -20,7 +20,7 @@ Panel de despacho en vivo y app del repartidor para operaciones pequeñas: una p
 </div>
 
 > [!IMPORTANT]
-> Producto de demostración. La ciudad, las tiendas, las personas y los pedidos de la demo son ficticios. No está publicado como servicio.
+> Producto en producción. Las escenas de las imágenes son ilustrativas: los datos de ejemplo son ficticios.
 
 <p align="center"><img src="docs/assets/preview.gif" alt="Asignación de un repartidor en el panel en vivo y el historial de entregas" width="760"></p>
 
@@ -32,12 +32,13 @@ Documentación (en inglés): [openapi.yaml](openapi.yaml) · [protocol](docs/pro
 
 El despacho ve la cola y a cada repartidor en un mapa MapLibre, asigna pedidos y los sigue por WebSocket. El repartidor acepta reglas claras de ubicación, confirma la recogida y cierra la entrega con el código de 4 dígitos del cliente. Las posiciones registradas sin señal esperan en una cola en el teléfono y se envían después, sin duplicados.
 
+La entrega se cobra de verdad con Mercado Pago o Stripe (Pix o tarjeta en hasta 12 cuotas, total o parcial), el mapa dibuja mosaicos raster compatibles con OpenStreetMap de la fuente que configures, y la dirección de la entrega se busca con un proveedor de geocodificación (Nominatim por defecto).
+
 El backend es un Cloudflare Worker (Hono) con D1 y un Durable Object por negocio. La app del repartidor está hecha en Flutter, con una versión en el navegador en `/app.html` para probarla.
 
 ## Qué no es
 
-- Sin pagos, precios, optimización de rutas ni búsqueda de direcciones.
-- Sin mosaicos de mapa reales: la ciudad la genera la propia aplicación.
+- Sin optimización de rutas: el trayecto planeado es la línea en L entre recogida y entrega.
 - Un usuario de despacho por negocio, sin roles.
 - La versión iOS no se ha compilado ni probado en un dispositivo; el consumo de batería no se ha medido.
 
@@ -50,20 +51,10 @@ Requiere Node 22 o posterior. No hace falta cuenta, clave ni red salvo para inst
 ```sh
 npm ci
 npm run db:migrate:local
-npm run seed:demo
 npm run dev
 ```
 
-`npm run seed:demo` muestra:
-
-```
-Demo business ready.
-  e-mail:   demo@ronda.test
-  password: demo-ronda-2026
-  courier app invite: ROTA2026
-```
-
-Abre <http://localhost:8861>. Ejecuta el seed con `npm run dev` detenido. Las credenciales de demostración solo sirven en tu base local.
+Abre <http://localhost:8861> y crea la cuenta de tu operación en la pantalla de entrada. Opcional, para una mirada guiada: `npm run seed:demo` (con el dev detenido) llena la base local con un negocio ficticio; el comando imprime las credenciales solo en tu terminal.
 
 ## Funciones
 
@@ -102,7 +93,7 @@ Abre <http://localhost:8861>. Ejecuta el seed con `npm run dev` detenido. Las cr
 
 ## Cómo probar
 
-Los mismos comandos que el [CI](.github/workflows/ci.yml). No se necesita ningún secreto; el correo usa un doble local.
+Los mismos comandos que el [CI](.github/workflows/ci.yml). No se necesita ningún secreto: el correo, la geocodificación, los mosaicos y los proveedores de pago son dobles locales que solo existen en las pruebas.
 
 ```sh
 npm ci
@@ -117,9 +108,35 @@ cd apps/courier && flutter pub get && flutter analyze && flutter test
 
 ## Configuración
 
-El correo de restablecimiento pasa por un relay SMTP: copia `.env.example` a `.env` y `.dev.vars.example` a `.dev.vars`, usa el mismo `MAIL_RELAY_SECRET` en ambos y ejecuta `npm run mail-relay`. Sin él la app avisa de que el correo no está disponible. `POSITION_RETENTION_DAYS` fija cuántos días se guardan las rutas (90).
+Copia `.dev.vars.example` a `.dev.vars` para `wrangler dev` (fuera de git). En producción, los valores sin secreto van en `[vars]` del `wrangler.toml` y los secretos en `wrangler secret put <NOMBRE>`. Solo los nombres de las variables están en el repositorio. La tabla completa de variables y cómo obtener cada credencial está en el [README en inglês](README.md#configuration) y en el [README em português](README.pt-BR.md#configuracao); los nombres están en `.dev.vars.example`.
 
-Despliegue: `wrangler d1 create ronda-db`, pon el id devuelto y tu dirección (`APP_URL`) en `wrangler.toml`, aplica las migraciones con `--remote`, define los secretos y ejecuta `wrangler deploy`.
+## Despliegue
+
+```sh
+# 1. crea la base D1 y pega el database_id devuelto en el wrangler.toml
+npx wrangler d1 create ronda-db
+
+# 2. aplica el esquema
+npx wrangler d1 migrations apply ronda-db --remote
+
+# 3. define APP_URL (y las demás variables sin secreto) en [vars] del wrangler.toml
+
+# 4. secretos (repite wrangler secret put para cada uno que uses)
+npx wrangler secret put SMTP_HOST
+npx wrangler secret put SMTP_PORT
+npx wrangler secret put SMTP_USER
+npx wrangler secret put SMTP_PASS
+npx wrangler secret put SMTP_FROM
+npx wrangler secret put MERCADOPAGO_ACCESS_TOKEN
+npx wrangler secret put MERCADOPAGO_WEBHOOK_SECRET
+npx wrangler secret put STRIPE_SECRET_KEY
+npx wrangler secret put STRIPE_WEBHOOK_SECRET
+
+# 5. publica
+npx wrangler deploy
+```
+
+Tras el primer despliegue, registra los webhooks en los proveedores (URLs en la tabla del README) — son ellos los que mantienen panel, comprobantes y suscripción al día.
 
 ## Estructura
 
@@ -133,7 +150,7 @@ Despliegue: `wrangler d1 create ronda-db`, pon el id devuelto y tu dirección (`
 
 ## Preguntas
 
-**¿Por qué no usar mosaicos de OpenStreetMap?** La ciudad es ficticia. En [decisions](docs/decisions.md#maps-and-tiles) se explica cómo conectar una fuente real.
+**¿Por qué no usar mosaicos de OpenStreetMap por defecto?** La [política de uso de mosaicos](https://operations.osmfoundation.org/policies/tiles/) pide que el tráfico de producción use self-host o un proveedor que lo permita. `MAP_TILE_URL` apunta el panel al tuyo; sin él el panel dibuja su propia ciudad, como corren el demo local y las pruebas.
 
 **¿La app rastrea todo el día?** No. Solo entre la recogida y la entrega, con el compartir activado.
 
@@ -144,7 +161,8 @@ Despliegue: `wrangler d1 create ronda-db`, pon el id devuelto y tu dirección (`
 - [x] Panel, historial, equipo y comprobantes
 - [x] App del repartidor (Flutter y navegador) con cola sin conexión
 - [x] EN, PT-BR, ES
-- [ ] Fuente de mosaicos real y búsqueda de direcciones
+- [x] Fuente de mosaicos real y búsqueda de direcciones
+- [x] Tarifa de entrega y suscripción (Mercado Pago o Stripe)
 - [ ] Gestión de tiendas y más de un usuario de despacho
 - [ ] Compilación iOS y medición de batería
 

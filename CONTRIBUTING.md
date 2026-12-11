@@ -1,6 +1,6 @@
 # Contributing
 
-1. `npm ci`, then `npm run db:migrate:local && npm run seed:demo && npm run dev`.
+1. `npm ci`, then `npm run db:migrate:local && npm run dev` (optional local demo: `npm run seed:demo`).
 2. Keep changes small. Business rules go in `src/domain` or `src/services`; routes only validate,
    call and answer.
 3. Before opening a pull request: `npm run check && npm test && npm run test:e2e`, and for the

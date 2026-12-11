@@ -2,6 +2,8 @@
 # Only the variable NAMES live here — fill the values in your local copy.
 APP_URL=
 POSITION_RETENTION_DAYS=
+# Attempts per window on login/register/forgot (default 5). Raise behind shared NATs.
+AUTH_LIMITS_MAX=
 # Map tiles drawn under the pins (raster). Must honor the provider's usage policy;
 # for production traffic self-host or use a paid provider (see README "Configuration").
 MAP_TILE_URL=
