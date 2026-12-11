@@ -54,4 +54,12 @@ export default {
   'account.deleteConfirm': 'Delete everything',
   'account.passwordNeeded': 'Type your password to confirm.',
   'account.wrongPassword': 'Wrong password.',
+  'sub.title': 'Subscription',
+  'sub.intro': 'Monthly plan for the operation: {price}/month.',
+  'sub.active': 'Active until {date}.',
+  'sub.inactive': 'No active subscription.',
+  'sub.subscribe': 'Subscribe',
+  'sub.manage': 'Manage at the provider',
+  'sub.opened': 'The subscription checkout opened in a new tab.',
+  'sub.menu': 'Subscription',
 };

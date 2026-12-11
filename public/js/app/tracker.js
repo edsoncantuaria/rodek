@@ -1,4 +1,4 @@
-/* Position tracking: GPS (or the demo route), filtered, queued offline, flushed in batches. */
+/* Position tracking: GPS, filtered, queued offline, flushed in batches. */
 import { post } from '../api.js';
 import { createQueue } from '../queue.js';
 import { getToken } from './session.js';
@@ -7,8 +7,6 @@ const FLUSH_MS = 10000;
 /** A fix closer than this to the last stored one is skipped, unless HEARTBEAT_MS has passed. */
 const MIN_MOVE_M = 15;
 const HEARTBEAT_MS = 30000;
-const SIM_STEP_MS = 2000;
-const SIM_SPEED = 0.012;
 
 const queue = createQueue(localStorage);
 
@@ -30,7 +28,6 @@ async function batteryLevel() {
 }
 
 let watchId = null;
-let simTimer = 0;
 let flushTimer = 0;
 let lastKept = null;
 /** Called with the fix on every kept point and without arguments when the queue size changes. */
@@ -66,29 +63,12 @@ export async function flush() {
 
 export const queued = () => queue.size();
 
-/** Starts sending. `simulate` walks `route` ([{lat,lng}]) instead of asking the device for GPS. */
-export function startTracking({ simulate, route, changed }) {
+/** Starts sending positions while the courier is on a route. */
+export function startTracking({ changed }) {
   stopTracking();
   onChange = changed;
   flushTimer = setInterval(() => flush().catch(() => {}), FLUSH_MS);
   addEventListener('online', onOnline);
-  if (simulate && route?.length) {
-    let progress = 0;
-    simTimer = setInterval(() => {
-      progress = Math.min(0.97, progress + SIM_SPEED);
-      const total = route.length - 1;
-      const seg = Math.min(total - 1, Math.floor(progress * total));
-      const f = progress * total - seg;
-      const [a, b] = [route[seg], route[seg + 1]];
-      keep({
-        lat: a.lat + (b.lat - a.lat) * f,
-        lng: a.lng + (b.lng - a.lng) * f,
-        accuracy: 8,
-        at: Date.now(),
-      });
-    }, SIM_STEP_MS);
-    return;
-  }
   if (!('geolocation' in navigator)) return;
   watchId = navigator.geolocation.watchPosition(
     (pos) =>
@@ -108,7 +88,6 @@ const onOnline = () => flush().catch(() => {});
 export function stopTracking() {
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
   watchId = null;
-  clearInterval(simTimer);
   clearInterval(flushTimer);
   removeEventListener('online', onOnline);
   lastKept = null;

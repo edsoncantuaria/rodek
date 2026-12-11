@@ -57,6 +57,10 @@ export const longDay = (ms) =>
   formatter({ weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }).format(ms);
 export const km = (meters) =>
   (meters / 1000).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+/** Money in the operation's currency (cents), for the payment receipt. */
+export const money = (cents, currency = 'BRL') =>
+  (cents / 100).toLocaleString(lang, { style: 'currency', currency });
 export const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 /** Formats a Brazilian phone ("21999990000") for display. */

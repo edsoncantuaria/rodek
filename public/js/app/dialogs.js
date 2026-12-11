@@ -18,7 +18,7 @@ export function navigate() {
   };
   const m = modal({
     title: t('app.navTitle'),
-    body: `<p>${t('app.navBody', { dest: A.view === 'pickup' ? o.store.name : o.address })}</p><p class="micro">${t('app.navDemo')}</p>
+    body: `<p>${t('app.navBody', { dest: A.view === 'pickup' ? o.store.name : o.address })}</p>
       <div class="opcoes-nav">${Object.keys(links)
         .map(
           (n) =>

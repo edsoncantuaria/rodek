@@ -59,16 +59,23 @@ export function createMap(container, city, label) {
   }
   gl.touchZoomRotate.disableRotation();
 
-  for (const l of cityShapes(city).labels) {
-    const node = element(`mp-rotulo ${l.cls}`);
-    node.textContent = l.text;
-    const marker = new maplibre.Marker({
-      element: node,
-      rotation: l.rot,
-      rotationAlignment: 'map',
-    });
-    marker.setLngLat(view.lngLat([l.x, l.y])).addTo(gl);
-    decorative(node);
+  // Real tiles carry their own labels; the drawn city adds its own street names.
+  if (!city.tiles?.url) {
+    for (const l of cityShapes(city).labels) {
+      const node = element(`mp-rotulo ${l.cls}`);
+      node.textContent = l.text;
+      const marker = new maplibre.Marker({
+        element: node,
+        rotation: l.rot,
+        rotationAlignment: 'map',
+      });
+      marker.setLngLat(view.lngLat([l.x, l.y])).addTo(gl);
+      decorative(node);
+    }
+  } else {
+    gl.addControl(
+      new maplibre.AttributionControl({ customAttribution: city.tiles.attribution }),
+    );
   }
 
   const routes = new Map();

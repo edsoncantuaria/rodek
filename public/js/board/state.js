@@ -6,6 +6,7 @@ export const S = {
   orders: [],
   couriers: [],
   stores: [],
+  payments: null,
   sel: null,
   detail: null,
   filter: 'todos',

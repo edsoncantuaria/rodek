@@ -1,6 +1,7 @@
 /* The order panel (right column): customer, route, courier, progress, direct contact. */
 import { clock, formatPhone, t } from '../i18n.js';
 import { pinIcon } from '../map.js';
+import { chargeHtml, chargeable } from './payments.js';
 import { esc, icon, initInfos, menu } from '../ui.js';
 import { statusHtml } from './list.js';
 import { S, ago, current } from './state.js';
@@ -62,12 +63,16 @@ function courierCard(o) {
 }
 
 function footerHtml(o) {
+  const charge = chargeable(o)
+    ? `<button class="btn" type="button" data-acao="charge">${t('pay.chargeButton')}</button>`
+    : '';
   if (o.storedStatus === 'pending')
-    return `<button class="btn btn--acao" type="button" data-acao="assign">${t('order.assign')}</button>`;
+    return `<button class="btn btn--acao" type="button" data-acao="assign">${t('order.assign')}</button>${charge}`;
   if (o.storedStatus === 'delivered')
-    return `<a class="btn" href="historico.html?id=${o.id}">${t('order.viewReceipt')}</a>`;
-  if (o.storedStatus === 'canceled') return '';
-  return `<button class="btn" type="button" data-acao="reassign">${t('order.reassign')}</button>`;
+    return `<a class="btn" href="historico.html?id=${o.id}">${t('order.viewReceipt')}</a>${charge}`;
+  if (o.storedStatus === 'canceled')
+    return charge;
+  return `<button class="btn" type="button" data-acao="reassign">${t('order.reassign')}</button>${charge}`;
 }
 
 export function renderInspector() {
@@ -93,7 +98,8 @@ export function renderInspector() {
         <div class="linha">${pinIcon('dest')}</div><p><b>${esc(o.regionName)}</b><span class="micro">${t('order.dropoff')}</span></p></div></div>
       <div class="bloco"><span class="rotulo">${t('order.courier')} <span class="info" data-info="${esc(t('order.courierInfo'))}" data-label="${esc(t('order.courierInfoLabel'))}" data-pos="esq"></span></span>${courierCard(o)}</div>
       <div class="bloco"><span class="rotulo">${t('order.progress')} <span class="info" data-info="${esc(t('order.progressInfo'))}" data-label="${esc(t('order.progressInfoLabel'))}" data-pos="esq"></span></span>
-        <ol class="passos">${stepsHtml(o)}</ol>${issueHtml(o)}</div></div>
+        <ol class="passos">${stepsHtml(o)}</ol>${issueHtml(o)}</div>
+      ${chargeHtml(o)}</div>
     ${footerHtml(o) ? `<div class="inspetor__rodape">${footerHtml(o)}</div>` : ''}`;
   const more = $('#menu-ped');
   if (more) {

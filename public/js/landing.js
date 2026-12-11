@@ -1,5 +1,5 @@
 /* Landing: the route draws itself on the poster, a replay ruler you can drag, reveals on scroll. */
-import { loadCity } from './city.js';
+import { loadCity, mapAria } from './city.js';
 import { bbox, pointAt } from './geo.js';
 import { LANGS, lang, setLang, t } from './i18n.js';
 import { createMap, pinIcon } from './map.js';
@@ -15,19 +15,20 @@ document.documentElement.classList.add('js');
 
 const gridRoute = (city, nodes) => nodes.map(([ix, iy]) => [city.grid.x[ix], city.grid.y[iy]]);
 
-function legend() {
+function legend(city) {
   const items = [
     [pinIcon('courier', t('legend.courierLetter')), t('legend.courier')],
     [pinIcon('store'), t('legend.pickup')],
     [pinIcon('dest'), t('legend.dropoff')],
   ];
+  const source = city?.tiles?.url ? city.tiles.attribution : t('legend.city');
   $('#legenda').innerHTML =
     items.map(([svg, label]) => `<li>${svg}${label}</li>`).join('') +
-    `<li class="micro cartaz__fonte">${t('legend.city')}</li>`;
+    `<li class="micro cartaz__fonte">${source}</li>`;
 }
 
 function hero(city) {
-  const map = createMap($('#mapa-hero'), city, t('map.aria'));
+  const map = createMap($('#mapa-hero'), city, mapAria(city));
   const route = gridRoute(city, [
     [1, 1],
     [1, 3],
@@ -75,7 +76,7 @@ function hero(city) {
 }
 
 function replay(city) {
-  const map = createMap($('#mapa-replay'), city, t('map.aria'));
+  const map = createMap($('#mapa-replay'), city, mapAria(city));
   const route = gridRoute(city, [
     [1, 1],
     [1, 3],
@@ -173,7 +174,7 @@ function reveal() {
 async function start() {
   boot();
   const city = await loadCity();
-  legend();
+  legend(city);
   hero(city);
   replay(city);
   reveal();

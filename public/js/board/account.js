@@ -1,8 +1,10 @@
-/* Account entries of the board menu: data export and account removal (password again). */
+/* Account entries of the board menu: subscription, data export and account removal (password again). */
 import { post } from '../api.js';
 import { apiMessage } from '../forms.js';
 import { t } from '../i18n.js';
 import { esc, modal, toast } from '../ui.js';
+import { S } from './state.js';
+import { openSubscription } from './payments.js';
 
 function removeAccount() {
   modal({
@@ -40,6 +42,9 @@ function removeAccount() {
 }
 
 export const accountItems = () => [
+  ...(S.payments?.subscriptionEnabled
+    ? [{ label: t('sub.menu'), icon: 'relogio', action: () => void openSubscription() }]
+    : []),
   {
     label: t('account.export'),
     icon: 'baixar',

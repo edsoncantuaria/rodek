@@ -85,15 +85,12 @@ export default {
   'app.pausedToast': 'Sharing stopped.',
   'app.navTitle': 'Open navigation',
   'app.navBody': 'Which app should open the way to {dest}?',
-  'app.navDemo': 'In the demo the city is fictional: the maps app opens the equivalent area.',
   'app.issueTitle': 'Report a delivery problem',
   'app.issueBody':
     'Dispatch is told now, with my position, and decides the next step. The order stays with me until then.',
   'app.issueKind': 'Problem type',
   'app.issueSend': 'Notify dispatch',
   'app.issueSent': 'Dispatch notified: {what}.',
-  'app.useRealGps': 'Use the device GPS',
-  'app.useSimGps': 'Use simulated position (demo)',
   'app.leave': 'Leave the app',
   'app.leaveTitle': 'Leave the app?',
   'app.leaveText':

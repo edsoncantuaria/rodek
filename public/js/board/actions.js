@@ -1,5 +1,6 @@
 /* Dispatcher actions: new order, assign / reassign, cancel. All confirmations are system modals. */
 import { ApiError, get, post } from '../api.js';
+import { addressSearch } from './address-search.js';
 import { createDropdown } from '../dropdown.js';
 import { apiMessage, fieldError, showServerErrors, validPhone, normalizePhone } from '../forms.js';
 import { clock, km, t } from '../i18n.js';
@@ -18,12 +19,14 @@ export function newOrder(done) {
     label: t('order.storeLabel'),
     options: S.stores.map((s) => ({ value: s.id, label: s.name })),
   });
+  let dest = null;
   const m = modal({
     title: t('order.newTitle'),
     body: `<p>${t('order.newIntro')}</p><form id="form-pedido" novalidate>
       ${field('f-customer', t('order.customerName'), 'required')}
       ${field('f-customerPhone', t('order.customerPhone'), 'type="tel" inputmode="tel" placeholder="(21) 99999-0000" required')}
       ${field('f-address', t('order.address'), `placeholder="${esc(t('order.addressHint'))}" required`)}
+      ${field('f-busca-q', t('order.searchLabel'), 'autocomplete="off"')}
       <div class="grade2" id="selects"></div>
       ${field('f-note', t('order.noteLabel'), '', `(${t('common.optional')})`)}</form>`,
     actions: [
@@ -54,6 +57,7 @@ export function newOrder(done) {
               region: regions.value,
               storeId: stores.value,
               note: q('note').value.trim(),
+              ...(dest ? { destLat: dest.lat, destLng: dest.lng } : {}),
             });
             await done(res.order.id);
             showCode(res.order.label, res.deliveryCode);
@@ -67,6 +71,29 @@ export function newOrder(done) {
     ],
   });
   m.el.querySelector('#selects').append(regions.el, stores.el);
+  wireAddress(m.el, () => (dest = null), (picked) => (dest = picked));
+}
+
+/** Wires the address search: picking a suggestion pins the destination; editing clears it. */
+function wireAddress(box, onClear, onPick) {
+  const address = box.querySelector('[name="address"]');
+  const chip = document.createElement('span');
+  chip.className = 'micro';
+  chip.setAttribute('aria-live', 'polite');
+  address.closest('.campo').appendChild(chip);
+  let dest = null;
+  const paint = () => (chip.innerHTML = dest ? `${icon('ok')}<span>${esc(t('order.searchPicked'))}</span>` : '');
+  addressSearch(box.querySelector('#f-busca-q'), (picked) => {
+    dest = picked;
+    address.value = picked.label;
+    paint();
+    onPick(picked);
+  });
+  address.addEventListener('input', () => {
+    dest = null;
+    paint();
+    onClear();
+  });
 }
 
 function showCode(label, code) {

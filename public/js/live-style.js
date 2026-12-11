@@ -123,9 +123,28 @@ function layers(shapes, view) {
 export function baseStyle(city, view) {
   const shapes = cityShapes(city);
   const empty = { type: 'geojson', data: collection([]) };
+  const plan = { sources: { plan: empty, trail: empty }, planLayers: layers(shapes, view).slice(-3) };
+  if (city.tiles?.url) return tiledStyle(city.tiles, plan);
   return {
     version: 8,
     sources: { ...citySources(shapes, view), plan: empty, trail: empty },
     layers: layers(shapes, view),
+  };
+}
+
+/** Real-tiles style: the provider draws the streets, Ronda draws plan and trail on top. */
+function tiledStyle(tiles, { sources, planLayers }) {
+  return {
+    version: 8,
+    sources: {
+      tiles: {
+        type: 'raster',
+        tiles: [tiles.url],
+        tileSize: 256,
+        attribution: tiles.attribution,
+      },
+      ...sources,
+    },
+    layers: [{ id: 'tiles', type: 'raster', source: 'tiles' }, ...planLayers],
   };
 }

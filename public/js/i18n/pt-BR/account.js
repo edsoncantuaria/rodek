@@ -54,4 +54,12 @@ export default {
   'account.deleteConfirm': 'Apagar tudo',
   'account.passwordNeeded': 'Digite a senha para confirmar.',
   'account.wrongPassword': 'Senha incorreta.',
+  'sub.title': 'Assinatura',
+  'sub.intro': 'Plano mensal da operação: {price}/mês.',
+  'sub.active': 'Ativa até {date}.',
+  'sub.inactive': 'Sem assinatura ativa.',
+  'sub.subscribe': 'Assinar',
+  'sub.manage': 'Gerenciar no provedor',
+  'sub.opened': 'Checkout da assinatura aberto em nova aba.',
+  'sub.menu': 'Assinatura',
 };

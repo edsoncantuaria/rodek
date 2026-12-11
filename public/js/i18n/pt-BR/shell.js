@@ -34,7 +34,7 @@ export default {
   'conn.lostTitle': 'Sem conexão com o servidor.',
   'conn.lostBody': 'As posições param de atualizar; os pedidos continuam salvos.',
   'conn.retry': 'Tentar de novo',
-  'map.aria': 'Mapa fictício da cidade de Rota Horizonte, com rotas e entregadores de demonstração',
+  'map.aria': 'Mapa da operação com rotas e entregadores',
   'map.controls': 'Controles do mapa',
   'map.zoomIn': 'Aproximar',
   'map.zoomOut': 'Afastar',
@@ -78,4 +78,5 @@ export default {
   'api.sharing_paused': 'O compartilhamento está pausado.',
   'api.unauthenticated': 'Sessão expirada. Entre de novo.',
   'api.bad_origin': 'Origem não aceita.',
+  'map.ariaTiles': 'Mapa da cidade (tiles reais) com rotas e entregadores',
 };

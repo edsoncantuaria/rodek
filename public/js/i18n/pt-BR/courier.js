@@ -84,15 +84,12 @@ export default {
   'app.pausedToast': 'Compartilhamento parado.',
   'app.navTitle': 'Abrir a navegação',
   'app.navBody': 'Abrir o trajeto até {dest} em qual app?',
-  'app.navDemo': 'Na demonstração a cidade é fictícia: o app de mapas abre a região equivalente.',
   'app.issueTitle': 'Reportar um problema na entrega',
   'app.issueBody':
     'O despacho recebe o aviso agora, com a minha posição, e decide o próximo passo. O pedido continua comigo até lá.',
   'app.issueKind': 'Tipo de problema',
   'app.issueSend': 'Avisar o despacho',
   'app.issueSent': 'Despacho avisado: {what}.',
-  'app.useRealGps': 'Usar o GPS do aparelho',
-  'app.useSimGps': 'Usar posição simulada (demonstração)',
   'app.leave': 'Sair do app',
   'app.leaveTitle': 'Sair do app?',
   'app.leaveText':

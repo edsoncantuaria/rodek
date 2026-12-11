@@ -1,9 +1,9 @@
 /* History of delivered orders: filters, receipt, print, CSV. */
 import { get } from './api.js';
-import { loadCity } from './city.js';
+import { loadCity, mapAria } from './city.js';
 import { createDropdown } from './dropdown.js';
 import { bbox } from './geo.js';
-import { clock, formatPhone, km, longDay, shortDay, t } from './i18n.js';
+import { clock, formatPhone, km, longDay, money, shortDay, t } from './i18n.js';
 import { createListDetail, detailHeader, emptyHtml, skeletonRows } from './list-detail.js';
 import { createMap } from './live-map.js';
 import { pinIcon } from './pins.js';
@@ -17,9 +17,26 @@ let map;
 let items = [];
 let ctl;
 let detail = null;
+let charge = null;
 
 const qs = () => new URLSearchParams(Object.entries(query).filter(([, v]) => v)).toString();
 const xy = (o) => ({ route: o.route.map(city.xy), dest: city.xy(o.dest), store: city.xy(o.store) });
+
+const METHOD_KEY = { pix: 'pay.method.pix', card: 'pay.method.card' };
+
+const paymentLine = (p) => {
+  const method = t(METHOD_KEY[p.method] ?? 'pay.method.unknown');
+  const parts = p.installments > 1 ? `${method} ${p.installments}x` : method;
+  return `<p class="micro num">${esc(parts)} · ${esc(money(p.amountCents, p.currency))} · ${esc(t(`pay.status.${p.status}`))} · ${clock(p.createdAt)}</p>`;
+};
+
+const chargeHtml = () =>
+  charge?.feeCents > 0
+    ? `<div class="bloco"><span class="rotulo">${t('pay.label')}</span><dl class="dados">
+        <div><dt>${t('pay.feeLabel')}</dt><dd class="num">${money(charge.feeCents)}</dd></div>
+        <div><dt>${t('pay.paidLabel')}</dt><dd class="num">${money(charge.paidCents)}</dd></div></dl>
+        ${charge.payments.map(paymentLine).join('')}</div>`
+    : '';
 
 function renderList() {
   $('#n-fila').textContent = items.length;
@@ -80,6 +97,7 @@ function renderDetail() {
       <div class="bloco"><span class="rotulo">${t('receipt.numbers')}</span><dl class="dados"><div><dt>${t('receipt.duration')}</dt><dd class="num">${o.durationMin} min</dd></div>
         <div><dt>${t('receipt.distance')}</dt><dd class="num">${o.distanceM === null ? '—' : `${km(o.distanceM)} km`}</dd></div>
         <div><dt>${t('receipt.code')} <span class="info" data-info="${esc(t('receipt.codeInfo'))}" data-label="${esc(t('receipt.codeInfoLabel'))}" data-pos="dir"></span></dt><dd class="num">${icon('ok')}</dd></div></dl></div>
+      ${chargeHtml()}
       <div class="aviso aviso--neutro">${icon('cadeado')}<span>${t('receipt.retention')}</span></div></div>
     <div class="inspetor__rodape"><button class="btn" type="button" id="imprimir">${icon('imprimir')}${t('receipt.print')}</button><button class="btn btn--acao" type="button" id="copiar">${icon('copiar')}${t('receipt.copy')}</button></div>`;
   $('#imprimir').addEventListener('click', () => window.print());
@@ -121,7 +139,7 @@ async function load() {
 async function start() {
   boot();
   city = await loadCity();
-  map = createMap($('#mapa'), city, t('map.aria'));
+  map = createMap($('#mapa'), city, mapAria(city));
   ctl = createListDetail({
     map,
     box: (id) => {
@@ -130,6 +148,7 @@ async function start() {
     },
     onSelect: async (id) => {
       ({ order: detail } = await get(`/api/orders/${id}`));
+      charge = await get(`/api/payments/orders/${id}`).catch(() => null);
       renderList();
       renderDetail();
       draw();

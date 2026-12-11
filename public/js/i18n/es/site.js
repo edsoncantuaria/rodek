@@ -38,7 +38,7 @@ export default {
   'land.rh': 'Arrastra la regla y mira la ruta que hizo.',
   'land.rp':
     'Cada entrega guarda su trayecto. Sirve para aclarar atrasos, y el historial muestra después el mismo camino.',
-  'land.rDemo': 'Regla de repetición de demostración',
+  'land.rDemo': 'Regla de repetición ilustrativa',
   'land.rEvents': 'Eventos del trayecto',
   'land.rNote': 'Trayecto ilustrativo en la ciudad ficticia de Rota Horizonte.',
   'land.ev1': 'Recogió en Padaria Vila Nova',
@@ -70,5 +70,5 @@ export default {
   'land.fa': 'Abrir el panel',
   'land.fb': 'Crear cuenta',
   'land.footer':
-    'Demostración: ciudad, tiendas y personas son ficticias, y el mapa lo genera el propio Ronda, sin teselas externas.',
+    'El mapa dibuja las teselas que configures y respeta la política de uso del proveedor; las escenas de esta página son ilustrativas.',
 };

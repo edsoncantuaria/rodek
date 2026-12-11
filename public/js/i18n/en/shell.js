@@ -34,7 +34,7 @@ export default {
   'conn.lostTitle': 'No connection to the server.',
   'conn.lostBody': 'Positions stop updating; orders stay saved.',
   'conn.retry': 'Try again',
-  'map.aria': 'Fictional map of the city of Rota Horizonte, with demo routes and couriers',
+  'map.aria': 'Operation map with routes and couriers',
   'map.controls': 'Map controls',
   'map.zoomIn': 'Zoom in',
   'map.zoomOut': 'Zoom out',
@@ -78,4 +78,5 @@ export default {
   'api.sharing_paused': 'Sharing is paused.',
   'api.unauthenticated': 'Session expired. Sign in again.',
   'api.bad_origin': 'Origin not accepted.',
+  'map.ariaTiles': 'City map (real tiles) with routes and couriers',
 };

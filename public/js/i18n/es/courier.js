@@ -84,16 +84,12 @@ export default {
   'app.pausedToast': 'Uso compartido detenido.',
   'app.navTitle': 'Abrir la navegación',
   'app.navBody': '¿Con qué app abrir el camino hasta {dest}?',
-  'app.navDemo':
-    'Ciudad de demostración: la dirección es ficticia y el mapa externo no la encontrará.',
   'app.issueTitle': 'Reportar un problema en la entrega',
   'app.issueBody':
     'El despacho recibe el aviso ahora, con mi posición, y decide el siguiente paso. El pedido sigue conmigo.',
   'app.issueKind': 'Tipo de problema',
   'app.issueSend': 'Avisar al despacho',
   'app.issueSent': 'Despacho avisado: {what}.',
-  'app.useRealGps': 'Usar el GPS del dispositivo',
-  'app.useSimGps': 'Usar posición simulada (demostración)',
   'app.leave': 'Salir de la app',
   'app.leaveTitle': '¿Salir de la app?',
   'app.leaveText':

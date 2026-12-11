@@ -70,5 +70,5 @@ export default {
   'land.fa': 'Abrir o painel',
   'land.fb': 'Criar conta',
   'land.footer':
-    'Demonstração: cidade, lojas e pessoas são fictícias, e o mapa é gerado pelo próprio Ronda, sem tiles externos.',
+    'O mapa desenha os tiles que você configurar e respeita a política de uso do provedor; as cenas desta página são ilustrativas.',
 };

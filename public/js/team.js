@@ -1,6 +1,6 @@
 /* Team: couriers, consent, battery, last signal, invite codes, removal. */
 import { ApiError, del, get, post } from './api.js';
-import { loadCity } from './city.js';
+import { loadCity, mapAria } from './city.js';
 import { createDropdown } from './dropdown.js';
 import { bbox } from './geo.js';
 import { apiMessage, fieldError, normalizePhone, showServerErrors, validPhone } from './forms.js';
@@ -211,7 +211,7 @@ async function load(select) {
 async function start() {
   boot();
   city = await loadCity();
-  map = createMap($('#mapa'), city, t('map.aria'));
+  map = createMap($('#mapa'), city, mapAria(city));
   $('#lista').innerHTML = skeletonRows();
   ctl = createListDetail({
     map,

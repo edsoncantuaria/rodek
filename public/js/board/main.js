@@ -1,6 +1,6 @@
 /* Dispatch board: loads the queue, listens to the live socket, wires the three panels and the map. */
 import { get } from '../api.js';
-import { loadCity } from '../city.js';
+import { loadCity, mapAria } from '../city.js';
 import { LANGS, lang, setLang, t } from '../i18n.js';
 import { connectLive } from '../live.js';
 import { createMap } from '../live-map.js';
@@ -9,6 +9,7 @@ import { boot, icon, menu, toast } from '../ui.js';
 import { progressOf } from '../geo.js';
 import { accountItems } from './account.js';
 import { assign, cancelOrder, newOrder } from './actions.js';
+import { openCharge } from './payments.js';
 import { renderInspector, tickPing } from './inspector.js';
 import { renderQueue, skeleton } from './list.js';
 import { S, canLive, current, isActive, prepare } from './state.js';
@@ -63,6 +64,7 @@ async function refresh({ fresh = false, newId } = {}) {
   S.orders = data.orders.map(prepare);
   S.couriers = data.couriers;
   S.stores = data.stores;
+  S.payments = data.payments ?? null;
   if (!current()) {
     const wanted = new URLSearchParams(location.search).get('id');
     S.sel =
@@ -137,9 +139,10 @@ function legend() {
     [pinIcon('store'), t('legend.pickup')],
     [pinIcon('dest'), t('legend.dropoff')],
   ];
+  const source = S.city?.tiles?.url ? S.city.tiles.attribution : t('legend.city');
   $('#legenda').innerHTML =
     items.map(([svg, label]) => `<li>${svg}${label}</li>`).join('') +
-    `<li class="micro">${t('legend.city')}</li>`;
+    `<li class="micro">${source}</li>`;
 }
 
 function wireChrome() {
@@ -249,6 +252,10 @@ function wireActions() {
     if (e.detail === 'assign' || e.detail === 'reassign')
       assign(done).catch((err) => toast(err.message));
     if (e.detail === 'cancel') cancelOrder(done);
+    if (e.detail === 'charge') {
+      const o = current();
+      if (o) openCharge(o, () => refresh({ fresh: true }).then(() => select(o.id, false)));
+    }
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-acao]');
@@ -268,7 +275,7 @@ function wire(map) {
 async function start() {
   boot();
   S.city = await loadCity();
-  const map = createMap($('#mapa'), S.city, t('map.aria'));
+  const map = createMap($('#mapa'), S.city, mapAria(S.city));
   bindMap(map);
   skeleton();
   wire(map);

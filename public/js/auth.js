@@ -1,6 +1,6 @@
 /* Sign in, create account, recover and reset password: validated here and on the server. */
 import { ApiError, post, get } from './api.js';
-import { loadCity } from './city.js';
+import { loadCity, mapAria } from './city.js';
 import { EMAIL, apiMessage, fieldError } from './forms.js';
 import { LANGS, lang, setLang, t } from './i18n.js';
 import { bbox, pointAt } from './geo.js';
@@ -202,7 +202,7 @@ function wireChrome() {
 
 async function backdrop() {
   const city = await loadCity();
-  const map = createMap($('#mapa'), city, t('map.aria'));
+  const map = createMap($('#mapa'), city, mapAria(city));
   const route = [
     [1, 1],
     [1, 3],

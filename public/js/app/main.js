@@ -1,6 +1,6 @@
 /* Courier app: enrolment with consent, one order at a time, code + hold to confirm, offline position queue. */
 import { ApiError, get, post } from '../api.js';
-import { loadCity } from '../city.js';
+import { loadCity, mapAria } from '../city.js';
 import { apiMessage } from '../forms.js';
 import { progressOf } from '../geo.js';
 import { LANGS, lang, setLang, t } from '../i18n.js';
@@ -9,7 +9,7 @@ import { boot, confirmDialog, icon, initInfos, menu, toast } from '../ui.js';
 import { createDelivery } from './delivery.js';
 import { navigate } from './dialogs.js';
 import { drawMap, eta } from './route-map.js';
-import { clearToken, getToken, setSimulated, setToken, simulated } from './session.js';
+import { clearToken, getToken, setToken } from './session.js';
 import * as screens from './screens.js';
 import { $, A, isOffline, order, xy } from './state.js';
 import { flush, queued, startTracking, stopTracking } from './tracker.js';
@@ -93,7 +93,6 @@ function syncTracking() {
   const active = A.me && o?.status === 'picked_up' && A.me.courier.sharing;
   if (!active) return stopTracking();
   startTracking({
-    simulate: simulated(),
     route: o.route,
     changed: (fix) => {
       if (fix) A.pos = { lat: fix.lat, lng: fix.lng };
@@ -238,7 +237,7 @@ function leaveApp() {
 async function start() {
   boot();
   A.city = await loadCity();
-  A.map = createMap($('#mapa'), A.city, t('map.aria'));
+  A.map = createMap($('#mapa'), A.city, mapAria(A.city));
   $('#app-menu').innerHTML = icon('menu');
   menu($('#app-menu'), () => [
     ...LANGS.map(([code, name]) => ({
@@ -247,11 +246,6 @@ async function start() {
       action: () => setLang(code),
     })),
     '-',
-    {
-      label: simulated() ? t('app.useRealGps') : t('app.useSimGps'),
-      icon: 'pino',
-      action: () => (setSimulated(!simulated()), stopTracking(), refresh()),
-    },
     ...(A.me ? [{ label: t('app.leave'), icon: 'sair', action: leaveApp }] : []),
   ]);
   $('#chip-share').addEventListener('click', toggleSharing);
