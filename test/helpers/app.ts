@@ -35,6 +35,8 @@ export type TestApp = Awaited<ReturnType<typeof createTestApp>>;
 
 interface Options {
   body?: unknown;
+  /** Body sent exactly as given (webhook signatures cover the raw bytes). */
+  raw?: string;
   cookie?: string;
   token?: string;
   ip?: string;
@@ -43,7 +45,8 @@ interface Options {
 
 export async function call(t: TestApp, method: string, path: string, options: Options = {}) {
   const headers: Record<string, string> = { ...options.headers };
-  if (options.body !== undefined) headers['content-type'] = 'application/json';
+  if (options.body !== undefined || options.raw !== undefined)
+    headers['content-type'] = 'application/json';
   if (options.cookie) headers.cookie = options.cookie;
   if (options.token) headers.authorization = `Bearer ${options.token}`;
   if (options.ip) headers['cf-connecting-ip'] = options.ip;
@@ -52,7 +55,7 @@ export async function call(t: TestApp, method: string, path: string, options: Op
     {
       method,
       headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      body: options.raw ?? (options.body === undefined ? undefined : JSON.stringify(options.body)),
     },
     t.env,
   );

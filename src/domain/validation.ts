@@ -67,6 +67,17 @@ export const issueInput = z.object({ kind: z.enum(ISSUE_KINDS) });
 
 export const sharingInput = z.object({ sharing: z.boolean() });
 
+/** One charge attempt against the delivery fee. `amountCents` below the fee = partial payment. */
+export const paymentInput = z
+  .object({
+    method: z.enum(['pix', 'card']),
+    installments: z.number().int().min(1).max(12).default(1),
+    amountCents: z.number().int().min(50).max(5_000_000).optional(),
+  })
+  .refine((v) => v.method === 'card' || v.installments === 1, {
+    message: 'invalid_installments',
+  });
+
 export const PERIODS = ['today', 'yesterday', '7d', 'all'] as const;
 export const historyQuery = z.object({
   period: z.enum(PERIODS).default('today'),

@@ -6,6 +6,7 @@ import {
   orderEvents,
   orders,
   passwordResets,
+  payments,
   positions,
   sessions,
   stores,
@@ -41,6 +42,21 @@ export async function exportAccount(db: AppDb, businessId: string, now: number) 
     .innerJoin(orders, eq(orders.id, positions.orderId))
     .where(mine(orders))
     .all();
+  const charges = await db
+    .select({
+      order: payments.orderId,
+      kind: payments.kind,
+      provider: payments.provider,
+      status: payments.status,
+      method: payments.method,
+      installments: payments.installments,
+      amountCents: payments.amountCents,
+      currency: payments.currency,
+      createdAt: payments.createdAt,
+    })
+    .from(payments)
+    .where(eq(payments.businessId, businessId))
+    .all();
   const team = await db
     .select({
       name: couriers.name,
@@ -65,6 +81,7 @@ export async function exportAccount(db: AppDb, businessId: string, now: number) 
     orders: orderRows.map(({ codeHash: _hash, businessId: _business, ...order }) => order),
     events,
     positions: trail,
+    payments: charges,
   };
 }
 
@@ -86,6 +103,7 @@ export async function deleteAccount(
   await db.batch([
     db.delete(positions).where(inArray(positions.orderId, orderIds)),
     db.delete(orderEvents).where(inArray(orderEvents.orderId, orderIds)),
+    db.delete(payments).where(eq(payments.businessId, businessId)),
     db.delete(orders).where(eq(orders.businessId, businessId)),
     db.delete(couriers).where(eq(couriers.businessId, businessId)),
     db.delete(stores).where(eq(stores.businessId, businessId)),

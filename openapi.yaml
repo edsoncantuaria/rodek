@@ -14,6 +14,10 @@ tags:
   - { name: auth, description: Dispatcher accounts }
   - { name: orders }
   - { name: couriers }
+  - {
+      name: payments,
+      description: Delivery fees and the monthly subscription (Mercado Pago or Stripe),
+    }
   - { name: courier-app, description: Device-token API used by the courier apps }
   - { name: account, description: Data export and removal }
 security:
@@ -162,6 +166,72 @@ paths:
         '200': { description: Canceled }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { description: invalid_state }
+  /api/payments/orders/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [payments]
+      summary: Charges of one order and the part of the fee already paid
+      responses:
+        '200': { description: '{feeCents, paidCents, payments}' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { description: payments_disabled (no provider configured) }
+    post:
+      tags: [payments]
+      summary: Charge the delivery fee (Pix, or card through hosted checkout). Partial amounts leave the rest due
+      requestBody: { $ref: '#/components/requestBodies/Charge' }
+      responses:
+        '201': { description: '{ok, payment}' }
+        '400': { description: invalid_amount, invalid_installments or invalid_data }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { description: too_many_attempts }
+        '502': { description: provider_failed }
+        '503': { description: payments_disabled (no provider configured) }
+  /api/payments/subscription:
+    get:
+      tags: [payments]
+      summary: Subscription state of the business
+      responses:
+        '200':
+          {
+            description: '{enabled, subscriptionEnabled, subscriptionPriceCents, state, paidUntil, lastCheckoutUrl}',
+          }
+        '503': { description: payments_disabled }
+    post:
+      tags: [payments]
+      summary: Start the monthly subscription at the provider's hosted checkout
+      responses:
+        '201': { description: '{ok, url, paymentId}' }
+        '429': { description: too_many_attempts }
+        '502': { description: provider_failed }
+        '503': { description: payments_disabled }
+  /api/webhooks/mercadopago:
+    post:
+      tags: [payments]
+      summary: Mercado Pago notifications; the x-signature header is verified in constant time
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200': { description: Accepted (or ignored topic) }
+        '401': { description: missing, tampered or unsigned signature }
+        '500': { description: webhook secret not configured }
+  /api/webhooks/stripe:
+    post:
+      tags: [payments]
+      summary: Stripe events; the Stripe-Signature header over the raw body is verified in constant time
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200': { description: Accepted (or ignored event) }
+        '401': { description: missing, tampered, unsigned or stale signature }
+        '500': { description: webhook secret not configured }
   /api/couriers:
     get:
       tags: [couriers]
@@ -352,6 +422,29 @@ components:
               region: { type: string, description: One of the region ids in /api/city }
               storeId: { type: string, format: uuid }
               note: { type: string, maxLength: 140 }
+    Charge:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [method]
+            properties:
+              method: { type: string, enum: [pix, card] }
+              installments:
+                {
+                  type: integer,
+                  minimum: 1,
+                  maximum: 12,
+                  default: 1,
+                  description: Card only; Pix is always 1,
+                }
+              amountCents:
+                {
+                  type: integer,
+                  minimum: 50,
+                  description: Partial payment; absent charges the rest of the fee,
+                }
     Assign:
       required: true
       content:

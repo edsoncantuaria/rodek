@@ -12,6 +12,9 @@ export const businesses = sqliteTable('businesses', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
   nextOrderNumber: integer('next_order_number').notNull().default(2041),
+  /** inactive | active | past_due, driven by the subscription webhook. */
+  subscriptionState: text('subscription_state').notNull().default('inactive'),
+  subscriptionPaidUntil: integer('subscription_paid_until'),
   createdAt: integer('created_at').notNull(),
 });
 
@@ -172,5 +175,46 @@ export const positions = sqliteTable(
   (t) => [
     primaryKey({ columns: [t.courierId, t.pointId] }),
     index('positions_order_idx').on(t.orderId, t.at),
+  ],
+);
+
+/**
+ * One charge attempt at the payment provider. A delivery can be paid in parts: every
+ * approved row counts towards the fee, and the provider webhook moves rows forward.
+ */
+export const payments = sqliteTable(
+  'payments',
+  {
+    id: text('id').primaryKey(),
+    businessId: text('business_id')
+      .notNull()
+      .references(() => businesses.id),
+    /** null for the subscription charge, which belongs to the business, not to an order. */
+    orderId: text('order_id').references(() => orders.id),
+    /** delivery (the per-order fee) | subscription (monthly). */
+    kind: text('kind').notNull().default('delivery'),
+    provider: text('provider').notNull(),
+    /** id of the charge object at the provider (preference, checkout session, preapproval). */
+    providerRef: text('provider_ref').notNull().default(''),
+    /** pending | approved | rejected | canceled | refunded. */
+    status: text('status').notNull().default('pending'),
+    /** pix | card | unknown — the provider reports it on the webhook. */
+    method: text('method').notNull().default('unknown'),
+    installments: integer('installments').notNull().default(1),
+    amountCents: integer('amount_cents').notNull(),
+    currency: text('currency').notNull().default('BRL'),
+    /** Hosted checkout page for card charges (the customer pays there). */
+    checkoutUrl: text('checkout_url'),
+    /** Copy-and-paste Pix string for direct Pix charges. */
+    pixCode: text('pix_code'),
+    /** Payment id the provider reported on the webhook (audit trail, idempotent updates). */
+    providerPaymentId: text('provider_payment_id'),
+    createdAt: integer('created_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  (t) => [
+    index('payments_business_idx').on(t.businessId, t.createdAt),
+    index('payments_order_idx').on(t.orderId),
+    index('payments_provider_ref_idx').on(t.provider, t.providerRef),
   ],
 );

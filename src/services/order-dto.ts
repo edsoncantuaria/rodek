@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { REGIONS, type RegionId } from '../domain/city';
 import { haversineM, planRoute, progressOnRoute, routeLengthM, type LatLng } from '../domain/geo';
 import {
@@ -9,7 +9,8 @@ import {
   type Vehicle,
 } from '../domain/orders';
 import type { AppDb } from '../db/client';
-import { couriers, orderEvents, orders, positions, stores } from '../db/schema';
+import { couriers, orderEvents, orders, payments, positions, stores } from '../db/schema';
+import { toPaymentDto } from '../payments/dto';
 
 type OrderRow = typeof orders.$inferSelect;
 type CourierRow = typeof couriers.$inferSelect;
@@ -18,16 +19,29 @@ type StoreRow = typeof stores.$inferSelect;
 export interface BusinessContext {
   stores: Map<string, StoreRow>;
   couriers: Map<string, CourierRow>;
+  /** Approved payments per order: the part of the fee already paid. */
+  paid: Map<string, number>;
 }
 
 export async function loadContext(db: AppDb, businessId: string): Promise<BusinessContext> {
-  const [storeRows, courierRows] = await Promise.all([
+  const [storeRows, courierRows, paidRows] = await Promise.all([
     db.select().from(stores).where(eq(stores.businessId, businessId)).all(),
     db.select().from(couriers).where(eq(couriers.businessId, businessId)).all(),
+    db
+      .select({ orderId: payments.orderId, total: sql<number>`sum(${payments.amountCents})` })
+      .from(payments)
+      .where(and(eq(payments.businessId, businessId), eq(payments.status, 'approved')))
+      .groupBy(payments.orderId)
+      .all(),
   ]);
   return {
     stores: new Map(storeRows.map((s) => [s.id, s])),
     couriers: new Map(courierRows.map((c) => [c.id, c])),
+    paid: new Map(
+      paidRows
+        .filter((r): r is { orderId: string; total: number } => r.orderId !== null)
+        .map((r) => [r.orderId, r.total]),
+    ),
   };
 }
 
@@ -102,6 +116,7 @@ export function toOrderDto(order: OrderRow, ctx: BusinessContext, now: number) {
     courier: courier ? toCourierDto(courier) : null,
     position: point,
     progress,
+    paidCents: ctx.paid.get(order.id) ?? 0,
     etaMin:
       live && courier
         ? etaMinutes(remainingM(order, route, point), courier.vehicle as Vehicle)
@@ -140,6 +155,12 @@ export async function toOrderDetail(db: AppDb, order: OrderRow, ctx: BusinessCon
   const enRoute =
     trail.find((p) => order.pickedUpAt !== null && p.at >= order.pickedUpAt)?.at ??
     order.pickedUpAt;
+  const charges = await db
+    .select()
+    .from(payments)
+    .where(eq(payments.orderId, order.id))
+    .orderBy(payments.createdAt)
+    .all();
   return {
     ...base,
     events: events.map((e) => ({ type: e.type, at: e.at, detail: e.detail })),
@@ -147,6 +168,7 @@ export async function toOrderDetail(db: AppDb, order: OrderRow, ctx: BusinessCon
     enRouteAt: enRoute,
     receivedBy: order.receivedBy,
     distanceM: order.distanceM,
+    payments: charges.map(toPaymentDto),
     durationMin: order.deliveredAt
       ? Math.max(1, Math.round((order.deliveredAt - order.createdAt) / 60_000))
       : null,

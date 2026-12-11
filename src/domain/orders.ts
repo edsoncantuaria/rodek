@@ -57,7 +57,8 @@ export type EventType =
   | 'delivered'
   | 'canceled'
   | 'issue'
-  | 'locked';
+  | 'locked'
+  | 'payment';
 
 export interface Candidate {
   courierId: string;

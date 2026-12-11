@@ -4,6 +4,15 @@ import type { AppBindings } from '../env';
 
 type Ctx = Context<AppBindings>;
 
+/** Reads a JSON body without failing the request; webhook signatures validate the raw text. */
+export async function readJson(c: Ctx): Promise<unknown> {
+  try {
+    return (await c.req.json()) as unknown;
+  } catch {
+    return null;
+  }
+}
+
 /** Reads and validates the JSON body; returns the ready 400 response when invalid. */
 export async function readBody<T>(
   c: Ctx,

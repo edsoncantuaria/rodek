@@ -5,6 +5,7 @@ import type { AppBindings } from '../env';
 import { notify } from '../live/notify';
 import { historyCsv, historyFor } from '../services/history';
 import { loadContext, toCourierDto, toOrderDetail, toOrderDto } from '../services/order-dto';
+import { paymentSummary } from './payments';
 import {
   assignOrder,
   cancelOrder,
@@ -35,6 +36,7 @@ orderRoutes.get('/', async (c) => {
     orders: rows.map((o) => toOrderDto(o, ctx, now)),
     couriers: [...ctx.couriers.values()].filter((x) => x.state !== 'removed').map(toCourierDto),
     stores: [...ctx.stores.values()].map(({ id, name, lat, lng }) => ({ id, name, lat, lng })),
+    payments: paymentSummary(c.env),
   });
 });
 
