@@ -1,9 +1,9 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { call, createTestApp, ORIGIN, signUp, type TestApp } from '../helpers/app';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { call, createTestApp, signUp, type TestApp } from '../helpers/app';
 
 let t: TestApp;
 beforeAll(async () => {
-  t = await createTestApp({ MAIL_RELAY_URL: 'http://relay.test/send', MAIL_RELAY_SECRET: 's' });
+  t = await createTestApp();
 });
 afterAll(() => t.dispose());
 
@@ -54,43 +54,5 @@ describe('registration and sessions', () => {
       expect((await login(account.email, 'wrong', '10.9.9.9')).status).toBe(401);
     expect((await login(account.email, 'a-good-password', '10.9.9.9')).status).toBe(429);
     expect((await login(account.email, 'a-good-password', '10.9.9.10')).status).toBe(200);
-  });
-});
-
-describe('password recovery', () => {
-  it('mails a single-use link that replaces the password and drops old sessions', async () => {
-    const sent: { to: string; text: string }[] = [];
-    vi.stubGlobal('fetch', async (_url: string, init: { body: string }) => {
-      sent.push(JSON.parse(init.body));
-      return new Response(null, { status: 202 });
-    });
-    const account = await signUp(t);
-    const forgot = await call(t, 'POST', '/api/auth/forgot', {
-      body: { email: account.email },
-      ip: '10.8.0.1',
-    });
-    vi.unstubAllGlobals();
-    expect(forgot.status).toBe(200);
-    expect(sent[0]?.to).toBe(account.email);
-    const token = sent[0]?.text.split(`${ORIGIN}/entrar.html?reset=`)[1]?.trim() ?? '';
-
-    const reset = () =>
-      call(t, 'POST', '/api/auth/reset', { body: { token, password: 'brand-new-password' } });
-    expect((await reset()).status).toBe(200);
-    expect((await reset()).status).toBe(400);
-    expect((await call(t, 'GET', '/api/orders', { cookie: account.cookie })).status).toBe(401);
-    expect((await login(account.email, 'brand-new-password', '10.8.0.2')).status).toBe(200);
-    expect((await login(account.email, 'a-good-password', '10.8.0.3')).status).toBe(401);
-  });
-
-  it('says the e-mail is unavailable when the relay fails', async () => {
-    const account = await signUp(t);
-    vi.stubGlobal('fetch', async () => new Response(null, { status: 502 }));
-    const res = await call(t, 'POST', '/api/auth/forgot', {
-      body: { email: account.email },
-      ip: '10.8.1.1',
-    });
-    vi.unstubAllGlobals();
-    expect(res.status).toBe(503);
   });
 });

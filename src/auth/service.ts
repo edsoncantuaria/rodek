@@ -7,7 +7,7 @@ import type { Env, SessionUser } from '../env';
 import { hashPassword, newId, randomToken, sha256Hex, verifyPassword } from '../lib/crypto';
 import { clearHits, isThrottled, recordHit, type Limit } from '../lib/rate-limit';
 import { DAY, HOUR, MINUTE } from '../lib/time';
-import { sendMail } from '../services/mail';
+import { sendMail, smtpConfig } from '../services/mail';
 
 export const SESSION_TTL = 14 * DAY;
 const RESET_TTL = HOUR;
@@ -114,15 +114,16 @@ export async function sessionUser(
   return row ?? null;
 }
 
-/** Issues a one-time reset link and mails it. `false` when the mail relay is not configured or failed. */
+/** Issues a one-time reset link and mails it. False when SMTP is not configured or refuses the message. */
 export async function requestReset(
   db: AppDb,
   env: Env,
   email: string,
   now: number,
 ): Promise<boolean> {
+  const configured = smtpConfig(env) !== null;
   const user = await db.select().from(users).where(eq(users.email, email)).get();
-  if (!user) return env.MAIL_RELAY_URL !== undefined;
+  if (!user) return configured;
   const token = randomToken();
   await db
     .insert(passwordResets)

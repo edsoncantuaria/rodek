@@ -1,13 +1,11 @@
 import { readFileSync } from 'node:fs';
-import type { Server } from 'node:http';
-import type { AddressInfo } from 'node:net';
-import { afterAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import en from '../../public/js/i18n/en.js';
 import es from '../../public/js/i18n/es.js';
 import ptBR from '../../public/js/i18n/pt-BR.js';
 import { partial } from '../../public/js/live-style.js';
 import { createQueue } from '../../public/js/queue.js';
-import { createRelay } from '../../scripts/mail-relay.mjs';
+import { buildMessage, smtpConfig } from '../../src/services/mail';
 
 const memory = () => {
   const data = new Map<string, string>();
@@ -95,33 +93,46 @@ describe('map trail', () => {
   });
 });
 
-describe('mail relay', () => {
-  const sent: unknown[] = [];
-  let server: Server;
-  const start = async () => {
-    server = createRelay({
-      secret: 'shared',
-      from: 'Ronda <no-reply@example.com>',
-      transport: { sendMail: async (m: unknown) => sent.push(m) },
-    });
-    await new Promise<void>((ready) => server.listen(0, '127.0.0.1', ready));
-    return `http://127.0.0.1:${(server.address() as AddressInfo).port}/send`;
+describe('outgoing e-mail', () => {
+  const env = {
+    SMTP_HOST: 'smtp.example.com',
+    SMTP_PORT: '587',
+    SMTP_USER: 'ronda',
+    SMTP_PASS: 'secret',
+    SMTP_FROM: 'Ronda <no-reply@ronda.test>',
   };
-  afterAll(() => void server.close());
+  const config = smtpConfig({ ...env } as never);
 
-  it('only sends with the shared secret and a complete message', async () => {
-    const url = await start();
-    const post = (secret: string, body: unknown) =>
-      fetch(url, {
-        method: 'POST',
-        headers: { 'x-ronda-secret': secret },
-        body: JSON.stringify(body),
-      });
-    const mail = { to: 'a@example.com', subject: 's', text: 't' };
-    expect((await post('wrong', mail)).status).toBe(401);
-    expect((await post('shared', { to: 'a@example.com' })).status).toBe(400);
-    expect((await post('shared', mail)).status).toBe(202);
-    expect(sent).toHaveLength(1);
-    expect(() => createRelay({ secret: '', from: '', transport: {} })).toThrow();
+  it('is off without host and from, and reads the port when set', () => {
+    expect(smtpConfig({} as never)).toBeNull();
+    expect(smtpConfig({ SMTP_HOST: 'h', SMTP_FROM: 'a@b.co' } as never)).toMatchObject({
+      host: 'h',
+      port: 587,
+    });
+    expect(config).toMatchObject({ host: 'smtp.example.com', port: 587, user: 'ronda' });
+  });
+
+  it('builds an RFC 5322 message with the envelope and CRLF endings', () => {
+    const message = buildMessage(config!, {
+      to: 'ana@example.com',
+      subject: 'Redefinição de senha',
+      text: 'linha 1\nlinha 2',
+    });
+    const lines = message.split('\r\n');
+    expect(lines[0]).toBe('From: Ronda <no-reply@ronda.test>');
+    expect(lines[1]).toBe('To: ana@example.com');
+    expect(lines[2]).toContain('Subject: =?utf-8?Q?Redefini');
+    expect(lines).toContain('MIME-Version: 1.0');
+    expect(message).toContain('Content-Type: text/plain; charset=utf-8');
+    expect(message.endsWith('linha 1\r\nlinha 2')).toBe(true);
+  });
+
+  it('keeps ASCII subjects untouched', () => {
+    const message = buildMessage(config!, {
+      to: 'a@example.com',
+      subject: 'Reset your Ronda password',
+      text: 'link',
+    });
+    expect(message).toContain('Subject: Reset your Ronda password');
   });
 });

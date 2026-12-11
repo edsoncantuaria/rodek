@@ -16,7 +16,7 @@ export default defineConfig({
     locale: 'pt-BR',
   },
   webServer: {
-    command: `npm run e2e:prepare && npx wrangler dev --local --port ${PORT} --persist-to .wrangler/e2e --var MAIL_RELAY_URL:http://127.0.0.1:${RELAY_PORT}/send --var MAIL_RELAY_SECRET:e2e-secret --var APP_URL:http://127.0.0.1:${PORT}`,
+    command: `npm run e2e:prepare && npx wrangler dev --local --port ${PORT} --persist-to .wrangler/e2e --var SMTP_HOST:127.0.0.1 --var SMTP_PORT:${RELAY_PORT} --var SMTP_USER:e2e --var SMTP_PASS:e2e-pass --var SMTP_FROM:no-reply@ronda.test --var APP_URL:http://127.0.0.1:${PORT}`,
     url: `http://127.0.0.1:${PORT}/api/health`,
     reuseExistingServer: false,
     timeout: 180_000,
