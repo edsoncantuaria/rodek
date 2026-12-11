@@ -10,14 +10,24 @@ export const phone = z
   .transform((v) => v.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''))
   .pipe(z.string().regex(/^[1-9]{2}9?\d{8}$/, 'invalid_phone'));
 
-export const orderInput = z.object({
-  customer: text(3, 80),
-  customerPhone: phone,
-  address: text(6, 120),
-  region: z.enum(REGION_IDS),
-  storeId: z.string().uuid(),
-  note: z.string().trim().max(140).default(''),
-});
+const lat = z.number().min(-90).max(90);
+const lng = z.number().min(-180).max(180);
+
+export const orderInput = z
+  .object({
+    customer: text(3, 80),
+    customerPhone: phone,
+    address: text(6, 120),
+    region: z.enum(REGION_IDS),
+    storeId: z.string().uuid(),
+    note: z.string().trim().max(140).default(''),
+    /** Real destination from the address search; absent falls back to the region point. */
+    destLat: lat.optional(),
+    destLng: lng.optional(),
+  })
+  .refine((v) => (v.destLat === undefined) === (v.destLng === undefined), {
+    message: 'invalid_data',
+  });
 
 export const courierInput = z.object({
   name: text(3, 60),
@@ -40,9 +50,6 @@ export const enrollInput = z.object({
   consent: z.literal(true),
   consentVersion: text(1, 20),
 });
-
-const lat = z.number().min(-90).max(90);
-const lng = z.number().min(-180).max(180);
 
 export const pointInput = z.object({
   id: z.string().uuid(),

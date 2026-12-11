@@ -83,7 +83,10 @@ export async function createOrder(
     .get();
   const id = newId();
   const code = randomCode();
-  const dest = regionPoint(input.region);
+  const dest =
+    input.destLat !== undefined && input.destLng !== undefined
+      ? { lat: input.destLat, lng: input.destLng }
+      : regionPoint(input.region);
   const row: typeof orders.$inferInsert = {
     id,
     businessId,

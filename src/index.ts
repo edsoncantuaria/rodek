@@ -11,6 +11,7 @@ import { authRoutes } from './routes/auth';
 import { cityRoutes } from './routes/city';
 import { courierAppRoutes } from './routes/courier-app';
 import { courierRoutes } from './routes/couriers';
+import { geocodeRoutes } from './routes/geocode';
 import { orderRoutes } from './routes/orders';
 import { paymentRoutes } from './routes/payments';
 import { seoRoutes } from './routes/seo';
@@ -36,6 +37,7 @@ app.route('/api/account', accountRoutes);
 app.route('/api/orders', orderRoutes);
 app.route('/api/couriers', courierRoutes);
 app.route('/api/payments', paymentRoutes);
+app.route('/api/geocode', geocodeRoutes);
 app.get('/api/live', (c) => {
   if (c.req.header('upgrade') !== 'websocket') return c.json({ error: 'websocket_required' }, 426);
   return openSocket(c.env, c.get('user').businessId, c.req.raw);

@@ -232,6 +232,21 @@ paths:
         '200': { description: Accepted (or ignored event) }
         '401': { description: missing, tampered, unsigned or stale signature }
         '500': { description: webhook secret not configured }
+  /api/geocode:
+    get:
+      tags: [orders]
+      summary: Address search for the new-order dialog; provider chosen by env (Nominatim default, Photon or Mapbox)
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 4, maxLength: 120 }
+      responses:
+        '200': { description: '{results: [{label, lat, lng}]}' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '429': { description: too_many_attempts }
+        '502': { description: geocode_failed (provider unreachable) }
+        '503': { description: geocode_unconfigured (unknown provider) }
   /api/couriers:
     get:
       tags: [couriers]
