@@ -4,7 +4,7 @@
 import { Hono } from 'hono';
 import { getDb } from '../db/client';
 import type { AppBindings } from '../env';
-import { handleMercadoPagoWebhook, handleStripeWebhook } from '../payments/service';
+import { handleMercadoPagoWebhook, handleStripeWebhook } from '../payments/webhooks';
 import { readJson } from './http';
 
 export const webhookRoutes = new Hono<AppBindings>();

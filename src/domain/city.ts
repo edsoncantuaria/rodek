@@ -75,8 +75,20 @@ export function regionPoint(region: RegionId): LatLng {
   return gridPoint(REGIONS[region].at);
 }
 
+/** Raster tiles drawn under the pins when the deployment configures them (usage policy applies). */
+export interface MapTiles {
+  url: string;
+  attribution: string;
+}
+
+export function mapTiles(env: { MAP_TILE_URL?: string; MAP_TILE_ATTRIBUTION?: string }): MapTiles | null {
+  const url = env.MAP_TILE_URL;
+  if (!url) return null;
+  return { url, attribution: env.MAP_TILE_ATTRIBUTION || '© OpenStreetMap contributors' };
+}
+
 /** Public description of the city: the map and the apps draw from this, never from constants of their own. */
-export function cityDescription() {
+export function cityDescription(tiles: MapTiles | null = null) {
   return {
     name: 'Rota Horizonte',
     origin: ORIGIN,
@@ -86,5 +98,6 @@ export function cityDescription() {
     streetsH: STREETS_H,
     streetsV: STREETS_V,
     regions: REGION_IDS.map((id) => ({ id, name: REGIONS[id].name, ...regionPoint(id) })),
+    tiles,
   };
 }

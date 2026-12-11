@@ -23,6 +23,8 @@ export interface Env {
   SMTP_USER?: string;
   SMTP_PASS?: string;
   SMTP_FROM?: string;
+  /** Attempts per window on the auth routes (login, register, forgot). Default 5. */
+  AUTH_LIMITS_MAX?: string;
   /** Payments: mercadopago | stripe (disabled when absent). */
   PAYMENT_PROVIDER?: string;
   DELIVERY_FEE_CENTS?: string;

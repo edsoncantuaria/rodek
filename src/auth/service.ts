@@ -11,9 +11,14 @@ import { sendMail, smtpConfig } from '../services/mail';
 
 export const SESSION_TTL = 14 * DAY;
 const RESET_TTL = HOUR;
+/** Attempts per window on the auth routes (login, register, forgot); ops may raise it behind shared NATs. */
+export const authMax = (env: { AUTH_LIMITS_MAX?: string }): number => {
+  const parsed = Number(env.AUTH_LIMITS_MAX);
+  return Number.isFinite(parsed) && parsed >= 1 ? Math.round(parsed) : 5;
+};
 export const LOGIN_LIMIT = { max: 5, windowMs: 15 * MINUTE };
-export const REGISTER_LIMIT = { max: 5, windowMs: HOUR };
-export const RESET_LIMIT = { max: 5, windowMs: HOUR };
+export const REGISTER_WINDOW = HOUR;
+export const RESET_WINDOW = HOUR;
 
 const password = z.string().min(8, 'password_short').max(200);
 
@@ -78,8 +83,9 @@ export async function login(
   input: z.infer<typeof loginInput>,
   ip: string,
   now: number,
+  maxAttempts = 5,
 ): Promise<{ token: string } | { error: 'invalid_credentials' | 'too_many_attempts' }> {
-  const limit: Limit = { key: `login:${ip}:${input.email}`, ...LOGIN_LIMIT };
+  const limit: Limit = { key: `login:${ip}:${input.email}`, max: maxAttempts, windowMs: LOGIN_LIMIT.windowMs };
   if (await isThrottled(db, limit, now)) return { error: 'too_many_attempts' };
   const user = await db.select().from(users).where(eq(users.email, input.email)).get();
   const valid = user ? await verifyPassword(input.password, user.passwordHash) : false;

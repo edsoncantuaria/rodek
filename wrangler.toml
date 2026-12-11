@@ -23,12 +23,11 @@ class_name = "LiveHub"
 tag = "v1"
 new_sqlite_classes = ["LiveHub"]
 
-# database_id is the placeholder used by `wrangler dev --local`. The real id is set only at
-# deploy time (wrangler d1 create ronda-db) — see "Deploying" in the README.
+# database_id is set only at deploy time: run `wrangler d1 create ronda-db` and paste the
+# returned id here (see "Deploying" in the README). Local dev and tests work without it.
 [[d1_databases]]
 binding = "DB"
 database_name = "ronda-db"
-database_id = "00000000-0000-0000-0000-000000000000"
 migrations_dir = "migrations"
 
 [vars]

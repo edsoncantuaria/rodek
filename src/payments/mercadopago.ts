@@ -77,7 +77,7 @@ export async function createPixCharge(
     description: input.description,
     payment_method_id: 'pix',
     external_reference: input.externalReference,
-    payer: { email: input.payerEmail || 'customer@ronda.test' },
+    payer: { email: input.payerEmail },
   };
   const data = (await call(config, '/v1/payments', {
     method: 'POST',

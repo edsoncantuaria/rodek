@@ -2,16 +2,17 @@ import { Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { SESSION_COOKIE } from '../auth/middleware';
 import {
-  REGISTER_LIMIT,
-  RESET_LIMIT,
   SESSION_TTL,
+  authMax,
   forgotInput,
   login,
   loginInput,
   logout,
   register,
   registerInput,
+  REGISTER_WINDOW,
   requestReset,
+  RESET_WINDOW,
   resetInput,
   resetPassword,
   sessionUser,
@@ -38,7 +39,7 @@ authRoutes.post('/register', async (c) => {
   if ('response' in body) return body.response;
   const db = getDb(c.env.DB);
   const now = Date.now();
-  if (!(await allow(db, { key: `register:${clientIp(c)}`, ...REGISTER_LIMIT }, now)))
+  if (!(await allow(db, { key: `register:${clientIp(c)}`, max: authMax(c.env), windowMs: REGISTER_WINDOW }, now)))
     return c.json({ error: 'too_many_attempts' }, 429);
   const result = await register(db, body.data, now);
   if ('error' in result) return c.json({ error: result.error }, 409);
@@ -68,7 +69,7 @@ authRoutes.post('/forgot', async (c) => {
   if ('response' in body) return body.response;
   const db = getDb(c.env.DB);
   const now = Date.now();
-  if (!(await allow(db, { key: `reset:${clientIp(c)}`, ...RESET_LIMIT }, now)))
+  if (!(await allow(db, { key: `reset:${clientIp(c)}`, max: authMax(c.env), windowMs: RESET_WINDOW }, now)))
     return c.json({ error: 'too_many_attempts' }, 429);
   const sent = await requestReset(db, c.env, body.data.email, now);
   return sent ? c.json({ ok: true }) : c.json({ error: 'email_unavailable' }, 503);

@@ -93,6 +93,42 @@ describe('map trail', () => {
   });
 });
 
+describe('map style', () => {
+  const city = {
+    origin: { lat: -22.9, lng: -43.22 },
+    metersPerUnit: 2.7,
+    size: { width: 1600, height: 1000 },
+    grid: { x: [90, 240], y: [80, 210] },
+    streetsH: ['A', 'B'],
+    streetsV: ['C', 'D'],
+    regions: [],
+  };
+  const view = {
+    lngLat: ([x, y]: [number, number]) => [x, y],
+    zoomAt: () => 10,
+  };
+
+  it('draws the city itself without tiles', async () => {
+    const { baseStyle } = await import('../../public/js/live-style.js');
+    const style = baseStyle(city, view);
+    expect(style.sources.blocks).toBeTruthy();
+    expect(style.layers[0].id).toBe('ground');
+  });
+
+  it('puts the raster tiles under the plan when the deployment configures them', async () => {
+    const { baseStyle } = await import('../../public/js/live-style.js');
+    const style = baseStyle(
+      { ...city, tiles: { url: 'http://tiles.test/{z}/{x}/{y}.png', attribution: '© OSM' } },
+      view,
+    );
+    expect(style.sources.tiles).toMatchObject({ type: 'raster', tileSize: 256 });
+    expect(style.layers[0]).toMatchObject({ id: 'tiles', type: 'raster' });
+    expect(style.sources.blocks).toBeUndefined();
+    expect(style.layers.map((l) => l.id)).toContain('plan');
+    expect(style.layers.map((l) => l.id)).toContain('trail');
+  });
+});
+
 describe('outgoing e-mail', () => {
   const env = {
     SMTP_HOST: 'smtp.example.com',

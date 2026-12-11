@@ -34,6 +34,7 @@ class Replies {
   }
 
   async read(deadline: number): Promise<Reply> {
+    const lines: string[] = [];
     for (;;) {
       let cut = this.buffer.indexOf('\r\n');
       while (cut === -1) {
@@ -42,8 +43,12 @@ class Replies {
       }
       const line = this.buffer.slice(0, cut);
       this.buffer = this.buffer.slice(cut + 2);
-      if (/^\d{3} /.test(line)) return { code: Number(line.slice(0, 3)), lines: [line.slice(4)] };
+      if (/^\d{3} /.test(line)) {
+        lines.push(line.slice(4));
+        return { code: Number(line.slice(0, 3)), lines };
+      }
       if (!/^\d{3}-/.test(line)) throw new Error(`unexpected SMTP reply: ${line}`);
+      lines.push(line.slice(4));
     }
   }
 }

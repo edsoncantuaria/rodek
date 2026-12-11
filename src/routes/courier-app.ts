@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { requireCourier } from '../auth/courier';
+import { authMax } from '../auth/service';
 import {
   deliverInput,
   enrollInput,
@@ -25,7 +26,13 @@ courierAppRoutes.post('/enroll', async (c) => {
   if ('response' in body) return body.response;
   const db = getDb(c.env.DB);
   const now = Date.now();
-  if (!(await allow(db, { key: `enroll:${clientIp(c)}`, ...ENROLL_LIMIT }, now)))
+  if (
+    !(await allow(
+      db,
+      { key: `enroll:${clientIp(c)}`, ...ENROLL_LIMIT, max: Math.max(ENROLL_LIMIT.max, authMax(c.env)) },
+      now,
+    ))
+  )
     return c.json({ error: 'too_many_attempts' }, 429);
   const result = await enrollCourier(db, body.data, now);
   if ('error' in result) return c.json({ error: result.error }, 400);

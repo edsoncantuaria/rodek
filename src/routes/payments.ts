@@ -50,7 +50,7 @@ paymentRoutes.get('/orders/:id', async (c) => {
 });
 
 paymentRoutes.post('/orders/:id', async (c) => {
-  const { businessId } = c.get('user');
+  const { businessId, email } = c.get('user');
   const body = await readBody(c, paymentInput);
   if ('response' in body) return body.response;
   const db = getDb(c.env.DB);
@@ -63,7 +63,7 @@ paymentRoutes.post('/orders/:id', async (c) => {
     db,
     c.env,
     businessId,
-    { id: order.id, customer: order.customer, number: order.number },
+    { id: order.id, customer: order.customer, number: order.number, payerEmail: email },
     body.data,
     Date.now(),
   );
