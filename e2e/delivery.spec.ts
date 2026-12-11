@@ -1,5 +1,18 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { mercadoPagoSignature } from '../test/helpers/provider-double';
 import { watch } from './helpers';
+
+const settlePix = async (page: Page) => {
+  await page.request.post('http://127.0.0.1:18897/mp-set', { data: { status: 'approved' } });
+  const res = await page.request.post('/api/webhooks/mercadopago?data.id=mp-e2e-1&type=payment', {
+    headers: {
+      'x-signature': mercadoPagoSignature('e2e-mp-secret', 'mp-e2e-1', 'e2e-req'),
+      'x-request-id': 'e2e-req',
+    },
+    data: { type: 'payment', data: { id: 'mp-e2e-1' } },
+  });
+  return res.status();
+};
 
 test('register, dispatch, deliver with the code and keep the receipt', async ({
   page,
@@ -38,7 +51,10 @@ test('register, dispatch, deliver with the code and keep the receipt', async ({
   await app.locator('#start').click();
   await expect(app.locator('#refresh')).toBeVisible();
 
-  await page.getByRole('link', { name: 'Ao vivo' }).click();
+  await Promise.all([
+    page.waitForResponse((r) => r.url().endsWith('/api/orders') && r.ok()),
+    page.getByRole('link', { name: 'Ao vivo' }).click(),
+  ]);
   await page.getByRole('button', { name: 'Novo pedido' }).click();
   await page.getByRole('button', { name: 'Criar pedido' }).click();
   await expect(page.locator('#f-customer')).toHaveAttribute('aria-invalid', 'true');
@@ -48,6 +64,14 @@ test('register, dispatch, deliver with the code and keep the receipt', async ({
   await page.getByRole('button', { name: 'Criar pedido' }).click();
   const code = (await page.locator('.modal .convite code').innerText()).trim();
   await page.getByRole('button', { name: 'Concluir' }).click();
+
+  // The fee is charged with Pix right away; the provider webhook settles it.
+  await page.getByRole('button', { name: 'Cobrar entrega' }).click();
+  await page.getByRole('button', { name: 'Gerar cobrança' }).click();
+  await expect(page.locator('.modal .convite code')).toContainText('000201');
+  await page.getByRole('button', { name: 'Concluir' }).click();
+  expect(await settlePix(page)).toBe(200);
+  await expect(page.locator('#inspetor')).toContainText('R$ 9,00 de R$ 9,00 pago');
 
   await page.getByRole('button', { name: 'Atribuir entregador' }).click();
   await page
@@ -74,6 +98,9 @@ test('register, dispatch, deliver with the code and keep the receipt', async ({
   await expect(page.locator('#inspetor')).toContainText('Entregue');
   await page.getByRole('link', { name: 'Histórico' }).click();
   await expect(page.locator('#inspetor')).toContainText('Porteiro');
+  // The receipt reflects the real charge, not a demo note.
+  await expect(page.locator('#inspetor')).toContainText('Taxa');
+  await expect(page.locator('#inspetor')).toContainText('R$ 9,00');
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Exportar CSV' }).click();
   expect((await download).suggestedFilename()).toBe('ronda-history.csv');

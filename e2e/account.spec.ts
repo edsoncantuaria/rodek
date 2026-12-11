@@ -1,17 +1,18 @@
-import { expect, test } from '@playwright/test';
-import { RELAY_PORT } from '../playwright.config';
-import { createSmtpDouble, type ReceivedMail } from '../test/helpers/smtp-double';
+import { expect, test, type Page } from '@playwright/test';
 import { watch } from './helpers';
+
+const inbox = async (page: Page): Promise<{ to: string; data: string }[]> => {
+  const res = await page.request.get('http://127.0.0.1:18897/smtp-inbox');
+  return (await res.json()) as { to: string; data: string }[];
+};
 
 test('recovers the password by e-mail, exports the data and deletes the account', async ({
   page,
 }, info) => {
   const clean = watch(page, info);
-  const double = createSmtpDouble('normal');
-  await double.listen(RELAY_PORT);
-  const inbox: ReceivedMail[] = double.messages;
   const email = 'lia@example.com';
   const registered = await page.request.post('/api/auth/register', {
+    headers: { 'cf-connecting-ip': '10.9.9.9' },
     data: { business: 'Floricultura Lia', name: 'Lia', email, password: 'primeira-senha-1' },
   });
   expect(registered.status()).toBe(201);
@@ -21,11 +22,12 @@ test('recovers the password by e-mail, exports the data and deletes the account'
   await page.locator('#r-mail').fill(email);
   await page.locator('#p-recuperar button[type=submit]').click();
   await expect
-    .poll(() => inbox.length, { timeout: 20_000 })
+    .poll(() => inbox(page).then((m) => m.length), { timeout: 20_000 })
     .toBe(1, 'the Worker should deliver the reset message over SMTP');
-  expect(inbox[0]?.to).toBe(email);
-  const link = inbox[0]?.data.match(/http\S+reset=\w+/)?.[0] ?? '';
-  await double.close();
+  const messages = await inbox(page);
+  expect(messages[0]?.to).toBe(email);
+  const link = messages[0]?.data.match(/http\S+reset=\w+/)?.[0] ?? '';
+
   await page.goto(link);
   await page.locator('#n-senha').fill('segunda-senha-2');
   await page.locator('#p-nova button[type=submit]').click();
