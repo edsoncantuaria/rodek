@@ -1,7 +1,7 @@
 /* The drawing of "Rota Horizonte" as plain shapes in map units. Both renderers read from here. */
 const STEP = 150;
 const MARGIN_CELLS = 3;
-const BLOCK_TONES = ['#e8ebe9', '#e4e7e6', '#e1e6e3'];
+const BLOCK_TONES = ['#20252a', '#1d2125', '#23282d'];
 const PARKS = [
   [2, 2],
   [7, 3],
@@ -67,7 +67,7 @@ function blocks(gx, gy) {
         y0: streetAxis(gy, j) + 13,
         x1: streetAxis(gx, i + 1) - 13,
         y1: streetAxis(gy, j + 1) - 13,
-        color: park ? '#d3dcc6' : BLOCK_TONES[((i + 9) * 2 + j + 9) % 3],
+        color: park ? '#2c4631' : BLOCK_TONES[((i + 9) * 2 + j + 9) % 3],
       });
     }
   }
@@ -123,7 +123,7 @@ function labels(city) {
 export function cityShapes(city) {
   const { x: gx, y: gy } = city.grid;
   return {
-    background: '#e9ecea',
+    background: '#14171a',
     blocks: blocks(gx, gy),
     streets: streets(gx, gy),
     river: [

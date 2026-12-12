@@ -4,7 +4,7 @@
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background: var(--concreto);
+  background: var(--campo);
 }
 .mapa-box {
   position: absolute;
@@ -93,7 +93,7 @@
 
 /* MapLibre renderer: street names and pins are DOM markers over the canvas. */
 .mapa-gl {
-  background: #e9ecea;
+  background: #14171a;
 }
 
 .mapa-gl .mp-rotulo {
@@ -102,29 +102,29 @@
   font-weight: 600;
   line-height: 1;
   text-shadow:
-    -2px 0 #fbfcfb,
-    2px 0 #fbfcfb,
-    0 -2px #fbfcfb,
-    0 2px #fbfcfb;
+    -2px 0 #14171a,
+    2px 0 #14171a,
+    0 -2px #14171a,
+    0 2px #14171a;
 }
 
 .mapa-gl .mp-rua {
   font-size: 12px;
   letter-spacing: 0.04em;
-  color: #566067;
+  color: #a9b2b7;
 }
 
 .mapa-gl .mp-av {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #15181b;
+  color: #f2f4f3;
 }
 
 .mapa-gl .mp-park {
   font-size: 13px;
   font-weight: 700;
-  color: #3f5a35;
+  color: #8fbc94;
   text-shadow: none;
 }
 
@@ -132,7 +132,7 @@
   font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.5em;
-  color: #3c6670;
+  color: #6fa8b8;
   text-shadow: none;
 }
 

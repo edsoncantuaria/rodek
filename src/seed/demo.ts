@@ -237,6 +237,9 @@ async function insertCouriers(ctx: Ctx): Promise<void> {
       consentVersion: '1',
       consentedAt: now - 8 * DAY,
       battery: c.battery,
+      photoData: c.photo ?? null,
+      photoType: c.photo ? 'image/jpeg' : null,
+      photoUpdatedAt: c.photo ? now - 9 * DAY : null,
       createdAt: now - 10 * DAY,
     });
     ctx.courierIds.set(c.key, id);

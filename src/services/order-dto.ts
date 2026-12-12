@@ -84,6 +84,7 @@ export function toCourierDto(c: CourierRow) {
     position: courierPoint(c),
     consentedAt: c.consentedAt,
     inviteExpiresAt: c.inviteExpiresAt,
+    photoUrl: c.photoData ? `/api/couriers/${c.id}/photo?v=${c.photoUpdatedAt ?? 0}` : null,
   };
 }
 

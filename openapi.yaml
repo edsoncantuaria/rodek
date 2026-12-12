@@ -275,6 +275,33 @@ paths:
       responses:
         '200': { description: '{ok, released}' }
         '404': { $ref: '#/components/responses/NotFound' }
+  /api/couriers/{id}/photo:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    put:
+      tags: [couriers]
+      summary: Set the courier photo (raw JPG/PNG/WebP bytes, max 512 KB, type sniffed from the bytes)
+      requestBody:
+        content:
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+          image/webp: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: '{photoUrl}' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '413': { description: photo_too_large }
+        '415': { description: photo_invalid }
+    get:
+      tags: [couriers]
+      summary: The courier photo bytes
+      responses:
+        '200': { description: image bytes }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [couriers]
+      summary: Remove the courier photo
+      responses:
+        '200': { description: '{ok}' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /api/live:
     get:
       summary: WebSocket upgrade with live events for the board

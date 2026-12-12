@@ -71,6 +71,8 @@ export default {
   'api.courier_unavailable': 'Este entregador não está disponível agora (pausado ou removido).',
   'api.invalid_state': 'O pedido mudou de situação e esta ação não vale mais.',
   'api.not_found': 'Não encontrei o que você pediu.',
+  'api.photo_invalid': 'Esse arquivo não é uma foto JPG, PNG ou WebP.',
+  'api.photo_too_large': 'A foto ficou grande demais. Use uma imagem menor.',
   'api.store_not_found': 'A loja de coleta não existe.',
   'api.invalid_data': 'Confira os campos e tente de novo.',
   'api.wrong_code': 'O código não confere.',

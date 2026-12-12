@@ -136,6 +136,9 @@ export async function removeCourier(
       deviceTokenHash: null,
       inviteHash: null,
       sharing: false,
+      photoData: null,
+      photoType: null,
+      photoUpdatedAt: null,
       ...NO_POSITION,
     })
     .where(eq(couriers.id, id));
@@ -167,4 +170,60 @@ export async function leave(db: AppDb, courierId: string): Promise<void> {
       ...NO_POSITION,
     })
     .where(eq(couriers.id, courierId));
+}
+
+/** Sets (or replaces) the courier photo; the caller validated the bytes. */
+export async function setCourierPhoto(
+  db: AppDb,
+  businessId: string,
+  id: string,
+  photo: { data: string; type: string },
+  now: number,
+): Promise<boolean> {
+  const courier = await db
+    .select({ id: couriers.id })
+    .from(couriers)
+    .where(
+      and(eq(couriers.id, id), eq(couriers.businessId, businessId), ne(couriers.state, 'removed')),
+    )
+    .get();
+  if (!courier) return false;
+  await db
+    .update(couriers)
+    .set({ photoData: photo.data, photoType: photo.type, photoUpdatedAt: now })
+    .where(eq(couriers.id, id));
+  return true;
+}
+
+export async function removeCourierPhoto(
+  db: AppDb,
+  businessId: string,
+  id: string,
+): Promise<boolean> {
+  const courier = await db
+    .select({ id: couriers.id })
+    .from(couriers)
+    .where(
+      and(eq(couriers.id, id), eq(couriers.businessId, businessId), ne(couriers.state, 'removed')),
+    )
+    .get();
+  if (!courier) return false;
+  await db
+    .update(couriers)
+    .set({ photoData: null, photoType: null, photoUpdatedAt: null })
+    .where(eq(couriers.id, id));
+  return true;
+}
+
+export async function courierPhoto(
+  db: AppDb,
+  businessId: string,
+  id: string,
+): Promise<{ data: string; type: string } | null> {
+  const row = await db
+    .select({ data: couriers.photoData, type: couriers.photoType })
+    .from(couriers)
+    .where(and(eq(couriers.id, id), eq(couriers.businessId, businessId)))
+    .get();
+  return row?.data && row.type ? { data: row.data, type: row.type } : null;
 }

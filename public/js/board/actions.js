@@ -4,7 +4,7 @@ import { addressSearch } from './address-search.js';
 import { createDropdown } from '../dropdown.js';
 import { apiMessage, fieldError, showServerErrors, validPhone, normalizePhone } from '../forms.js';
 import { clock, km, t } from '../i18n.js';
-import { confirmDialog, esc, icon, modal, toast } from '../ui.js';
+import { avatarHtml, confirmDialog, esc, icon, modal, toast } from '../ui.js';
 import { S, current } from './state.js';
 
 const field = (id, label, extra = '', hint = '') =>
@@ -71,7 +71,11 @@ export function newOrder(done) {
     ],
   });
   m.el.querySelector('#selects').append(regions.el, stores.el);
-  wireAddress(m.el, () => (dest = null), (picked) => (dest = picked));
+  wireAddress(
+    m.el,
+    () => (dest = null),
+    (picked) => (dest = picked),
+  );
 }
 
 /** Wires the address search: picking a suggestion pins the destination; editing clears it. */
@@ -82,7 +86,8 @@ function wireAddress(box, onClear, onPick) {
   chip.setAttribute('aria-live', 'polite');
   address.closest('.campo').appendChild(chip);
   let dest = null;
-  const paint = () => (chip.innerHTML = dest ? `${icon('ok')}<span>${esc(t('order.searchPicked'))}</span>` : '');
+  const paint = () =>
+    (chip.innerHTML = dest ? `${icon('ok')}<span>${esc(t('order.searchPicked'))}</span>` : '');
   addressSearch(box.querySelector('#f-busca-q'), (picked) => {
     dest = picked;
     address.value = picked.label;
@@ -123,7 +128,7 @@ function candidateRow(c, first, selected) {
       ? `<span class="op__perto">${t('assign.nearest')}</span>`
       : '';
   return `<button type="button" class="op" role="radio" aria-checked="${selected}" data-e="${d.id}"${c.paused ? ' disabled' : ''}>
-    <span class="avatar" aria-hidden="true">${esc(d.firstName[0])}</span>
+    ${avatarHtml(d)}
     <span class="op__txt"><b>${esc(d.name)}${nearest}</b><span class="fichas">${chips}</span>${late}</span><i class="op__radio" aria-hidden="true"></i></button>`;
 }
 

@@ -2,20 +2,21 @@ import 'package:flutter/material.dart';
 
 /// Tokens shared with the web app (public/css/tokens.css).
 abstract final class Tone {
-  static const concrete = Color(0xFFE4E7E6);
-  static const plate = Color(0xFFF6F8F7);
+  static const field = Color(0xFF14171A);
+  static const concrete = Color(0xFFC9CFCB);
+  static const plate = Color(0xFFF2F4F3);
   static const asphalt = Color(0xFF15181B);
   static const sign = Color(0xFF566067);
   static const curb = Color(0xFFC9CFD1);
   static const action = Color(0xFFD2380F);
   static const actionPressed = Color(0xFFA62A0A);
-  static const water = Color(0xFFBFD8DE);
+  static const water = Color(0xFF1E4854);
   static const delivered = Color(0xFF1F7A55);
   static const late = Color(0xFF8A5E00);
 }
 
 ThemeData rodekTheme() {
-  final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+  final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(6));
   const button = Size(48, 52);
   const label = TextStyle(
     fontFamily: 'Overpass',
@@ -53,7 +54,7 @@ ThemeData rodekTheme() {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
     ),
   );
 }

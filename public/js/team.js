@@ -8,7 +8,8 @@ import { clock, formatPhone, norm, shortDay, t } from './i18n.js';
 import { connectLive } from './live.js';
 import { createListDetail, detailHeader, emptyHtml, skeletonRows } from './list-detail.js';
 import { createMap } from './live-map.js';
-import { boot, confirmDialog, esc, icon, menu, modal, toast } from './ui.js';
+import { photoField, uploadPhoto } from './photo.js';
+import { avatarHtml, boot, confirmDialog, esc, icon, menu, modal, toast } from './ui.js';
 
 const $ = (s) => document.querySelector(s);
 const CITY_CENTER = [
@@ -50,7 +51,7 @@ function renderList() {
               ? `${c.battery}%<small>${t('team.battery')}</small>`
               : `—<small>${t('team.battery')}</small>`;
           return `<li><button class="pedido" type="button" data-id="${c.id}" aria-current="${c.id === ctl.state.sel}">
-            <span class="pedido__id">${stateHtml(c)}</span><span class="pedido__nome">${esc(c.name)}</span>
+            <span class="pedido__id">${avatarHtml(c, 'avatar--mini')}${stateHtml(c)}</span><span class="pedido__nome">${esc(c.name)}</span>
             <span class="pedido__rota">${t(`vehicle.${c.vehicle}`)} – ${o ? t('team.onOrder', { id: o.label }) : t('team.noOrder')}</span>
             <div class="pedido__eta">${right}</div></button></li>`;
         })
@@ -77,13 +78,22 @@ function renderDetail() {
   const o = activeOrder(c.id);
   box.innerHTML = `${detailHeader(t('order.courier'), c.name, `<span class="menu-wrap"><button class="btn btn--icone" id="menu-eq" type="button" aria-label="${t('team.moreActions')}">${icon('menu')}</button></span>`)}
     <div class="inspetor__corpo" tabindex="0" role="group" aria-label="${t('team.detail')}">
-      <div class="entregador-card"><div class="avatar" aria-hidden="true">${esc(c.firstName[0])}</div><div><b>${esc(c.name)}</b>
+      <div class="entregador-card">${avatarHtml(c)}<div><b>${esc(c.name)}</b>
         <div class="meta"><span>${t(`vehicle.${c.vehicle}`)}</span><span class="num">${esc(formatPhone(c.phone))}</span></div><div style="margin-top:6px">${stateHtml(c)}</div></div></div>
+      <div class="bloco" id="foto-bloco"></div>
       <div class="bloco"><span class="rotulo">${t('team.signal')}</span><dl class="dados"><div><dt>${t('team.battery')}</dt><dd class="num">${c.battery ?? '—'}${c.battery !== null ? '%' : ''}</dd></div>
         <div><dt>${t('team.lastSignal')}</dt><dd class="num" style="font-size:1rem">${c.lastSeenAt ? clock(c.lastSeenAt) : '—'}</dd></div>
         <div><dt>${t('team.pointsToday')}</dt><dd class="num">${c.pointsToday ?? 0}</dd></div></dl></div>
       <div class="bloco"><span class="rotulo">${t('team.consentTitle')} <span class="info" data-info="${esc(t('team.consentInfo'))}" data-label="${esc(t('team.consentInfoLabel'))}" data-pos="esq"></span></span>${consentBlock(c)}</div>
       <div class="bloco"><span class="rotulo">${t('team.currentOrder')}</span>${o ? `<p class="bloco__valor num">${esc(o.label)}</p><p class="bloco__sec">${esc(o.customer)}, ${esc(o.regionName)}</p><a class="btn btn--pequeno" style="justify-self:start;margin-top:6px" href="painel.html?id=${o.label}">${t('team.openInBoard')}</a>` : `<p class="bloco__sec">${t('team.noOrderNow')}</p>`}</div></div>`;
+  $('#foto-bloco').append(
+    photoField({
+      courier: c,
+      immediate: true,
+      onSaved: () => load(c.id),
+      onError: (e) => toast(apiMessage(e)),
+    }).el,
+  );
   menu($('#menu-eq'), [
     { label: t('team.newInvite'), icon: 'mais', action: () => reinvite(c) },
     '-',
@@ -132,7 +142,7 @@ function inviteForm() {
     body: `<p>${t('team.inviteIntro')}</p><form novalidate>
       <div class="campo"><label for="c-name">${t('team.name')}</label><input id="c-name" name="name" autocomplete="off"><span class="erro"></span></div>
       <div class="campo"><label for="c-phone">${t('team.phone')}</label><input id="c-phone" name="phone" type="tel" inputmode="tel" placeholder="(21) 99999-0000" autocomplete="off"><span class="erro"></span></div>
-      <div id="vehicle-slot"></div></form>`,
+      <div id="vehicle-slot"></div><div id="photo-slot"></div></form>`,
     actions: [
       { label: t('common.cancel') },
       {
@@ -153,6 +163,7 @@ function inviteForm() {
               phone: normalizePhone(phone.value),
               vehicle: vehicle.value,
             });
+            if (photo.pending) await uploadPhoto(res.id, photo.pending).catch(() => {});
             await load(res.id);
             inviteModal(res.invite, name.value.trim());
           } catch (error) {
@@ -165,6 +176,8 @@ function inviteForm() {
     ],
   });
   m.el.querySelector('#vehicle-slot').append(vehicle.el);
+  const photo = photoField({});
+  m.el.querySelector('#photo-slot').append(photo.el);
 }
 
 async function reinvite(c) {

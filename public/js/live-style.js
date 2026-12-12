@@ -81,26 +81,26 @@ function layers(shapes, view) {
   return [
     { id: 'ground', type: 'background', paint: { 'background-color': shapes.background } },
     { id: 'blocks', type: 'fill', source: 'blocks', paint: { 'fill-color': ['get', 'color'] } },
-    line('casing', 'streets', { 'line-color': '#c6cdcf', 'line-width': unitWidth(view, 4) }),
-    line('streets', 'streets', { 'line-color': '#fbfcfb', 'line-width': unitWidth(view) }),
+    line('casing', 'streets', { 'line-color': '#0e1113', 'line-width': unitWidth(view, 4) }),
+    line('streets', 'streets', { 'line-color': '#454e55', 'line-width': unitWidth(view) }),
     line('center', 'center', {
-      'line-color': '#e0e5e4',
+      'line-color': '#79838a',
       'line-width': 1.5,
       'line-dasharray': [8, 8],
     }),
-    { id: 'river', type: 'fill', source: 'river', paint: { 'fill-color': '#bfd8de' } },
-    line('banks', 'river', { 'line-color': '#a9c8d0', 'line-width': 2 }),
+    { id: 'river', type: 'fill', source: 'river', paint: { 'fill-color': '#1e4854' } },
+    line('banks', 'river', { 'line-color': '#2a5f6e', 'line-width': 2 }),
     line('bridge-casing', 'bridges', {
-      'line-color': '#c6cdcf',
+      'line-color': '#0e1113',
       'line-width': unitWidth(view, 4),
     }),
-    line('bridges', 'bridges', { 'line-color': '#fbfcfb', 'line-width': unitWidth(view) }),
-    line('halo', 'plan', { 'line-color': '#fbfcfb', 'line-width': 11 }, round),
+    line('bridges', 'bridges', { 'line-color': '#454e55', 'line-width': unitWidth(view) }),
+    line('halo', 'plan', { 'line-color': '#14171a', 'line-width': 11 }, round),
     line(
       'plan',
       'plan',
       {
-        'line-color': when('#566067', '#7c878d'),
+        'line-color': when('#c3cbcf', '#79838a'),
         'line-width': 4,
         'line-opacity': when(1, 0.7),
         'line-dasharray': [0.01, 2.8],
@@ -111,7 +111,7 @@ function layers(shapes, view) {
       'trail',
       'trail',
       {
-        'line-color': '#15181b',
+        'line-color': '#f2f4f3',
         'line-width': when(6, 4),
         'line-opacity': when(1, 0.55),
       },
@@ -123,7 +123,10 @@ function layers(shapes, view) {
 export function baseStyle(city, view) {
   const shapes = cityShapes(city);
   const empty = { type: 'geojson', data: collection([]) };
-  const plan = { sources: { plan: empty, trail: empty }, planLayers: layers(shapes, view).slice(-3) };
+  const plan = {
+    sources: { plan: empty, trail: empty },
+    planLayers: layers(shapes, view).slice(-3),
+  };
   if (city.tiles?.url) return tiledStyle(city.tiles, plan);
   return {
     version: 8,
