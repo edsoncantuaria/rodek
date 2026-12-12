@@ -1,10 +1,10 @@
 export default {
-  'notfound.title': 'Route not found — Ronda',
+  'notfound.title': 'Route not found — Rodek',
   'notfound.h1': 'Detour: this route does not exist',
-  'notfound.p': 'The address you opened is not on the Ronda map. Get back to a known road.',
+  'notfound.p': 'The address you opened is not on the Rodek map. Get back to a known road.',
   'notfound.board': 'Open the board',
   'notfound.home': 'Go to the start',
-  'land.title': 'Ronda — dispatch on the map, deliver at the door',
+  'land.title': 'Rodek — dispatch on the map, deliver at the door',
   'land.navMain': 'Main',
   'land.navBoard': 'Board',
   'land.navApp': 'App',
@@ -14,7 +14,7 @@ export default {
   'land.h1a': 'Dispatch on the map.',
   'land.h1b': 'Deliver at the door.',
   'land.lead':
-    "Ronda links the dispatcher's board to the courier's app: dispatch sees every order on the map and the courier confirms at the door, with no phone calls or spreadsheets. Built for small delivery operations.",
+    "Rodek links the dispatcher's board to the courier's app: dispatch sees every order on the map and the courier confirms at the door, with no phone calls or spreadsheets. Built for small delivery operations.",
   'land.ctaBoard': 'Open the board',
   'land.ctaApp': 'See the courier app',
   'land.s1k': 'Three signs, one road',
@@ -64,7 +64,7 @@ export default {
   'land.p4h': 'Retention set by you',
   'land.p4p': 'The operator chooses how long the route is kept.',
   'land.pn':
-    "Accuracy is whatever the device's GPS gives; Ronda does not promise exact tracking. Positions are not sold or shared with third parties.",
+    "Accuracy is whatever the device's GPS gives; Rodek does not promise exact tracking. Positions are not sold or shared with third parties.",
   'land.fh': 'Open today’s queue.',
   'land.fp': 'Create your operation’s account, invite the team and dispatch the first order.',
   'land.fa': 'Open the board',

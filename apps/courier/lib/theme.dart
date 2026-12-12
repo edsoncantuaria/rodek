@@ -14,7 +14,7 @@ abstract final class Tone {
   static const late = Color(0xFF8A5E00);
 }
 
-ThemeData rondaTheme() {
+ThemeData rodekTheme() {
   final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
   const button = Size(48, 52);
   const label = TextStyle(

@@ -132,7 +132,7 @@ export function baseStyle(city, view) {
   };
 }
 
-/** Real-tiles style: the provider draws the streets, Ronda draws plan and trail on top. */
+/** Real-tiles style: the provider draws the streets, Rodek draws plan and trail on top. */
 function tiledStyle(tiles, { sources, planLayers }) {
   return {
     version: 8,

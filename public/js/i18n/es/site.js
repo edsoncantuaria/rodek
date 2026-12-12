@@ -1,10 +1,10 @@
 export default {
-  'notfound.title': 'Ruta inexistente — Ronda',
+  'notfound.title': 'Ruta inexistente — Rodek',
   'notfound.h1': 'Desvío: esta ruta no existe',
   'notfound.p': 'Esta calle no está en el mapa. Vuelve al inicio o entra en el panel.',
   'notfound.board': 'Abrir el panel',
   'notfound.home': 'Ir al inicio',
-  'land.title': 'Ronda — despacha en el mapa, entrega en la puerta',
+  'land.title': 'Rodek — despacha en el mapa, entrega en la puerta',
   'land.navMain': 'Principal',
   'land.navBoard': 'Panel',
   'land.navApp': 'App',
@@ -14,7 +14,7 @@ export default {
   'land.h1a': 'Despacha en el mapa.',
   'land.h1b': 'Entrega en la puerta.',
   'land.lead':
-    'Ronda une el panel de quien despacha con la app de quien entrega: el despacho ve cada pedido en el mapa y el repartidor confirma en la puerta, sin llamadas ni hojas de cálculo. Para pequeñas operaciones de reparto.',
+    'Rodek une el panel de quien despacha con la app de quien entrega: el despacho ve cada pedido en el mapa y el repartidor confirma en la puerta, sin llamadas ni hojas de cálculo. Para pequeñas operaciones de reparto.',
   'land.ctaBoard': 'Abrir el panel',
   'land.ctaApp': 'Ver la app del repartidor',
   'land.s1k': 'Tres señales, un camino',
@@ -64,7 +64,7 @@ export default {
   'land.p4h': 'Retención definida por ti',
   'land.p4p': 'El operador elige por cuánto tiempo se guarda el trayecto.',
   'land.pn':
-    'La precisión es la del GPS del dispositivo; Ronda no promete un rastreo exacto. La posición no se vende ni se comparte con terceros.',
+    'La precisión es la del GPS del dispositivo; Rodek no promete un rastreo exacto. La posición no se vende ni se comparte con terceros.',
   'land.fh': 'Abre la cola de hoy.',
   'land.fp': 'Crea la cuenta de tu operación, invita al equipo y despacha el primer pedido.',
   'land.fa': 'Abrir el panel',

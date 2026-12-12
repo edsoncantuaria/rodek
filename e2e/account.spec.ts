@@ -43,7 +43,7 @@ test('recovers the password by e-mail, exports the data and deletes the account'
   await page.getByRole('button', { name: 'Mais opções da fila' }).click();
   const download = page.waitForEvent('download');
   await page.getByRole('menuitem', { name: 'Exportar meus dados' }).click();
-  expect((await download).suggestedFilename()).toBe('ronda-export.json');
+  expect((await download).suggestedFilename()).toBe('rodek-export.json');
 
   await page.getByRole('button', { name: 'Mais opções da fila' }).click();
   await page.getByRole('menuitem', { name: 'Apagar conta' }).click();

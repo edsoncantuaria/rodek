@@ -1,4 +1,4 @@
-/* Ronda — régua de replay (painel e landing): botão, trilho, marcas e polegar */
+/* Rodek — régua de replay (painel e landing): botão, trilho, marcas e polegar */
 .replay__linha {
   display: grid;
   grid-template-columns: 44px 1fr auto;

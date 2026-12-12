@@ -136,7 +136,7 @@ export async function requestReset(
     .values({ tokenHash: await sha256Hex(token), userId: user.id, expiresAt: now + RESET_TTL });
   return sendMail(env, {
     to: user.email,
-    subject: 'Reset your Ronda password / Redefina sua senha do Ronda',
+    subject: 'Reset your Rodek password / Redefina sua senha do Rodek',
     text: `Reset link (valid for 1 hour, single use) / Link de redefinição (vale por 1 hora, uso único):\n${env.APP_URL}/entrar.html?reset=${token}`,
   });
 }

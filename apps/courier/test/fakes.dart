@@ -132,7 +132,7 @@ CourierController controllerFor(
   FakeLocation? location,
   MemoryTokens? tokens,
 }) => CourierController(
-  api: RondaApi('http://ronda.test', client: server.client),
+  api: RodekApi('http://rodek.test', client: server.client),
   queue: PointQueue(MemoryQueue()),
   tokens: tokens ?? MemoryTokens(),
   location: location ?? FakeLocation(),

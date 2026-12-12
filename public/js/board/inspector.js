@@ -111,7 +111,7 @@ export function renderInspector() {
               label: t('order.reassign'),
               icon: 'pessoa',
               action: () =>
-                document.dispatchEvent(new CustomEvent('ronda:act', { detail: 'reassign' })),
+                document.dispatchEvent(new CustomEvent('rodek:act', { detail: 'reassign' })),
             },
           ]),
       '-',
@@ -119,7 +119,7 @@ export function renderInspector() {
         label: t('order.cancel'),
         icon: 'fechar',
         danger: true,
-        action: () => document.dispatchEvent(new CustomEvent('ronda:act', { detail: 'cancel' })),
+        action: () => document.dispatchEvent(new CustomEvent('rodek:act', { detail: 'cancel' })),
       },
     ]);
   }

@@ -1,4 +1,4 @@
-/* Ronda i18n: EN by default, pt-BR and es follow the browser language. One flat dictionary per language. */
+/* Rodek i18n: EN by default, pt-BR and es follow the browser language. One flat dictionary per language. */
 import en from './i18n/en.js';
 import es from './i18n/es.js';
 import ptBR from './i18n/pt-BR.js';
@@ -9,7 +9,7 @@ export const LANGS = [
   ['en', 'English'],
   ['es', 'Español'],
 ];
-const KEY = 'ronda.lang';
+const KEY = 'rodek.lang';
 const TIMEZONE = 'America/Sao_Paulo';
 
 function detect() {

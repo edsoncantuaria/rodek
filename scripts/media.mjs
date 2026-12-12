@@ -94,7 +94,7 @@ async function socialPreview(browser) {
     h1{margin:56px 64px 0;font-size:64px;line-height:1}
     p{margin:14px 64px 0;font-size:28px;color:#c9cfd1}
     img{display:block;width:1152px;margin:36px 64px 0;border-radius:8px}
-  </style><h1>Ronda</h1><p>Dispatch on the map, deliver at the door.</p>
+  </style><h1>Rodek</h1><p>Dispatch on the map, deliver at the door.</p>
   <img src="data:image/png;base64,${board}">`);
   await page.waitForTimeout(300);
   await page.screenshot({ path: 'public/assets/og.png' });
@@ -113,7 +113,7 @@ async function withServer(task) {
 
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
-const frames = mkdtempSync(join(tmpdir(), 'ronda-gif-'));
+const frames = mkdtempSync(join(tmpdir(), 'rodek-gif-'));
 try {
   await withServer(async () => {
     for (const locale of LOCALES) await surfaces(browser, locale);

@@ -41,8 +41,8 @@ export const knownProvider = (provider: string): boolean => provider in DEFAULTS
 /** The application identifies itself, as the public OSM services ask. */
 export function userAgentFor(config: GeocodeConfig): string {
   return config.contact
-    ? `Ronda dispatch board (${config.contact})`
-    : 'Ronda dispatch board (unidentified deployment)';
+    ? `Rodek dispatch board (${config.contact})`
+    : 'Rodek dispatch board (unidentified deployment)';
 }
 
 async function fetchJson(url: string, headers: Record<string, string>): Promise<unknown | null> {

@@ -1,4 +1,4 @@
-name = "ronda"
+name = "rodek"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
 compatibility_flags = ["nodejs_compat"]

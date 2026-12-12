@@ -1,4 +1,4 @@
-/* Ronda — base e componentes compartilhados (painel, app, landing, auth). */
+/* Rodek — base e componentes compartilhados (painel, app, landing, auth). */
 *,
 *::before,
 *::after {
@@ -128,12 +128,15 @@ textarea {
   backdrop-filter: none;
 }
 .placa {
-  /* placa de sinalização: borda forte */
+  /* placa de sinalização: filete duplo */
   position: relative;
   background: var(--chapa);
   border: 1px solid var(--asfalto);
   border-radius: var(--raio);
-  box-shadow: var(--sombra);
+  box-shadow:
+    inset 0 0 0 3px var(--chapa),
+    inset 0 0 0 4px var(--meio-fio-forte),
+    var(--sombra);
 }
 .placa--escura {
   background: var(--asfalto);

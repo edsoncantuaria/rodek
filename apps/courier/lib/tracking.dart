@@ -10,7 +10,7 @@ import 'queue.dart';
 class Tracker {
   Tracker(this._api, this._queue, this._source);
 
-  final RondaApi _api;
+  final RodekApi _api;
   final PointQueue _queue;
   final LocationSource _source;
   StreamSubscription<Fix>? _subscription;

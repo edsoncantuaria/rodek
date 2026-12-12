@@ -133,9 +133,9 @@ describe('outgoing e-mail', () => {
   const env = {
     SMTP_HOST: 'smtp.example.com',
     SMTP_PORT: '587',
-    SMTP_USER: 'ronda',
+    SMTP_USER: 'rodek',
     SMTP_PASS: 'secret',
-    SMTP_FROM: 'Ronda <no-reply@ronda.test>',
+    SMTP_FROM: 'Rodek <no-reply@rodek.test>',
   };
   const config = smtpConfig({ ...env } as never);
 
@@ -145,7 +145,7 @@ describe('outgoing e-mail', () => {
       host: 'h',
       port: 587,
     });
-    expect(config).toMatchObject({ host: 'smtp.example.com', port: 587, user: 'ronda' });
+    expect(config).toMatchObject({ host: 'smtp.example.com', port: 587, user: 'rodek' });
   });
 
   it('builds an RFC 5322 message with the envelope and CRLF endings', () => {
@@ -155,7 +155,7 @@ describe('outgoing e-mail', () => {
       text: 'linha 1\nlinha 2',
     });
     const lines = message.split('\r\n');
-    expect(lines[0]).toBe('From: Ronda <no-reply@ronda.test>');
+    expect(lines[0]).toBe('From: Rodek <no-reply@rodek.test>');
     expect(lines[1]).toBe('To: ana@example.com');
     expect(lines[2]).toContain('Subject: =?utf-8?Q?Redefini');
     expect(lines).toContain('MIME-Version: 1.0');
@@ -166,9 +166,9 @@ describe('outgoing e-mail', () => {
   it('keeps ASCII subjects untouched', () => {
     const message = buildMessage(config!, {
       to: 'a@example.com',
-      subject: 'Reset your Ronda password',
+      subject: 'Reset your Rodek password',
       text: 'link',
     });
-    expect(message).toContain('Subject: Reset your Ronda password');
+    expect(message).toContain('Subject: Reset your Rodek password');
   });
 });

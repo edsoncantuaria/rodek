@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: Ronda API
+  title: Rodek API
   version: 1.0.0
   license: { name: MIT, identifier: MIT }
   description: >-
@@ -359,7 +359,7 @@ paths:
         '409': { description: invalid_state }
 components:
   securitySchemes:
-    session: { type: apiKey, in: cookie, name: ronda_session }
+    session: { type: apiKey, in: cookie, name: rodek_session }
     device: { type: http, scheme: bearer }
   parameters:
     Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }

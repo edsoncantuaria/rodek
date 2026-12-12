@@ -1,5 +1,5 @@
 export default {
-  'app.title': 'App del repartidor — Ronda',
+  'app.title': 'App del repartidor — Rodek',
   'app.menu': 'Menú de la app',
   'app.toggleSheet': 'Contraer o expandir la hoja',
   'app.beforeShift': 'Antes del primer turno',

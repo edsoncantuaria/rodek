@@ -69,7 +69,7 @@ orderRoutes.get('/history.csv', async (c) => {
   const csv = historyCsv(await historyFor(getDb(c.env.DB), businessId, parsed.data, Date.now()));
   return c.body(csv, 200, {
     'content-type': 'text/csv; charset=utf-8',
-    'content-disposition': 'attachment; filename="ronda-history.csv"',
+    'content-disposition': 'attachment; filename="rodek-history.csv"',
   });
 });
 

@@ -1,5 +1,5 @@
 export default {
-  'app.title': 'Courier app — Ronda',
+  'app.title': 'Courier app — Rodek',
   'app.menu': 'App menu',
   'app.toggleSheet': 'Collapse or expand the sheet',
   'app.beforeShift': 'Before the first shift',

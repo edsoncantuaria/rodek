@@ -1,5 +1,5 @@
 export default {
-  'auth.title': 'Entrar — Ronda',
+  'auth.title': 'Entrar — Rodek',
   'auth.access': 'Acesso',
   'auth.tabLogin': 'Entrar',
   'auth.tabRegister': 'Criar conta',
@@ -45,7 +45,7 @@ export default {
   'auth.logout': 'Sair da conta',
   'auth.note': 'Cada operação enxerga só os próprios dados.',
   'account.export': 'Exportar meus dados',
-  'account.exported': 'Arquivo ronda-export.json gerado.',
+  'account.exported': 'Arquivo rodek-export.json gerado.',
   'account.delete': 'Apagar conta',
   'account.deleteTitle': 'Apagar a conta?',
   'account.deleteText':

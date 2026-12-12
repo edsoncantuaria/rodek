@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<img src="public/logo.svg" alt="Ronda logo" width="160">
+<img src="public/logo.svg" alt="Rodek logo" width="160">
 
-<h1>Ronda</h1>
+<h1>Rodek</h1>
 
 **Despacha en el mapa, entrega en la puerta.**
 
@@ -14,7 +14,7 @@ Panel de despacho en vivo y app del repartidor para operaciones pequeñas: una p
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-[![CI](https://github.com/edsoncantuaria/ronda/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/edsoncantuaria/rodek/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 ![License MIT](https://img.shields.io/badge/license-MIT-black)
 
 </div>

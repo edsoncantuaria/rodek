@@ -14,7 +14,7 @@ void main() {
     final server = FakeServer();
     final app = controllerFor(server);
     await tester.pumpWidget(
-      RondaApp(
+      RodekApp(
         app,
         locale: const Locale('en'),
         pollEvery: const Duration(days: 1),
@@ -82,7 +82,7 @@ void main() {
         tokens: MemoryTokens()..token = 'device',
       );
       await tester.pumpWidget(
-        RondaApp(
+        RodekApp(
           app,
           locale: const Locale('pt'),
           pollEvery: const Duration(days: 1),

@@ -1,5 +1,5 @@
 /* The courier's device credential. */
-const TOKEN = 'ronda.token';
+const TOKEN = 'rodek.token';
 
 export const getToken = () => localStorage.getItem(TOKEN);
 export const setToken = (token) => localStorage.setItem(TOKEN, token);

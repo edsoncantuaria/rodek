@@ -1,5 +1,5 @@
 name: ronda_courier
-description: "Ronda courier app: one delivery at a time, consent-gated location, offline queue."
+description: "Rodek courier app: one delivery at a time, consent-gated location, offline queue."
 publish_to: 'none'
 
 version: 1.0.0+1

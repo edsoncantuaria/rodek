@@ -91,7 +91,7 @@ const enStrings = <String, String>{
   'issue.address': 'Address not found',
   'issue.no_code': 'Customer has no code',
   'issue.other': 'Other problem',
-  'app.notificationTitle': 'Ronda: route in progress',
+  'app.notificationTitle': 'Rodek: route in progress',
   'app.notificationText': 'My position is being sent to dispatch.',
   'app.locationDenied': 'No location permission. Dispatch cannot see my route.',
   'app.error': 'That did not go through. Try again.',

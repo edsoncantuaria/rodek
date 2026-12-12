@@ -103,7 +103,7 @@ test('register, dispatch, deliver with the code and keep the receipt', async ({
   await expect(page.locator('#inspetor')).toContainText('R$ 9,00');
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Exportar CSV' }).click();
-  expect((await download).suggestedFilename()).toBe('ronda-history.csv');
+  expect((await download).suggestedFilename()).toBe('rodek-history.csv');
 
   await phone.close();
   clean();

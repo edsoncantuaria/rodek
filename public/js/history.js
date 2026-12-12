@@ -184,7 +184,7 @@ async function start() {
   $('#exportar').addEventListener('click', () => {
     const a = document.createElement('a');
     a.href = `/api/orders/history.csv?${qs()}`;
-    a.download = 'ronda-history.csv';
+    a.download = 'rodek-history.csv';
     a.click();
     toast(t('history.exported'));
   });

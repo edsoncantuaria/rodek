@@ -31,7 +31,7 @@ export function startMercadoPagoDouble() {
         return json({
           id: 'mp-e2e-1',
           status: 'pending',
-          point_of_interaction: { transaction_data: { qr_code: '000201E2EPIXRONDA' } },
+          point_of_interaction: { transaction_data: { qr_code: '000201E2EPIXRODEK' } },
         });
       }
       if (request.url === '/checkout/preferences') {

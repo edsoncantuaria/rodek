@@ -7,9 +7,9 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Ronda</string>
+	<string>Rodek</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Ronda sends your position to dispatch only between pickup and delivery.</string>
+	<string>Rodek sends your position to dispatch only between pickup and delivery.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>

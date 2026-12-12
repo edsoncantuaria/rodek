@@ -91,7 +91,7 @@ const ptStrings = <String, String>{
   'issue.address': 'Endereço não encontrado',
   'issue.no_code': 'Cliente sem o código',
   'issue.other': 'Outro problema',
-  'app.notificationTitle': 'Ronda: rota em andamento',
+  'app.notificationTitle': 'Rodek: rota em andamento',
   'app.notificationText': 'Minha posição está sendo enviada ao despacho.',
   'app.locationDenied':
       'Sem permissão de localização. O despacho não vê minha rota.',

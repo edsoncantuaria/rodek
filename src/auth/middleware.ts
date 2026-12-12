@@ -4,7 +4,7 @@ import { getDb } from '../db/client';
 import type { AppBindings } from '../env';
 import { sessionUser } from './service';
 
-export const SESSION_COOKIE = 'ronda_session';
+export const SESSION_COOKIE = 'rodek_session';
 
 /** Requires a valid dispatcher session; puts the user (and so the business/tenant) in the context. */
 export const requireSession = createMiddleware<AppBindings>(async (c, next) => {

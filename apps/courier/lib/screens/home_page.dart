@@ -170,7 +170,7 @@ class TopBar extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.all(12),
               child: Text(
-                'Ronda',
+                'Rodek',
                 style: TextStyle(fontWeight: FontWeight.w800),
               ),
             ),
