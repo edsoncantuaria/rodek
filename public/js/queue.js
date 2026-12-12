@@ -1,7 +1,7 @@
 /* Offline position queue of the courier app: persists points, flushes in order, never sends one twice. */
 const MAX_POINTS = 1000;
 const BATCH = 50;
-const KEY = 'ronda.queue';
+const KEY = 'rodek.queue';
 
 /** storage: anything with getItem/setItem (localStorage in the browser, a Map-like in tests). */
 export function createQueue(storage, key = KEY) {

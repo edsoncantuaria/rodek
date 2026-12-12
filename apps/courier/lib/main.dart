@@ -10,18 +10,18 @@ import 'screens/home_page.dart';
 import 'storage.dart';
 import 'theme.dart';
 
-/// Server address: `--dart-define=RONDA_API=https://…`. The default reaches a
+/// Server address: `--dart-define=RODEK_API=https://…`. The default reaches a
 /// `npm run dev` server from the Android emulator.
 const apiUrl = String.fromEnvironment(
-  'RONDA_API',
+  'RODEK_API',
   defaultValue: 'http://10.0.2.2:8861',
 );
 
 void main() {
   runApp(
-    RondaApp(
+    RodekApp(
       CourierController(
-        api: RondaApi(apiUrl),
+        api: RodekApi(apiUrl),
         queue: PointQueue(PrefsQueueStorage()),
         tokens: SecureTokenStore(),
         location: DeviceLocation(),
@@ -30,8 +30,8 @@ void main() {
   );
 }
 
-class RondaApp extends StatelessWidget {
-  const RondaApp(
+class RodekApp extends StatelessWidget {
+  const RodekApp(
     this.app, {
     super.key,
     this.locale,
@@ -44,9 +44,9 @@ class RondaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Ronda',
+    title: 'Rodek',
     debugShowCheckedModeBanner: false,
-    theme: rondaTheme(),
+    theme: rodekTheme(),
     locale: locale,
     supportedLocales: supportedLocales,
     localizationsDelegates: GlobalMaterialLocalizations.delegates,

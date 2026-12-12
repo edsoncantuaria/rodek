@@ -1,4 +1,4 @@
-/* Ronda — tokens. Uma família (Overpass), uma cor de ação, forma de placa. */
+/* Rodek — tokens. Uma família (Overpass), uma cor de ação, forma de placa. */
 @font-face {
   font-family: 'Overpass';
   src: url('../fonts/overpass-latin-wght-normal.woff2') format('woff2');
@@ -22,6 +22,8 @@
   --ok: #1f7a55;
   --ok-fundo: #dcefe5;
   --aviso: #8a5e00;
+  --aviso-sinal: #b77900;
+  --erro: var(--vermelhao);
   --aviso-fundo: #f4e8c8;
 
   /* tipografia */

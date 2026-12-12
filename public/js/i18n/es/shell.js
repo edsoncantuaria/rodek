@@ -3,7 +3,7 @@ export default {
   'common.cancel': 'Cancelar',
   'common.close': 'Cerrar',
   'common.done': 'Listo',
-  'common.home': 'Ronda, página de inicio',
+  'common.home': 'Rodek, página de inicio',
   'common.language': 'Idioma',
   'common.moreInfo': 'Más información',
   'common.optional': 'opcional',

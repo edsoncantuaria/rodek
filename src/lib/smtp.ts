@@ -84,7 +84,7 @@ function withDeadline<T>(job: Promise<T>, at: number, socket: Socket): Promise<T
 
 function ehloName(from: string): string {
   const address = /<([^>]+)>/.exec(from)?.[1] ?? from;
-  return address.split('@')[1] ?? 'ronda.local';
+  return address.split('@')[1] ?? 'rodek.local';
 }
 
 function capabilities(reply: Reply): Set<string> {

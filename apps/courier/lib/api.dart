@@ -21,8 +21,8 @@ class ApiException implements Exception {
 
 /// The courier side of the HTTP contract. The device token authenticates every call
 /// except enrolment and the public city description.
-class RondaApi {
-  RondaApi(this.baseUrl, {http.Client? client})
+class RodekApi {
+  RodekApi(this.baseUrl, {http.Client? client})
     : _client = client ?? http.Client();
 
   final String baseUrl;

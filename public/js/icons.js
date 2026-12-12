@@ -1,4 +1,4 @@
-/* Ronda: line icons (24px grid, 2px stroke), shared by every page. */
+/* Rodek: line icons (24px grid, 2px stroke), shared by every page. */
 const ICONS = {
   busca: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   mais: '<path d="M12 5v14M5 12h14"/>',

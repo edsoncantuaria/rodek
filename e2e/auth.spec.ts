@@ -72,7 +72,7 @@ test('the recover screen never reveals whether the e-mail exists', async ({ page
   await expect(page.locator('#p-ok')).toBeVisible();
   const unknown = await page.locator('#ok-texto').innerText();
   await page.goto('/entrar.html#recuperar');
-  await page.locator('#r-mail').fill('demo@ronda.test');
+  await page.locator('#r-mail').fill('demo@rodek.test');
   await page.locator('#p-recuperar button[type=submit]').click();
   await expect(page.locator('#p-ok')).toBeVisible();
   expect(await page.locator('#ok-texto').innerText()).toBe(unknown);

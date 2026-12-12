@@ -1,6 +1,6 @@
 {
-  "name": "Ronda",
-  "short_name": "Ronda",
+  "name": "Rodek",
+  "short_name": "Rodek",
   "description": "Last-mile dispatch board and courier app",
   "start_url": "/app.html",
   "display": "standalone",

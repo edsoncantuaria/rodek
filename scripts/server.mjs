@@ -4,7 +4,7 @@ import { spawn, execSync } from 'node:child_process';
 export const BASE_URL = 'http://127.0.0.1:8862';
 const STATE = '.wrangler/e2e';
 /** Seeded demonstration account (src/seed/demo.ts). Local use only. */
-export const DEMO = { email: 'demo@ronda.test', password: 'demo-ronda-2026' };
+export const DEMO = { email: 'demo@rodek.test', password: 'demo-rodek-2026' };
 
 export function prepare() {
   execSync('npm run --silent e2e:prepare', { stdio: 'pipe' });

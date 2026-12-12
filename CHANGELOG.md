@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Rebrand: Ronda is now Rodek (name, semantic trio and tokens). The D1 database
+  keeps its internal name `ronda-db`; no data migration is needed.
+
 ## 1.1.0 - 2026-12-11
 
 Production readiness: real providers, real charges, real tiles, wider tests.

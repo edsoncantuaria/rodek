@@ -89,7 +89,7 @@ const esStrings = <String, String>{
   'issue.address': 'Dirección no encontrada',
   'issue.no_code': 'Cliente sin el código',
   'issue.other': 'Otro problema',
-  'app.notificationTitle': 'Ronda: ruta en curso',
+  'app.notificationTitle': 'Rodek: ruta en curso',
   'app.notificationText': 'Mi posición se está enviando al despacho.',
   'app.locationDenied': 'Sin permiso de ubicación. El despacho no ve mi ruta.',
   'app.error': 'No pude completarlo. Inténtalo de nuevo.',

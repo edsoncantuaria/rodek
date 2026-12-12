@@ -10,7 +10,7 @@ export const TILE_PORT = 18895;
 export const MP_PORT = 18896;
 
 const prepare = (persist: string) =>
-  `node scripts/vendor.mjs && rm -rf ${persist} && npx wrangler d1 migrations apply ronda-db --local --persist-to ${persist} && RONDA_PERSIST_TO="$PWD/${persist}/v3" tsx scripts/seed-demo.ts`;
+  `node scripts/vendor.mjs && rm -rf ${persist} && npx wrangler d1 migrations apply ronda-db --local --persist-to ${persist} && RODEK_PERSIST_TO="$PWD/${persist}/v3" tsx scripts/seed-demo.ts`;
 
 const worker = (port: number, persist: string, extra: Record<string, string>) => {
   const vars = [
@@ -18,12 +18,12 @@ const worker = (port: number, persist: string, extra: Record<string, string>) =>
     `SMTP_PORT:${SMTP_PORT}`,
     `SMTP_USER:e2e`,
     `SMTP_PASS:e2e-pass`,
-    `SMTP_FROM:no-reply@ronda.test`,
+    `SMTP_FROM:no-reply@rodek.test`,
     `APP_URL:http://127.0.0.1:${port}`,
     `AUTH_LIMITS_MAX:500`,
     `GEOCODE_PROVIDER:nominatim`,
     `GEOCODE_URL:http://127.0.0.1:${GEOCODE_PORT}`,
-    `GEOCODE_CONTACT:e2e@ronda.test`,
+    `GEOCODE_CONTACT:e2e@rodek.test`,
     `PAYMENT_PROVIDER:mercadopago`,
     `DELIVERY_FEE_CENTS:900`,
     `SUBSCRIPTION_PRICE_CENTS:4990`,

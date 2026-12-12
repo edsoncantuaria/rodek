@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<img src="public/logo.svg" alt="Ronda logo" width="160">
+<img src="public/logo.svg" alt="Rodek logo" width="160">
 
-<h1>Ronda</h1>
+<h1>Rodek</h1>
 
 **Despache no mapa, entregue na porta.**
 
@@ -14,7 +14,7 @@ Painel de despacho ao vivo e app do entregador para pequenas operações: uma pe
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-[![CI](https://github.com/edsoncantuaria/ronda/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/edsoncantuaria/rodek/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 ![License MIT](https://img.shields.io/badge/license-MIT-black)
 
 </div>
@@ -119,7 +119,7 @@ Copie `.dev.vars.example` para `.dev.vars` no `wrangler dev` (fora do git). Em p
 
 | Variável                       | O que faz                                                                                                                    | Como obter                                                                                                                                                                                                                                                                                                  |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `APP_URL`                      | Endereço público, usado nos links de redefinição, sitemap e back-urls dos provedores                                         | URL do seu deploy, ex. `https://ronda.example.com`                                                                                                                                                                                                                                                          |
+| `APP_URL`                      | Endereço público, usado nos links de redefinição, sitemap e back-urls dos provedores                                         | URL do seu deploy, ex. `https://rodek.example.com`                                                                                                                                                                                                                                                          |
 | `POSITION_RETENTION_DAYS`      | Dias que uma rota fica guardada (90)                                                                                         | Decisão de privacidade                                                                                                                                                                                                                                                                                      |
 | `AUTH_LIMITS_MAX`              | Tentativas por janela em login/cadastro/recuperação (5). Aumente atrás de NAT compartilhado                                  | Decisão de operação                                                                                                                                                                                                                                                                                         |
 | `MAP_TILE_URL`                 | Tiles raster sob os pinos, template `{z}/{x}/{y}`. Sem ele o painel desenha a própria cidade (dev offline)                   | A [política de uso dos tiles do OSM](https://operations.osmfoundation.org/policies/tiles/) proíbe tráfego pesado de produção em tile.openstreetmap.org: self-host (ex. [PMTiles](https://protomaps.com/pages/pmtiles) ou um tile server) ou um provedor pago que permita seu tráfego; ponha aqui o template |
@@ -130,7 +130,7 @@ Copie `.dev.vars.example` para `.dev.vars` no `wrangler dev` (fora do git). Em p
 | `GEOCODE_CONTACT`              | Identifica seu deploy junto ao provedor (a [política do OSM](https://operations.osmfoundation.org/policies/nominatim/) pede) | Um e-mail ou URL para contato                                                                                                                                                                                                                                                                               |
 | `SMTP_HOST` / `SMTP_PORT`      | E-mail de redefinição de senha (587 com STARTTLS, 465 TLS direto)                                                            | Provedor de e-mail transacional (SES, Brevo, Mailgun…) ou servidor próprio; a porta que ele documenta                                                                                                                                                                                                       |
 | `SMTP_USER` / `SMTP_PASS`      | Credenciais SMTP                                                                                                             | Credenciais SMTP do provedor (guarde como segredos)                                                                                                                                                                                                                                                         |
-| `SMTP_FROM`                    | Endereço de envio, ex. `Ronda <no-reply@seudominio.com.br>`                                                                  | Um remetente verificado no seu provedor para seu domínio                                                                                                                                                                                                                                                    |
+| `SMTP_FROM`                    | Endereço de envio, ex. `Rodek <no-reply@seudominio.com.br>`                                                                  | Um remetente verificado no seu provedor para seu domínio                                                                                                                                                                                                                                                    |
 | `PAYMENT_PROVIDER`             | `mercadopago` ou `stripe` (ausente = cobrança desligada)                                                                     | Seu provedor                                                                                                                                                                                                                                                                                                |
 | `DELIVERY_FEE_CENTS`           | Taxa cobrada por entrega, em centavos (ex. `900` = R$ 9,00). 0 desliga a cobrança                                            | Seu preço                                                                                                                                                                                                                                                                                                   |
 | `CURRENCY`                     | Código ISO da moeda (padrão `BRL`)                                                                                           | Seu mercado                                                                                                                                                                                                                                                                                                 |
@@ -143,7 +143,7 @@ Copie `.dev.vars.example` para `.dev.vars` no `wrangler dev` (fora do git). Em p
 | `STRIPE_SUBSCRIPTION_PRICE_ID` | Preço recorrente para o modo assinatura (`price_…`)                                                                          | Painel do Stripe → Product catalog → crie um preço mensal recorrente → copie o id. Só quando `SUBSCRIPTION_PRICE_CENTS` > 0 e `PAYMENT_PROVIDER=stripe`                                                                                                                                                     |
 | `STRIPE_API_URL`               | Avançado: base alternativa da API (padrão `https://api.stripe.com`)                                                          | Deixe sem valor, salvo se fizer proxy próprio                                                                                                                                                                                                                                                               |
 
-Pix e parcelamento dependem da conta do provedor: o Mercado Pago oferece Pix nativo e o Checkout Pro parcela em até 12x; o Stripe oferece Pix para contas brasileiras e deixa o cliente escolher parcelas quando a conta permite (o Ronda envia `payment_method_options[card][installments][enabled]`).
+Pix e parcelamento dependem da conta do provedor: o Mercado Pago oferece Pix nativo e o Checkout Pro parcela em até 12x; o Stripe oferece Pix para contas brasileiras e deixa o cliente escolher parcelas quando a conta permite (o Rodek envia `payment_method_options[card][installments][enabled]`).
 
 <a id="publicando"></a>
 

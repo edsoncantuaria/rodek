@@ -1,5 +1,5 @@
 export default {
-  'board.title': 'Live board — Ronda',
+  'board.title': 'Live board — Rodek',
   'board.queue': 'Queue',
   'board.newOrder': 'New order',
   'board.moreQueue': 'More queue options',
@@ -62,7 +62,7 @@ export default {
   'order.create': 'Create order',
   'order.codeTitle': 'Delivery code for {id}',
   'order.codeBody':
-    'Send this code to the customer. It is shown only now: Ronda does not store the number.',
+    'Send this code to the customer. It is shown only now: Rodek does not store the number.',
   'issue.title': 'Issue:',
   'issue.absent': 'Customer absent',
   'issue.address': 'Address not found',
@@ -107,10 +107,10 @@ export default {
   'replay.recorded': 'recorded route',
   'replay.canceled': 'Order canceled: no route',
   'replay.nobody': 'No route: nobody assigned',
-  'history.title': 'Delivery history — Ronda',
+  'history.title': 'Delivery history — Rodek',
   'history.heading': 'Deliveries',
   'history.export': 'Export CSV',
-  'history.exported': 'File ronda-history.csv generated.',
+  'history.exported': 'File rodek-history.csv generated.',
   'history.periodLabel': 'Filter by period',
   'history.courierLabel': 'Filter by courier',
   'history.allTeam': 'Whole team',
@@ -127,7 +127,7 @@ export default {
   'receipt.distance': 'Distance',
   'receipt.code': 'Code',
   'receipt.codeInfo':
-    'The customer gave the 4-digit code at the door. Ronda keeps only a one-way hash, never the number.',
+    'The customer gave the 4-digit code at the door. Rodek keeps only a one-way hash, never the number.',
   'receipt.codeInfoLabel': 'About the code',
   'receipt.retention':
     "The route is deleted when the operation's retention period ends (90 days unless configured). The receipt stays.",
@@ -135,7 +135,7 @@ export default {
   'receipt.copy': 'Copy link',
   'receipt.copied': 'Link to receipt {id} copied.',
   'receipt.copyFailed': 'I could not copy the link in this browser.',
-  'team.title': 'Team — Ronda',
+  'team.title': 'Team — Rodek',
   'team.heading': 'Team',
   'team.invite': 'Invite',
   'team.searchLabel': 'Search courier',

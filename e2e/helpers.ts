@@ -2,7 +2,7 @@ import { expect, type Page, type TestInfo } from '@playwright/test';
 import { randomBytes, randomInt } from 'node:crypto';
 import { PORT } from '../playwright.config';
 
-export const DEMO = { email: 'demo@ronda.test', password: 'demo-ronda-2026' };
+export const DEMO = { email: 'demo@rodek.test', password: 'demo-rodek-2026' };
 
 /** Collects console errors and any request that leaves the local server. `allow` lists extra origins (local doubles). */
 export function watch(page: Page, info: TestInfo, allow: string[] = []) {
@@ -43,10 +43,10 @@ export async function registerBusiness(page: Page): Promise<{ cookie: string; em
   const raw = res.headers()['set-cookie'] ?? '';
   expect(res.status(), raw).toBe(201);
   const cookie = raw.split(';')[0] ?? '';
-  const value = cookie.replace(/^ronda_session=/, '');
+  const value = cookie.replace(/^rodek_session=/, '');
   await page
     .context()
-    .addCookies([{ name: 'ronda_session', value, url: `http://127.0.0.1:${PORT}` }]);
+    .addCookies([{ name: 'rodek_session', value, url: `http://127.0.0.1:${PORT}` }]);
   return { cookie, email };
 }
 

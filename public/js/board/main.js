@@ -247,7 +247,7 @@ function wireMap(map) {
 function wireActions() {
   $('#reconectar').addEventListener('click', () => live.retry());
   window.addEventListener('resize', frame);
-  document.addEventListener('ronda:act', (e) => {
+  document.addEventListener('rodek:act', (e) => {
     const done = (id) => refresh({ fresh: true }).then(() => (id ? select(id, false) : undefined));
     if (e.detail === 'assign' || e.detail === 'reassign')
       assign(done).catch((err) => toast(err.message));
@@ -259,7 +259,7 @@ function wireActions() {
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-acao]');
-    if (b) document.dispatchEvent(new CustomEvent('ronda:act', { detail: b.dataset.acao }));
+    if (b) document.dispatchEvent(new CustomEvent('rodek:act', { detail: b.dataset.acao }));
   });
 }
 

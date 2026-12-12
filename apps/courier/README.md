@@ -1,4 +1,4 @@
-# Ronda courier app
+# Rodek courier app
 
 Flutter client for the courier: invite code, consent, one delivery at a time, location only between
 pickup and delivery, and an offline queue. The wire protocol is in
@@ -14,7 +14,7 @@ npm run dev            # http://localhost:8861
 
 # this folder
 flutter pub get
-flutter run --dart-define=RONDA_API=http://10.0.2.2:8861   # Android emulator
+flutter run --dart-define=RODEK_API=http://10.0.2.2:8861   # Android emulator
 ```
 
 On a physical phone, replace the address with one the phone can reach. Plain HTTP is accepted only

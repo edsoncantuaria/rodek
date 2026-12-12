@@ -28,7 +28,7 @@ class CourierController extends ChangeNotifier {
     required LocationSource location,
   }) : tracker = Tracker(api, queue, location);
 
-  final RondaApi api;
+  final RodekApi api;
   final PointQueue queue;
   final TokenStore tokens;
   final Tracker tracker;
@@ -48,7 +48,7 @@ class CourierController extends ChangeNotifier {
   bool _loaded = false;
 
   /// Texts of the Android foreground-service notification, set by the UI language.
-  String notificationTitle = 'Ronda';
+  String notificationTitle = 'Rodek';
   String notificationText = '';
 
   Order? get order => home?.orders.isEmpty ?? true ? null : home!.orders.first;

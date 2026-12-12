@@ -39,7 +39,7 @@ function subjectValue(subject: string): string {
 /** RFC 5322 message: ASCII-safe headers and a UTF-8 plain-text body with CRLF line endings. */
 export function buildMessage(config: SmtpConfig, mail: Mail): string {
   const address = /<([^>]+)>/.exec(config.from)?.[1] ?? config.from;
-  const host = address.split('@')[1] ?? 'ronda.local';
+  const host = address.split('@')[1] ?? 'rodek.local';
   const headers = [
     `From: ${config.from}`,
     `To: ${mail.to}`,

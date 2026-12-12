@@ -15,8 +15,8 @@ import {
   type DemoOrder,
 } from './demo-data';
 
-export const DEMO_EMAIL = 'demo@ronda.test';
-export const DEMO_PASSWORD = 'demo-ronda-2026';
+export const DEMO_EMAIL = 'demo@rodek.test';
+export const DEMO_PASSWORD = 'demo-rodek-2026';
 /** Delivery code of every seeded order (the mockup's demo code). Never shown on screen. */
 export const DEMO_CODE = '4271';
 /** Invite of a courier nobody has enrolled yet: lets you try the courier app from scratch. */

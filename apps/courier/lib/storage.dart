@@ -10,7 +10,7 @@ abstract class TokenStore {
 }
 
 class SecureTokenStore implements TokenStore {
-  static const _key = 'ronda.token';
+  static const _key = 'rodek.token';
   static const _storage = FlutterSecureStorage();
 
   @override
@@ -23,7 +23,7 @@ class SecureTokenStore implements TokenStore {
 }
 
 class PrefsQueueStorage implements QueueStorage {
-  static const _key = 'ronda.queue';
+  static const _key = 'rodek.queue';
 
   @override
   Future<String?> read() async =>

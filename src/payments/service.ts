@@ -236,7 +236,7 @@ export async function startSubscription(
     const charge =
       settings.provider === 'mercadopago'
         ? await mp.createPreapproval(mp.mercadoPagoConfig(env)!, {
-            reason: 'Ronda — plano mensal de operação',
+            reason: 'Rodek — plano mensal de operação',
             amountCents: settings.subscriptionCents,
             payerEmail,
             backUrl,

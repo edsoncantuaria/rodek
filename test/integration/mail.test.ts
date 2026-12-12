@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, createTestApp, ORIGIN, signUp, type TestApp } from '../helpers/app';
 import { createSmtpDouble } from '../helpers/smtp-double';
 
-const SMTP_FROM = 'Ronda <no-reply@ronda.test>';
+const SMTP_FROM = 'Rodek <no-reply@rodek.test>';
 
 describe('password recovery by SMTP', () => {
   let t: TestApp;
@@ -17,7 +17,7 @@ describe('password recovery by SMTP', () => {
     t = await createTestApp({
       SMTP_HOST: '127.0.0.1',
       SMTP_PORT: String(port),
-      SMTP_USER: 'ronda',
+      SMTP_USER: 'rodek',
       SMTP_PASS: 'smtp-pass',
       SMTP_FROM,
     });
@@ -94,7 +94,7 @@ describe('password recovery by SMTP', () => {
     const app = await createTestApp({
       SMTP_HOST: '127.0.0.1',
       SMTP_PORT: String(failingPort),
-      SMTP_USER: 'ronda',
+      SMTP_USER: 'rodek',
       SMTP_PASS: 'smtp-pass',
       SMTP_FROM,
     });
@@ -120,14 +120,14 @@ describe('SMTP client against the double', () => {
     const { sendOverSmtp } = await import('../../src/lib/smtp');
     try {
       await sendOverSmtp(
-        { host: '127.0.0.1', port, user: 'ronda', pass: 'x', from: SMTP_FROM },
+        { host: '127.0.0.1', port, user: 'rodek', pass: 'x', from: SMTP_FROM },
         'ana@example.com',
         'From: ' +
           SMTP_FROM +
           '\r\nTo: ana@example.com\r\nSubject: hi\r\n\r\nline one\r\n.line two\r\n',
       );
       expect(double.messages).toHaveLength(1);
-      expect(double.messages[0]?.from).toBe('no-reply@ronda.test');
+      expect(double.messages[0]?.from).toBe('no-reply@rodek.test');
       expect(double.messages[0]?.to).toBe('ana@example.com');
       expect(double.messages[0]?.data).toContain('..line two');
     } finally {
@@ -142,7 +142,7 @@ describe('SMTP client against the double', () => {
     try {
       await expect(
         sendOverSmtp(
-          { host: '127.0.0.1', port, user: 'ronda', pass: 'wrong', from: SMTP_FROM },
+          { host: '127.0.0.1', port, user: 'rodek', pass: 'wrong', from: SMTP_FROM },
           'ana@example.com',
           'Subject: hi\r\n\r\nhello',
         ),

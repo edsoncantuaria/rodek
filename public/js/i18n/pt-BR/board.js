@@ -1,5 +1,5 @@
 export default {
-  'board.title': 'Painel ao vivo — Ronda',
+  'board.title': 'Painel ao vivo — Rodek',
   'board.queue': 'Fila',
   'board.newOrder': 'Novo pedido',
   'board.moreQueue': 'Mais opções da fila',
@@ -63,7 +63,7 @@ export default {
   'order.create': 'Criar pedido',
   'order.codeTitle': 'Código de entrega do {id}',
   'order.codeBody':
-    'Envie este código ao cliente. Ele aparece só agora: o Ronda não guarda o número.',
+    'Envie este código ao cliente. Ele aparece só agora: o Rodek não guarda o número.',
   'issue.title': 'Ocorrência:',
   'issue.absent': 'Cliente ausente',
   'issue.address': 'Endereço não encontrado',
@@ -108,10 +108,10 @@ export default {
   'replay.recorded': 'trajeto gravado',
   'replay.canceled': 'Pedido cancelado: sem trajeto',
   'replay.nobody': 'Sem trajeto: ninguém atribuído',
-  'history.title': 'Histórico de entregas — Ronda',
+  'history.title': 'Histórico de entregas — Rodek',
   'history.heading': 'Entregas',
   'history.export': 'Exportar CSV',
-  'history.exported': 'Arquivo ronda-history.csv gerado.',
+  'history.exported': 'Arquivo rodek-history.csv gerado.',
   'history.periodLabel': 'Filtrar por período',
   'history.courierLabel': 'Filtrar por entregador',
   'history.allTeam': 'Toda a equipe',
@@ -128,7 +128,7 @@ export default {
   'receipt.distance': 'Distância',
   'receipt.code': 'Código',
   'receipt.codeInfo':
-    'O cliente informou o código de 4 dígitos na porta. O Ronda guarda só um resumo cifrado, nunca o número.',
+    'O cliente informou o código de 4 dígitos na porta. O Rodek guarda só um resumo cifrado, nunca o número.',
   'receipt.codeInfoLabel': 'Sobre o código',
   'receipt.retention':
     'O trajeto é apagado ao fim do prazo de retenção da operação (90 dias, se nada for configurado). O comprovante continua.',
@@ -136,7 +136,7 @@ export default {
   'receipt.copy': 'Copiar link',
   'receipt.copied': 'Link do comprovante {id} copiado.',
   'receipt.copyFailed': 'Não consegui copiar o link neste navegador.',
-  'team.title': 'Equipe — Ronda',
+  'team.title': 'Equipe — Rodek',
   'team.heading': 'Equipe',
   'team.invite': 'Convidar',
   'team.searchLabel': 'Buscar entregador',
