@@ -46,7 +46,7 @@ export function renderQueue(newId) {
       const who = o.courier ? o.courier.firstName : t('order.noCourier');
       return `<li><button class="pedido${o.status === 'late' ? ' pedido--atraso' : ''}${o.id === newId ? ' entra' : ''}" type="button" data-id="${o.id}" aria-current="${o.id === S.sel}">
         <span class="pedido__id num">${esc(o.label)}${statusHtml(o)}</span>
-        <span class="pedido__nome" title="${esc(o.customer)}">${esc(o.customer)}</span>
+        <span class="pedido__nome">${esc(o.customer)}</span>
         <span class="pedido__rota">${esc(o.store.name)} → ${esc(o.regionName)}, ${esc(who)}</span>${etaHtml(o)}</button></li>`;
     })
     .join('');

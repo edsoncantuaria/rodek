@@ -47,7 +47,7 @@ class _CityPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = Tone.concrete);
+    canvas.drawRect(Offset.zero & size, Paint()..color = Tone.field);
     final map = city;
     if (map == null) return;
     final points = _focus(map);
@@ -100,10 +100,10 @@ class _CityPainter extends CustomPainter {
 
   void _streets(Canvas canvas, City map) {
     final casing = Paint()
-      ..color = const Color(0xFFC6CDCF)
+      ..color = const Color(0xFF0E1113)
       ..strokeWidth = 22;
     final street = Paint()
-      ..color = const Color(0xFFFBFCFB)
+      ..color = const Color(0xFF454E55)
       ..strokeWidth = 18;
     const reach = 1200.0;
     for (final paint in [casing, street]) {
@@ -133,7 +133,7 @@ class _CityPainter extends CustomPainter {
     if (current == null) return;
     final path = [for (final p in current.route) _offset(map, p)];
     final line = Paint()
-      ..color = Tone.asphalt
+      ..color = Tone.plate
       ..strokeWidth = 6 / scale
       ..strokeCap = StrokeCap.round;
     for (var i = 1; i < path.length; i++) {

@@ -1,6 +1,64 @@
 /* Rodek — landing: mapa-cartaz em faixa larga, pórtico de placas, replay, contrato, privacidade */
 .landing {
-  background: var(--concreto);
+  background: var(--campo);
+  color: var(--chapa);
+}
+.landing .secao .lead,
+.landing .nota-contrato,
+.landing .priv__nota {
+  color: var(--sinal-claro);
+}
+.landing .eventos li {
+  color: var(--sinal-claro);
+  border-bottom-color: #2c3237;
+}
+.landing .eventos li.passou {
+  color: var(--chapa);
+}
+.landing .eventos li.atual {
+  color: var(--chapa);
+  border-bottom-color: var(--chapa);
+}
+.landing .trilha-eventos span {
+  color: var(--sinal-claro);
+}
+.landing .rodape {
+  border-top-color: #2c3237;
+  color: var(--sinal-claro);
+}
+.landing .rodape .marca {
+  color: var(--chapa);
+}
+.landing .secao__cab .rotulo,
+.landing .rodape .rotulo,
+.landing .micro {
+  color: var(--sinal-claro);
+}
+.landing .placa .micro,
+.landing .chapa .micro,
+.landing .placa .rotulo {
+  color: var(--sinal);
+}
+.landing .idioma {
+  display: inline-flex;
+  gap: 2px;
+}
+.landing .idioma button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--sinal-claro);
+}
+.landing .idioma button[aria-pressed='true'] {
+  color: var(--chapa);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 3px;
 }
 .cartaz {
   position: relative;
@@ -115,7 +173,7 @@
   top: 0;
   height: 16px;
   border-radius: 8px;
-  background: var(--asfalto);
+  background: var(--chapa);
 }
 .portico__placa {
   padding: 30px 32px 28px;
@@ -151,8 +209,8 @@
   right: 22%;
   top: -46px;
   height: 46px;
-  border-left: 4px solid var(--asfalto);
-  border-right: 4px solid var(--asfalto);
+  border-left: 4px solid var(--chapa);
+  border-right: 4px solid var(--chapa);
 }
 
 /* replay */
@@ -220,7 +278,7 @@
   left: 0;
   right: 0;
   top: 11px;
-  border-top: 4px dotted var(--sinal);
+  border-top: 4px dotted var(--sinal-claro);
 }
 .trilha-eventos li {
   position: relative;
@@ -278,7 +336,7 @@
   height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--raio);
   background: var(--asfalto);
   color: var(--chapa);
   margin-bottom: 8px;
@@ -419,7 +477,7 @@
     top: 0;
     bottom: 0;
     border-top: 0;
-    border-left: 4px dotted var(--sinal);
+    border-left: 4px dotted var(--sinal-claro);
   }
   .trilha-eventos li::before {
     left: -40px;

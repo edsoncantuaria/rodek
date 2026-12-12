@@ -87,6 +87,10 @@ export const couriers = sqliteTable(
     deviceTokenHash: text('device_token_hash'),
     consentVersion: text('consent_version'),
     consentedAt: integer('consented_at'),
+    /** Courier photo, base64, type sniffed from the bytes at upload (src/lib/photo.ts). */
+    photoData: text('photo_data'),
+    photoType: text('photo_type'),
+    photoUpdatedAt: integer('photo_updated_at'),
     battery: integer('battery'),
     lastSeenAt: integer('last_seen_at'),
     lastLat: real('last_lat'),

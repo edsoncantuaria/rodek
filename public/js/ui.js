@@ -174,6 +174,12 @@ export function modal({ title, body = '', actions = [], alert = false, onClose }
   return { close, el: box };
 }
 
+/** Courier avatar: the photo when there is one, else the initial on an asphalt plate. */
+export const avatarHtml = (courier, extra = '') =>
+  courier?.photoUrl
+    ? `<span class="avatar avatar--img ${extra}" aria-hidden="true"><img src="${esc(courier.photoUrl)}" alt=""></span>`
+    : `<span class="avatar ${extra}" aria-hidden="true">${esc(courier?.firstName?.[0] ?? '?')}</span>`;
+
 export function confirmDialog({ title, text, cancel, confirm, run }) {
   return modal({
     title,

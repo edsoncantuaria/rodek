@@ -1,4 +1,4 @@
-/* Rodek — tokens. Uma família (Overpass), uma cor de ação, forma de placa. */
+/* Rodek — tokens. Campo asfalto denso, chapa clara de placa, vermelhão só como acento de ação. */
 @font-face {
   font-family: 'Overpass';
   src: url('../fonts/overpass-latin-wght-normal.woff2') format('woff2');
@@ -9,16 +9,19 @@
 
 :root {
   /* cor */
-  --concreto: #e4e7e6;
-  --chapa: #f6f8f7;
+  --campo: #14171a;
+  --campo-2: #1d2125;
+  --concreto: #c9cfcb;
+  --chapa: #f2f4f3;
   --asfalto: #15181b;
   --sinal: #566067;
   --meio-fio: #c9cfd1;
   --meio-fio-forte: #9aa4a9;
   --vermelhao: #d2380f;
   --vermelhao-escuro: #a82b09;
-  --agua: #bfd8de;
-  --canteiro: #d3dcc6;
+  --agua: #1e4854;
+  --canteiro: #2c4631;
+  --sinal-claro: #a9b2b7;
   --ok: #1f7a55;
   --ok-fundo: #dcefe5;
   --aviso: #8a5e00;
@@ -36,9 +39,9 @@
   --t-display: clamp(2.75rem, 7.4vw, 6.5rem);
 
   /* forma */
-  --raio: 12px;
-  --raio-pequeno: 8px;
-  --sombra: 0 2px 4px rgba(21, 24, 27, 0.08), 0 8px 24px rgba(21, 24, 27, 0.12);
+  --raio: 8px;
+  --raio-pequeno: 6px;
+  --sombra: 0 1px 2px rgba(10, 12, 14, 0.14), 0 6px 16px rgba(10, 12, 14, 0.14);
 
   /* espaço 4/8/16/32 */
   --e1: 4px;
@@ -49,7 +52,7 @@
 
   /* movimento */
   --m-feedback: 160ms;
-  --m-transicao: 360ms;
+  --m-transicao: 200ms;
   --curva: cubic-bezier(0.22, 0.8, 0.28, 1);
 }
 

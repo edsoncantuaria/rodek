@@ -31,7 +31,7 @@
   min-height: 28px;
   padding: 0 10px 0 8px;
   border: 1px solid var(--meio-fio-forte);
-  border-radius: 14px;
+  border-radius: var(--raio-pequeno);
   background: #fff;
   font-size: var(--t-micro);
   font-weight: 700;
@@ -133,7 +133,7 @@
   min-height: 24px;
   padding: 0 8px;
   border: 1px solid var(--meio-fio);
-  border-radius: 12px;
+  border-radius: var(--raio-pequeno);
   background: #fff;
   font-size: var(--t-micro);
   font-weight: 700;

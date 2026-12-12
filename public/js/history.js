@@ -7,7 +7,7 @@ import { clock, formatPhone, km, longDay, money, shortDay, t } from './i18n.js';
 import { createListDetail, detailHeader, emptyHtml, skeletonRows } from './list-detail.js';
 import { createMap } from './live-map.js';
 import { pinIcon } from './pins.js';
-import { boot, esc, icon, toast } from './ui.js';
+import { avatarHtml, boot, esc, icon, toast } from './ui.js';
 
 const $ = (s) => document.querySelector(s);
 const PERIODS = ['today', 'yesterday', '7d', 'all'];
@@ -53,7 +53,7 @@ function renderList() {
             o,
           ) => `<li><button class="pedido" type="button" data-id="${o.id}" aria-current="${o.id === ctl.state.sel}">
           <span class="pedido__id num">${esc(o.label)}<span class="status status--ok"><i></i>${t('status.delivered')}</span></span>
-          <span class="pedido__nome" title="${esc(o.customer)}">${esc(o.customer)}</span>
+          <span class="pedido__nome">${esc(o.customer)}</span>
           <span class="pedido__rota">${esc(o.store.name)} → ${esc(o.regionName)}, ${esc(o.courier?.firstName ?? '')}</span>
           <div class="pedido__eta">${clock(o.deliveredAt)}<small>${shortDay(o.deliveredAt)} – ${o.durationMin} min</small></div></button></li>`,
         )
@@ -90,7 +90,7 @@ function renderDetail() {
       <div class="bloco"><span class="rotulo">${t('order.route')}</span><div class="trajeto">
         <div class="linha">${pinIcon('store')}</div><p><b>${esc(o.store.name)}</b><span class="micro">${t('order.pickup')}</span></p>
         <div class="linha">${pinIcon('dest')}</div><p><b>${esc(o.regionName)}</b><span class="micro">${t('order.dropoff')}</span></p></div></div>
-      <div class="bloco"><span class="rotulo">${t('order.courier')}</span><div class="entregador-card"><div class="avatar" aria-hidden="true">${esc(o.courier?.firstName[0] ?? '?')}</div>
+      <div class="bloco"><span class="rotulo">${t('order.courier')}</span><div class="entregador-card">${avatarHtml(o.courier)}
         <div><b>${esc(o.courier?.name ?? '')}</b><div class="meta"><span>${t(`vehicle.${o.courier?.vehicle ?? 'bike'}`)}</span></div></div></div></div>
       <div class="bloco"><span class="rotulo">${t('receipt.progress')}</span>${timeline(o)}</div>
       <div class="bloco"><span class="rotulo">${t('receipt.deliveryLabel')}</span>${receiver}${note}</div>

@@ -4,6 +4,14 @@
 
 - Rebrand: Ronda is now Rodek (name, semantic trio and tokens). The D1 database
   keeps its internal name `ronda-db`; no data migration is needed.
+- Professional UI pass: deep asphalt map field with light signage plates (no
+  pastel field, no glass), 6-8px radii, quiet dense chrome, and every control
+  drawn by the design system (checkbox/radio, search, number, scrollbars;
+  no native dialogs, selects or tooltips).
+- Courier photo: upload in the team screen and the invite form (JPG/PNG/WebP,
+  validated by magic bytes, 512 KB cap, downscaled in the browser), shown in
+  the team list, the order panel, assignment and history; couriers without a
+  photo keep the initial plate. Stored in D1 (migration `0002_courier_photo`).
 
 ## 1.1.0 - 2026-12-11
 

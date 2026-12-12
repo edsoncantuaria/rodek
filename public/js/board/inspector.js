@@ -2,7 +2,7 @@
 import { clock, formatPhone, t } from '../i18n.js';
 import { pinIcon } from '../map.js';
 import { chargeHtml, chargeable } from './payments.js';
-import { esc, icon, initInfos, menu } from '../ui.js';
+import { avatarHtml, esc, icon, initInfos, menu } from '../ui.js';
 import { statusHtml } from './list.js';
 import { S, ago, current } from './state.js';
 
@@ -57,7 +57,7 @@ function courierCard(o) {
     ? `<span data-ping="${c.lastSeenAt}">${icon('sinal')}${esc(ago(c.lastSeenAt))}</span>`
     : `<span>${icon('sinal')}${t('team.noSignal')}</span>`;
   const battery = c.battery !== null ? `<span>${icon('bateria')}${c.battery}%</span>` : '';
-  return `<div class="entregador-card"><div class="avatar" aria-hidden="true">${esc(c.firstName[0])}</div>
+  return `<div class="entregador-card">${avatarHtml(c)}
     <div><b>${esc(c.name)}</b><div class="meta"><span>${t(`vehicle.${c.vehicle}`)}</span>${battery}${ping}</div></div>
     <div class="contato"><span class="num micro">${esc(formatPhone(c.phone))}</span>${telLink(c.phone, t('order.callCourier'))}</div></div>`;
 }
@@ -70,8 +70,7 @@ function footerHtml(o) {
     return `<button class="btn btn--acao" type="button" data-acao="assign">${t('order.assign')}</button>${charge}`;
   if (o.storedStatus === 'delivered')
     return `<a class="btn" href="historico.html?id=${o.id}">${t('order.viewReceipt')}</a>${charge}`;
-  if (o.storedStatus === 'canceled')
-    return charge;
+  if (o.storedStatus === 'canceled') return charge;
   return `<button class="btn" type="button" data-acao="reassign">${t('order.reassign')}</button>${charge}`;
 }
 

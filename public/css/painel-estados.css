@@ -213,7 +213,7 @@
 .op__perto {
   margin-left: 8px;
   padding: 1px 8px;
-  border-radius: 10px;
+  border-radius: var(--raio-pequeno);
   background: var(--concreto);
   font-size: var(--t-micro);
   font-weight: 700;
