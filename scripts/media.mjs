@@ -68,7 +68,7 @@ async function flow(browser, frames) {
   await frame();
   await page.locator('#lista .pedido', { hasText: 'R-2041' }).click();
   await frame();
-  await page.locator('#m-replay').click();
+  await page.locator('#play').click(); // entra em Replay pelo play (as abas de modo so aparecem em Replay)
   await frame();
   await page.goto(`${BASE_URL}/historico.html`);
   await frame();

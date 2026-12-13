@@ -130,8 +130,8 @@ textarea {
   background: var(--chapa);
   color: var(--asfalto);
   border: 1px solid var(--meio-fio);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
+  border-radius: 12px;
+  box-shadow: var(--sombra), inset 0 0 0 3px var(--chapa), inset 0 0 0 4px var(--meio-fio-forte);
 }
 .placa--escura {
   background: var(--chapa);

@@ -152,15 +152,6 @@ export function renderReplay() {
     'aria-valuetext',
     replayable ? t('replay.at', { time: clock(at) }) : t('replay.unavailable'),
   );
-  $('#replay-id').textContent = !o
-    ? ''
-    : view === 'vivo'
-      ? `${o.label} – ${t('replay.now', { time: clock(nowMs()) })}`
-      : view === 'replay'
-        ? `${o.label} – ${t('replay.recorded')}`
-        : o.storedStatus === 'canceled'
-          ? t('replay.canceled')
-          : t('replay.nobody');
   $('#marcas').innerHTML = replayable
     ? [0, 0.12, 0.45, 1].map((f) => `<span style="left:calc(${f * 100}%)"></span>`).join('')
     : '';

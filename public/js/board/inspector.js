@@ -79,8 +79,10 @@ export function renderInspector() {
   const box = $('#inspetor');
   if (!o) {
     box.innerHTML = '';
+    box.hidden = true;
     return;
   }
+  box.hidden = false;
   const done = o.storedStatus === 'delivered' || o.storedStatus === 'canceled';
   const menuBtn = done
     ? ''

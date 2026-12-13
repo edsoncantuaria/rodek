@@ -150,7 +150,7 @@ function wireChrome() {
   $('#z-mais').innerHTML = icon('zoommais');
   $('#z-menos').innerHTML = icon('zoommenos');
   $('#z-foco').innerHTML = icon('alvo');
-  $('#legenda-btn').innerHTML = icon('lista');
+  $('#legenda-btn').innerHTML = icon('info');
   $('#banner-ico').innerHTML = icon('semsinal');
   $('#alca-fila').innerHTML = icon('baixo');
   $('#menu-fila').innerHTML = icon('menu');

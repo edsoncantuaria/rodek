@@ -129,3 +129,43 @@ test('reassigns an order to another courier', async ({ page }, info) => {
   void second;
   clean();
 });
+
+test('live mode shows only play and connection; legend opens as a popover', async ({
+  page,
+}, info) => {
+  const clean = watch(page, info);
+  const { cookie } = await registerBusiness(page);
+  await inviteCourier(page, cookie, 'Davi Arantes');
+  await openBoard(page);
+  // Sem pedido: inspetor some e a barra de replay some.
+  await expect(page.locator('#inspetor')).toBeHidden();
+  await expect(page.locator('.replay')).toBeHidden();
+  // Legenda abre como popover e fecha.
+  await page.locator('#legenda-btn').click();
+  await expect(page.locator('#legenda')).toBeVisible();
+  await page.locator('#legenda-btn').click();
+  await expect(page.locator('#legenda')).toBeHidden();
+  // Pedido atribuido = ao vivo: so play/pausa + conexao na barra.
+  await page.getByRole('button', { name: 'Novo pedido' }).click();
+  await fillOrder(page);
+  await page.getByRole('button', { name: 'Criar pedido' }).click();
+  await page.getByRole('button', { name: 'Concluir' }).click();
+  await expect(page.locator('#inspetor')).toBeVisible();
+  await page.getByRole('button', { name: 'Atribuir entregador' }).click();
+  await page
+    .locator('.modal')
+    .getByRole('button', { name: /^Atribuir a/ })
+    .click();
+  await expect(page.locator('#inspetor')).toContainText('Coletando');
+  await expect(page.locator('.replay')).toHaveAttribute('data-modo', 'vivo');
+  await expect(page.locator('#play')).toBeVisible();
+  await expect(page.locator('#conexao')).toBeVisible();
+  await expect(page.locator('#vel')).toBeHidden();
+  await expect(page.locator('.replay__regua')).toBeHidden();
+  await expect(page.locator('.replay__tempo')).toBeHidden();
+  await expect(page.locator('.replay__modo .abas')).toBeHidden();
+  await expect(page.locator('#replay-id')).toHaveCount(0);
+  // Concluidos nao tem mais aba na fila: ficam no Historico.
+  await expect(page.locator('#abas')).not.toContainText('Feitos');
+  clean();
+});
