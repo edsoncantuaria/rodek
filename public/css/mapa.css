@@ -59,6 +59,14 @@
 .mapa-ctrl button + button {
   border-top: 0;
 }
+.mapa-ctrl #z-foco {
+  border-radius: 0 0 var(--raio-pequeno) var(--raio-pequeno);
+}
+.mapa-ctrl #legenda-btn {
+  margin-top: 6px;
+  border-top: 1px solid var(--meio-fio-forte);
+  border-radius: var(--raio-pequeno);
+}
 .mapa-ctrl button:hover {
   background: #fff;
 }
