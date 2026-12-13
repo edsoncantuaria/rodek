@@ -170,7 +170,7 @@ Tras el primer despliegue, registra los webhooks en los proveedores (URLs en la 
 
 [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CHANGELOG.md](CHANGELOG.md)
 
-MIT. La fuente Overpass usa la SIL Open Font License; MapLibre GL JS es BSD-3-Clause.
+MIT. La fuente Inter usa la SIL Open Font License; MapLibre GL JS es BSD-3-Clause.
 
 <div align="center">
 

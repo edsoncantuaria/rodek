@@ -1,7 +1,7 @@
 /* Rodek — landing: mapa-cartaz em faixa larga, pórtico de placas, replay, contrato, privacidade */
 .landing {
-  background: var(--campo);
-  color: var(--chapa);
+  background: #ffffff;
+  color: var(--asfalto);
 }
 .landing .secao .lead,
 .landing .nota-contrato,
@@ -10,24 +10,24 @@
 }
 .landing .eventos li {
   color: var(--sinal-claro);
-  border-bottom-color: #2c3237;
+  border-bottom-color: var(--meio-fio);
 }
 .landing .eventos li.passou {
-  color: var(--chapa);
+  color: var(--asfalto);
 }
 .landing .eventos li.atual {
-  color: var(--chapa);
-  border-bottom-color: var(--chapa);
+  color: var(--asfalto);
+  border-bottom-color: var(--vermelhao);
 }
 .landing .trilha-eventos span {
   color: var(--sinal-claro);
 }
 .landing .rodape {
-  border-top-color: #2c3237;
+  border-top-color: var(--meio-fio);
   color: var(--sinal-claro);
 }
 .landing .rodape .marca {
-  color: var(--chapa);
+  color: var(--asfalto);
 }
 .landing .secao__cab .rotulo,
 .landing .rodape .rotulo,
@@ -54,15 +54,16 @@
   color: var(--sinal-claro);
 }
 .landing .idioma button[aria-pressed='true'] {
-  color: var(--chapa);
-  font-weight: 800;
+  color: var(--asfalto);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 3px;
 }
 .cartaz {
   position: relative;
-  height: max(720px, 100dvh);
+  height: min(760px, 100dvh);
+  min-height: 560px;
   overflow: hidden;
 }
 .cartaz__mapa,
@@ -103,7 +104,7 @@
   text-decoration-thickness: 2px;
 }
 .cartaz__nav .nav__entrar {
-  font-weight: 800;
+  font-weight: 600;
   margin-left: 8px;
 }
 .cartaz__titulo {
@@ -111,16 +112,16 @@
   z-index: 3;
   left: 32px;
   bottom: 32px;
-  width: min(820px, calc(100% - 64px));
-  padding: 36px 44px 36px;
+  width: min(640px, calc(100% - 64px));
+  padding: 28px 32px;
   display: grid;
   gap: 18px;
 }
 .cartaz__titulo .display {
-  font-size: clamp(2.5rem, 4.6vw, 4.125rem);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
 }
 .cartaz__titulo .lead {
-  color: #d5dadc;
+  color: var(--sinal);
   max-width: 40ch;
 }
 .cartaz__acoes {
@@ -145,13 +146,13 @@
 .secao {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 112px 32px;
+  padding: 72px 32px;
 }
 .secao__cab {
   display: grid;
   gap: 14px;
   max-width: 760px;
-  margin-bottom: 56px;
+  margin-bottom: 36px;
 }
 .secao__cab .lead {
   max-width: 56ch;
@@ -163,27 +164,21 @@
   display: grid;
   grid-template-columns: 1.15fr 1fr 1fr;
   gap: 28px;
-  padding-top: 60px;
+  padding-top: 0;
   align-items: start;
 }
 .portico__viga {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 16px;
-  border-radius: 8px;
-  background: var(--chapa);
+  display: none;
 }
 .portico__placa {
-  padding: 30px 32px 28px;
+  padding: 20px;
   display: grid;
   gap: 12px;
   justify-items: start;
 }
 .portico__placa::before,
 .portico__placa::before {
-  content: '';
+  content: none;
 }
 .portico__placa > .h3,
 .portico__placa > p {
@@ -194,23 +189,12 @@
   color: var(--sinal);
   max-width: 38ch;
 }
-.portico__placa:nth-child(3) {
-  margin-top: 28px;
-}
-.portico__placa:nth-child(4) {
-  margin-top: 56px;
-}
+
 .portico__placa .btn {
   margin-top: 8px;
 }
 .portico__placa::before {
-  position: absolute;
-  left: 22%;
-  right: 22%;
-  top: -46px;
-  height: 46px;
-  border-left: 4px solid var(--chapa);
-  border-right: 4px solid var(--chapa);
+  content: none;
 }
 
 /* replay */
@@ -255,12 +239,12 @@
   color: var(--asfalto);
 }
 .eventos li.atual {
-  font-weight: 800;
+  font-weight: 600;
   color: var(--asfalto);
   border-bottom-color: var(--asfalto);
 }
 .eventos time {
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* contrato */
@@ -278,7 +262,7 @@
   left: 0;
   right: 0;
   top: 11px;
-  border-top: 4px dotted var(--sinal-claro);
+  border-top: 1px solid var(--meio-fio);
 }
 .trilha-eventos li {
   position: relative;
@@ -290,16 +274,17 @@
   content: '';
   position: absolute;
   left: 0;
-  top: -44px;
-  width: 26px;
-  height: 26px;
+  top: -36px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--chapa);
-  border: 4px solid var(--asfalto);
+  background: var(--vermelhao);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--meio-fio-forte);
 }
 .trilha-eventos b {
-  font-size: 1.375rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
@@ -319,27 +304,28 @@
   gap: 20px;
 }
 .priv__lista li {
-  padding: 26px 24px 24px;
+  padding: 20px;
   display: grid;
   gap: 8px;
   align-content: start;
 }
 .priv__lista b {
-  font-size: 1.1875rem;
+  font-size: 1rem;
   line-height: 1.15;
 }
 .priv__lista span:not(.ico-box) {
   color: var(--sinal);
 }
 .ico-box {
-  width: 44px;
-  height: 44px;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
-  border-radius: var(--raio);
-  background: var(--asfalto);
-  color: var(--chapa);
-  margin-bottom: 8px;
+  border: 1px solid var(--meio-fio);
+  border-radius: var(--raio-pequeno);
+  background: #fff;
+  color: var(--vermelhao);
+  margin-bottom: 4px;
 }
 .priv__nota {
   margin-top: 28px;
@@ -350,19 +336,19 @@
 .fecho {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 0 32px 112px;
+  padding: 0 32px 72px;
 }
 .fecho__placa {
-  padding: 64px 56px;
+  padding: 36px 32px;
   display: grid;
   gap: 18px;
   justify-items: start;
 }
 .fecho__placa .display {
-  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-size: clamp(2rem, 4vw, 2.75rem);
 }
 .fecho__placa .lead {
-  color: #d5dadc;
+  color: var(--sinal);
 }
 
 .rodape {
@@ -412,8 +398,7 @@
     margin-top: 0;
   }
   .portico__placa::before {
-    left: 12%;
-    right: 12%;
+    content: none;
   }
   .portico__placa:nth-child(n + 3)::before {
     display: block;
@@ -457,7 +442,7 @@
     width: 100%;
   }
   .secao {
-    padding: 72px 16px;
+    padding: 48px 16px;
   }
   .secao__cab {
     margin-bottom: 36px;
@@ -477,7 +462,7 @@
     top: 0;
     bottom: 0;
     border-top: 0;
-    border-left: 4px dotted var(--sinal-claro);
+    border-left: 1px solid var(--meio-fio);
   }
   .trilha-eventos li::before {
     left: -40px;
@@ -487,7 +472,7 @@
     grid-template-columns: 1fr;
   }
   .fecho {
-    padding: 0 12px 72px;
+    padding: 0 12px 48px;
   }
   .fecho__placa {
     padding: 36px 24px;
@@ -504,11 +489,11 @@
   background: var(--asfalto);
   color: var(--chapa);
   border-radius: var(--raio-pequeno);
-  font-weight: 800;
+  font-weight: 600;
 }
 .cartaz__nav .nav__entrar:hover {
   text-decoration: none;
-  background: #000;
+  background: #2a2f36;
 }
 .cartaz__nav a:nth-last-child(2) {
   position: relative;
@@ -535,6 +520,6 @@
 
 @media (max-width: 480px) {
   .cartaz__titulo .display {
-    font-size: 2.25rem;
+    font-size: 1.875rem;
   }
 }

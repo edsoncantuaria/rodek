@@ -93,7 +93,7 @@
 
 /* MapLibre renderer: street names and pins are DOM markers over the canvas. */
 .mapa-gl {
-  background: #14171a;
+  background: #eef0f2;
 }
 
 .mapa-gl .mp-rotulo {
@@ -102,37 +102,37 @@
   font-weight: 600;
   line-height: 1;
   text-shadow:
-    -2px 0 #14171a,
-    2px 0 #14171a,
-    0 -2px #14171a,
-    0 2px #14171a;
+    -2px 0 #eef0f2,
+    2px 0 #eef0f2,
+    0 -2px #eef0f2,
+    0 2px #eef0f2;
 }
 
 .mapa-gl .mp-rua {
   font-size: 12px;
   letter-spacing: 0.04em;
-  color: #a9b2b7;
+  color: #7a8492;
 }
 
 .mapa-gl .mp-av {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  color: #f2f4f3;
+  color: #4a535e;
 }
 
 .mapa-gl .mp-park {
   font-size: 13px;
-  font-weight: 700;
-  color: #8fbc94;
+  font-weight: 600;
+  color: #6b7a6e;
   text-shadow: none;
 }
 
 .mapa-gl .mp-rio {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   letter-spacing: 0.5em;
-  color: #6fa8b8;
+  color: #8a97a3;
   text-shadow: none;
 }
 

@@ -87,7 +87,7 @@ function encodeGif(frames) {
 async function socialPreview(browser) {
   const { context, page } = await open(browser, 'en-US', { width: 1280, height: 640 });
   const board = readFileSync(`${OUT}/board-en.png`).toString('base64');
-  const font = readFileSync('public/fonts/overpass-latin-wght-normal.woff2').toString('base64');
+  const font = readFileSync('public/fonts/inter-latin-wght-normal.woff2').toString('base64');
   await page.setContent(`<style>
     @font-face{font-family:o;src:url(data:font/woff2;base64,${font})}
     body{margin:0;width:1280px;height:640px;overflow:hidden;background:#15181a;color:#f6f8f7;font-family:o}

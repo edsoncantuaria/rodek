@@ -4,7 +4,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--t-micro);
   white-space: nowrap;
 }
@@ -73,7 +73,7 @@
   background: none;
   border: 0;
   color: var(--sinal);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 13px;
   line-height: 1;
   font-family: var(--fonte);
@@ -195,7 +195,7 @@
 }
 .modal h2 {
   font-size: var(--t-h3);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
   margin-bottom: var(--e2);
 }
@@ -245,13 +245,13 @@
   padding: 10px 12px;
   border-radius: var(--raio-pequeno);
   background: var(--aviso-fundo);
-  color: #4d3400;
+  color: var(--asfalto);
   font-weight: 600;
   font-size: var(--t-micro);
 }
 .aviso--ok {
   background: var(--ok-fundo);
-  color: #0f4a33;
+  color: var(--ok);
 }
 .aviso--neutro {
   background: var(--concreto);
@@ -297,7 +297,7 @@
   gap: 10px;
   min-height: 44px;
   text-decoration: none;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.25rem;
   letter-spacing: -0.02em;
 }

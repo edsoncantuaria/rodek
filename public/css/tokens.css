@@ -1,56 +1,51 @@
-/* Rodek — tokens. Campo asfalto denso, chapa clara de placa, vermelhão só como acento de ação. */
+/* Rodek — tokens enterprise: fundo neutro claro, superfície branca, vermelhão escuro só como acento fino. */
 @font-face {
-  font-family: 'Overpass';
-  src: url('../fonts/overpass-latin-wght-normal.woff2') format('woff2');
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  /* cor */
-  --campo: #14171a;
-  --campo-2: #1d2125;
-  --concreto: #c9cfcb;
-  --chapa: #f2f4f3;
-  --asfalto: #15181b;
-  --sinal: #566067;
-  --meio-fio: #c9cfd1;
-  --meio-fio-forte: #9aa4a9;
-  --vermelhao: #d2380f;
-  --vermelhao-escuro: #a82b09;
-  --agua: #1e4854;
-  --canteiro: #2c4631;
-  --sinal-claro: #a9b2b7;
-  --ok: #1f7a55;
-  --ok-fundo: #dcefe5;
-  --aviso: #8a5e00;
-  --aviso-sinal: #b77900;
+  --campo: #eef0f2;
+  --campo-2: #e6e9ec;
+  --concreto: #f7f8fa;
+  --chapa: #ffffff;
+  --asfalto: #1a1d21;
+  --sinal: #5f6b7a;
+  --meio-fio: #e3e6ea;
+  --meio-fio-forte: #c9cfd6;
+  --vermelhao: #a52a0c;
+  --vermelhao-escuro: #832207;
+  --agua: #dde4e9;
+  --canteiro: #e7ece7;
+  --sinal-claro: #5f6b7a;
+  --ok: #2e6b4f;
+  --ok-fundo: #eef0f2;
+  --aviso: #7a5a00;
+  --aviso-sinal: #8a6a00;
   --erro: var(--vermelhao);
-  --aviso-fundo: #f4e8c8;
+  --aviso-fundo: #f1f2f4;
 
-  /* tipografia */
-  --fonte: 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --t-micro: 0.8125rem; /* 13 */
-  --t-corpo: 0.9375rem; /* 15 */
-  --t-lead: 1.1875rem; /* 19 */
-  --t-h3: 1.375rem; /* 22 */
-  --t-h2: clamp(1.75rem, 3.4vw, 2.75rem);
-  --t-display: clamp(2.75rem, 7.4vw, 6.5rem);
+  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-micro: 0.75rem;
+  --t-corpo: 0.8125rem;
+  --t-lead: 0.9375rem;
+  --t-h3: 1.0625rem;
+  --t-h2: clamp(1.5rem, 2.6vw, 2rem);
+  --t-display: clamp(2rem, 4vw, 2.75rem);
 
-  /* forma */
-  --raio: 8px;
-  --raio-pequeno: 6px;
-  --sombra: 0 1px 2px rgba(10, 12, 14, 0.14), 0 6px 16px rgba(10, 12, 14, 0.14);
+  --raio: 6px;
+  --raio-pequeno: 4px;
+  --sombra: 0 1px 2px rgba(26, 29, 33, 0.06);
 
-  /* espaço 4/8/16/32 */
   --e1: 4px;
   --e2: 8px;
   --e3: 16px;
   --e4: 32px;
   --e5: 64px;
 
-  /* movimento */
   --m-feedback: 160ms;
   --m-transicao: 200ms;
   --curva: cubic-bezier(0.22, 0.8, 0.28, 1);

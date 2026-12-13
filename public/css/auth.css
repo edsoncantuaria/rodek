@@ -34,7 +34,7 @@
 }
 .auth__cartao h1 {
   font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
   margin-bottom: 8px;
@@ -63,7 +63,7 @@
   bottom: 20px;
   padding: 6px 12px;
   background: rgba(246, 248, 247, 0.9);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 .senha {
   position: relative;
@@ -120,7 +120,7 @@
   align-items: center;
   gap: 8px;
   color: var(--ok);
-  font-weight: 800;
+  font-weight: 600;
 }
 .selo-ok .ico {
   width: 28px;
@@ -152,7 +152,7 @@
 }
 .idioma button[aria-pressed='true'] {
   color: var(--asfalto);
-  font-weight: 800;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 3px;

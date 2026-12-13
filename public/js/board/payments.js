@@ -25,7 +25,8 @@ export function chargeHtml(o) {
 }
 
 /** Footer button that opens the charge modal (hidden when disabled, canceled or fully paid). */
-export const chargeable = (o) => enabled() && o.storedStatus !== 'canceled' && (o.paidCents ?? 0) < S.payments.feeCents;
+export const chargeable = (o) =>
+  enabled() && o.storedStatus !== 'canceled' && (o.paidCents ?? 0) < S.payments.feeCents;
 
 export function openCharge(order, done) {
   const { feeCents, currency } = S.payments;
@@ -118,7 +119,9 @@ export async function openSubscription() {
     return toast(apiMessage(error));
   }
   const active = state.state === 'active';
-  const until = state.paidUntil ? new Date(state.paidUntil).toLocaleDateString(document.documentElement.lang) : '';
+  const until = state.paidUntil
+    ? new Date(state.paidUntil).toLocaleDateString(document.documentElement.lang)
+    : '';
   modal({
     title: t('sub.title'),
     body: `<p>${t('sub.intro', { price: money(state.subscriptionPriceCents ?? 0, state.currency ?? 'BRL') })}</p>

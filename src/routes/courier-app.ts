@@ -29,7 +29,11 @@ courierAppRoutes.post('/enroll', async (c) => {
   if (
     !(await allow(
       db,
-      { key: `enroll:${clientIp(c)}`, ...ENROLL_LIMIT, max: Math.max(ENROLL_LIMIT.max, authMax(c.env)) },
+      {
+        key: `enroll:${clientIp(c)}`,
+        ...ENROLL_LIMIT,
+        max: Math.max(ENROLL_LIMIT.max, authMax(c.env)),
+      },
       now,
     ))
   )

@@ -73,9 +73,7 @@ export function createMap(container, city, label) {
       decorative(node);
     }
   } else {
-    gl.addControl(
-      new maplibre.AttributionControl({ customAttribution: city.tiles.attribution }),
-    );
+    gl.addControl(new maplibre.AttributionControl({ customAttribution: city.tiles.attribution }));
   }
 
   const routes = new Map();

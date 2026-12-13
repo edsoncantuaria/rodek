@@ -37,7 +37,9 @@ export async function registerBusiness(page: Page): Promise<{ cookie: string; em
   counter += 1;
   const email = `e2e${counter}-${randomBytes(3).toString('hex')}@example.com`;
   const res = await page.request.post('/api/auth/register', {
-    headers: { 'cf-connecting-ip': `10.${randomInt(1, 250)}.${randomInt(1, 250)}.${randomInt(1, 250)}` },
+    headers: {
+      'cf-connecting-ip': `10.${randomInt(1, 250)}.${randomInt(1, 250)}.${randomInt(1, 250)}`,
+    },
     data: { business: `Operação ${counter}`, name: 'Dona E2E', email, password: 'senha-e2e-123' },
   });
   const raw = res.headers()['set-cookie'] ?? '';

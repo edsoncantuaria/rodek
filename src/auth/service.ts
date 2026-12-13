@@ -85,7 +85,11 @@ export async function login(
   now: number,
   maxAttempts = 5,
 ): Promise<{ token: string } | { error: 'invalid_credentials' | 'too_many_attempts' }> {
-  const limit: Limit = { key: `login:${ip}:${input.email}`, max: maxAttempts, windowMs: LOGIN_LIMIT.windowMs };
+  const limit: Limit = {
+    key: `login:${ip}:${input.email}`,
+    max: maxAttempts,
+    windowMs: LOGIN_LIMIT.windowMs,
+  };
   if (await isThrottled(db, limit, now)) return { error: 'too_many_attempts' };
   const user = await db.select().from(users).where(eq(users.email, input.email)).get();
   const valid = user ? await verifyPassword(input.password, user.passwordHash) : false;

@@ -47,13 +47,13 @@
 
 ## References
 
-| Reference                                    | What was mirrored                                                                                  | Where                                         | Divergence                                                                                       |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| cloudflare/workers-sdk (Workers conventions) | `wrangler.toml` with assets, D1 migrations and cron; one entry exporting handlers and the DO class | `wrangler.toml`, `src/index.ts`               | tests use `getPlatformProxy` with a recorder instead of the live DO                              |
-| cloudflare/durable-objects-template          | WebSocket hibernation API in a single class                                                        | `src/live/hub.ts`                             | the Worker posts events to the object; clients never publish                                     |
-| maplibre/maplibre-gl-js                      | Raster tile source, GeoJSON layers, HTML markers                                                   | `public/js/live-map.js`, `live-style.js`      | markers are decorative for screen readers because the lists carry the same facts                 |
-| flutter/samples                              | `lib/` split into screens and widgets, injected platform services for tests                        | `apps/courier/lib`                            | a single `ChangeNotifier`, no state-management package                                           |
-| flutter/flutter                              | default analysis options and widget testing                                                        | `apps/courier/analysis_options.yaml`, `test/` | none                                                                                             |
+| Reference                                    | What was mirrored                                                                                  | Where                                         | Divergence                                                                       |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------- |
+| cloudflare/workers-sdk (Workers conventions) | `wrangler.toml` with assets, D1 migrations and cron; one entry exporting handlers and the DO class | `wrangler.toml`, `src/index.ts`               | tests use `getPlatformProxy` with a recorder instead of the live DO              |
+| cloudflare/durable-objects-template          | WebSocket hibernation API in a single class                                                        | `src/live/hub.ts`                             | the Worker posts events to the object; clients never publish                     |
+| maplibre/maplibre-gl-js                      | Raster tile source, GeoJSON layers, HTML markers                                                   | `public/js/live-map.js`, `live-style.js`      | markers are decorative for screen readers because the lists carry the same facts |
+| flutter/samples                              | `lib/` split into screens and widgets, injected platform services for tests                        | `apps/courier/lib`                            | a single `ChangeNotifier`, no state-management package                           |
+| flutter/flutter                              | default analysis options and widget testing                                                        | `apps/courier/analysis_options.yaml`, `test/` | none                                                                             |
 
 ## Size of the code
 

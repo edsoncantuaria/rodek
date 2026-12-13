@@ -18,8 +18,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 ::selection {
-  background: var(--vermelhao);
-  color: #fff;
+  background: #e8ebee;
+  color: var(--asfalto);
 }
 h1,
 h2,
@@ -54,7 +54,7 @@ textarea {
   color: inherit;
 }
 :focus-visible {
-  outline: 3px solid var(--vermelhao);
+  outline: 2px solid var(--vermelhao);
   outline-offset: 2px;
 }
 .sr-only {
@@ -75,19 +75,19 @@ textarea {
 /* tipografia */
 .display {
   font-size: var(--t-display);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 .h2 {
   font-size: var(--t-h2);
-  font-weight: 800;
-  line-height: 1.02;
+  font-weight: 600;
+  line-height: 1.12;
   letter-spacing: -0.025em;
 }
 .h3 {
   font-size: var(--t-h3);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
@@ -102,7 +102,7 @@ textarea {
 }
 .rotulo {
   font-size: var(--t-micro);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--sinal);
@@ -117,7 +117,7 @@ textarea {
   position: relative;
   background: var(--chapa);
   color: var(--asfalto);
-  border: 1px solid var(--meio-fio-forte);
+  border: 1px solid var(--meio-fio);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
 }
@@ -129,17 +129,15 @@ textarea {
   position: relative;
   background: var(--chapa);
   color: var(--asfalto);
-  border: 1px solid var(--asfalto);
+  border: 1px solid var(--meio-fio);
   border-radius: var(--raio);
-  box-shadow:
-    inset 0 0 0 3px var(--chapa),
-    inset 0 0 0 4px var(--meio-fio-forte),
-    var(--sombra);
+  box-shadow: var(--sombra);
 }
 .placa--escura {
-  background: var(--asfalto);
-  color: var(--chapa);
-  border-color: var(--asfalto);
+  background: var(--chapa);
+  color: var(--asfalto);
+  border-color: var(--meio-fio);
+  border-top: 2px solid var(--vermelhao);
 }
 
 /* botão: gramática única — placa de borda simples */
@@ -149,15 +147,15 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: var(--e2);
-  min-height: 44px;
-  padding: 0 var(--e3);
-  font-weight: 700;
+  min-height: 36px;
+  padding: 0 12px;
+  font-weight: 600;
   font-size: var(--t-corpo);
   text-decoration: none;
   white-space: nowrap;
   border-radius: var(--raio-pequeno);
   cursor: pointer;
-  border: 1px solid var(--meio-fio-forte);
+  border: 1px solid var(--meio-fio);
   background: var(--chapa);
   color: var(--asfalto);
   transition: transform var(--m-feedback) var(--curva);
@@ -182,13 +180,13 @@ textarea {
   outline-color: var(--asfalto);
 }
 .btn--grande {
-  min-height: 52px;
+  min-height: 40px;
   padding: 0 var(--e4);
-  font-size: 1.0625rem;
+  font-size: 0.875rem;
 }
 .btn--pequeno {
-  min-height: 44px;
-  padding: 0 var(--e3);
+  min-height: 36px;
+  padding: 0 12px;
 }
 .btn[disabled],
 .btn[aria-disabled='true'] {
@@ -201,7 +199,7 @@ textarea {
   transform: none;
 }
 .btn--icone {
-  width: 44px;
+  width: 36px;
   padding: 0;
 }
 .btn--texto {
@@ -209,7 +207,7 @@ textarea {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
-  min-height: 44px;
+  min-height: 36px;
   padding: 0 var(--e2);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -222,12 +220,12 @@ textarea {
   text-decoration-color: var(--asfalto);
 }
 .ico {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   flex: none;
   stroke: currentColor;
   fill: none;
-  stroke-width: 2;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -255,7 +253,7 @@ textarea {
 .abas button[aria-selected='true'],
 .abas button[aria-pressed='true'] {
   color: var(--asfalto);
-  font-weight: 800;
+  font-weight: 600;
 }
 .abas button[aria-selected='true']::after,
 .abas button[aria-pressed='true']::after {
@@ -264,8 +262,8 @@ textarea {
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 4px;
-  background: var(--asfalto);
+  height: 2px;
+  background: var(--vermelhao);
 }
 .abas .n {
   font-weight: 600;
@@ -274,7 +272,7 @@ textarea {
 }
 .abas button[aria-pressed='true'] .n,
 .abas button[aria-selected='true'] .n {
-  font-weight: 800;
+  font-weight: 600;
   color: var(--asfalto);
 }
 
@@ -285,17 +283,17 @@ textarea {
 }
 .campo > label,
 .campo > .rotulo-campo {
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--t-micro);
 }
 .campo input,
 .campo select,
 .campo textarea {
-  min-height: 44px;
+  min-height: 36px;
   padding: 0 12px;
   width: 100%;
   background: #fff;
-  border: 1px solid var(--meio-fio-forte);
+  border: 1px solid var(--meio-fio);
   border-radius: var(--raio-pequeno);
 }
 .campo textarea {
@@ -341,8 +339,8 @@ textarea {
 .busca input {
   padding-left: 40px;
   width: 100%;
-  min-height: 44px;
+  min-height: 36px;
   background: #fff;
-  border: 1px solid var(--meio-fio-forte);
+  border: 1px solid var(--meio-fio);
   border-radius: var(--raio-pequeno);
 }

@@ -81,7 +81,10 @@ export interface MapTiles {
   attribution: string;
 }
 
-export function mapTiles(env: { MAP_TILE_URL?: string; MAP_TILE_ATTRIBUTION?: string }): MapTiles | null {
+export function mapTiles(env: {
+  MAP_TILE_URL?: string;
+  MAP_TILE_ATTRIBUTION?: string;
+}): MapTiles | null {
   const url = env.MAP_TILE_URL;
   if (!url) return null;
   return { url, attribution: env.MAP_TILE_ATTRIBUTION || '© OpenStreetMap contributors' };
