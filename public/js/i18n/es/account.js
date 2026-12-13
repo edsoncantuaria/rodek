@@ -21,7 +21,7 @@ export default {
   'auth.registerSubmit': 'Crear cuenta',
   'auth.recoverTitle': 'Recupera el acceso',
   'auth.recoverLead':
-    'Escribe el correo de la cuenta. Si existe, enviamos un enlace de un solo uso.',
+    'Escribe el correo de la cuenta. Si existe, se envía un enlace de un solo uso.',
   'auth.recoverSubmit': 'Enviar enlace',
   'auth.backToLogin': 'Volver a entrar',
   'auth.resetTitle': 'Elige una nueva contraseña',
