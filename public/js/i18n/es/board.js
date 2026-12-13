@@ -8,6 +8,7 @@ export default {
   'board.searchLabel': 'Buscar pedido, cliente o repartidor',
   'board.filterLabel': 'Filtrar pedidos',
   'board.detail': 'Detalle del pedido',
+  'filter.active': 'En cola',
   'filter.all': 'Todos',
   'filter.pending': 'Por asignar',
   'filter.route': 'En ruta',
@@ -35,6 +36,8 @@ export default {
   'order.pickup': 'Recogida',
   'order.dropoff': 'Entrega',
   'order.courier': 'Repartidor',
+  'order.showProgress': 'Ver avance',
+  'order.hideProgress': 'Ocultar avance',
   'order.progress': 'Avance',
   'order.courierInfo':
     'La posición viene de la app del repartidor, solo durante la ruta y solo tras el consentimiento. La hora indica cuándo llegó la última.',

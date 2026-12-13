@@ -172,8 +172,9 @@ function wireQueue() {
     newOrder((id) => refresh({ fresh: true, newId: id }).then(() => select(id, false))),
   );
   $('#lista').addEventListener('click', (e) => {
+    if (e.target.closest('[data-novo]')) return $('#novo').click();
     if (e.target.closest('[data-limpar]')) {
-      Object.assign(S, { q: '', filter: 'todos' });
+      Object.assign(S, { q: '', filter: 'ativos' });
       $('#q').value = '';
       return renderQueue();
     }
