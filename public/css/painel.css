@@ -105,6 +105,13 @@
 .fila .abas button {
   font-size: var(--t-micro);
 }
+/* Atraso é a exceção acionável da fila: salta aos olhos quando há algum. */
+.fila .abas button.aba--atraso {
+  color: var(--vermelhao);
+}
+.fila .abas button.aba--atraso .n {
+  color: var(--vermelhao);
+}
 .lista {
   flex: 1;
   min-height: 0;
@@ -448,24 +455,33 @@
 .replay .abas button {
   font-size: var(--t-micro);
 }
-.replay__id {
-  font-size: var(--t-micro);
-  color: var(--sinal);
-  font-weight: 600;
-}
 .velocidade {
   display: flex;
   gap: 12px;
   align-items: center;
 }
-/* régua e velocidade só existem em Replay; Ao vivo e "sem trajeto" mostram só o modo e o estado */
-.replay:not([data-modo='replay']) .replay__linha,
-.replay:not([data-modo='replay']) #vel {
+/* Replay só existe em Replay; em Tempo real ficam só play/pausa + conexão; sem pedido, a barra some. */
+.replay[data-modo='vazio'] {
   display: none;
 }
-.replay[data-modo='vazio'] .abas {
+.replay[data-modo='vivo'] .replay__regua,
+.replay[data-modo='vivo'] .replay__tempo,
+.replay[data-modo='vivo'] .replay__modo .abas,
+.replay[data-modo='vivo'] .velocidade {
   display: none;
 }
-.replay:not([data-modo='replay']) ~ .legenda.pos {
+.replay[data-modo='vivo'] .replay__linha {
+  display: flex;
+}
+.replay[data-modo='vivo'] ~ .legenda.pos {
+  bottom: 132px;
+}
+.replay[data-modo='vazio'] ~ .legenda.pos {
   bottom: 92px;
+}
+
+/* Chapas do painel no formato placa de sinalização (raio 12 + filete interno). */
+.painel .chapa {
+  border-radius: 12px;
+  box-shadow: var(--sombra), inset 0 0 0 3px var(--chapa), inset 0 0 0 4px var(--meio-fio-forte);
 }

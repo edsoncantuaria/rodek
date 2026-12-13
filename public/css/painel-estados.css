@@ -87,13 +87,8 @@
     bottom: auto;
     padding: 8px 14px;
   }
-  .replay__id {
-    display: none;
-  }
-  .replay[data-modo='vazio'] .replay__id {
-    display: block;
-  }
-  .replay[data-modo='replay'] ~ .mapa-ctrl.pos {
+  .replay[data-modo='replay'] ~ .mapa-ctrl.pos,
+  .replay[data-modo='vivo'] ~ .mapa-ctrl.pos {
     top: 134px;
   }
   .replay__linha {
@@ -125,7 +120,8 @@
   .mapa-ctrl.pos {
     top: 132px;
   }
-  .replay[data-modo='replay'] ~ .mapa-ctrl.pos {
+  .replay[data-modo='replay'] ~ .mapa-ctrl.pos,
+  .replay[data-modo='vivo'] ~ .mapa-ctrl.pos {
     top: 186px;
   }
   .banner {
