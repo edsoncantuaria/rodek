@@ -133,7 +133,7 @@ export default {
   'receipt.print': 'Imprimir',
   'receipt.copy': 'Copiar enlace',
   'receipt.copied': 'Enlace del comprobante {id} copiado.',
-  'receipt.copyFailed': 'No pude copiar el enlace en este navegador.',
+  'receipt.copyFailed': 'No fue posible copiar el enlace en este navegador.',
   'team.title': 'Equipo — Rodek',
   'team.heading': 'Equipo',
   'team.invite': 'Invitar',

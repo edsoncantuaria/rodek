@@ -70,7 +70,7 @@ export default {
   'api.courier_busy': 'Este repartidor ya tiene 3 pedidos en ruta.',
   'api.courier_unavailable': 'Este repartidor no está disponible ahora (pausado o quitado).',
   'api.invalid_state': 'El pedido cambió de estado y esta acción ya no vale.',
-  'api.not_found': 'No encontré lo que pediste.',
+  'api.not_found': 'El elemento pedido no se encontró.',
   'api.photo_invalid': 'Ese archivo no es una foto JPG, PNG o WebP.',
   'api.photo_too_large': 'La foto es demasiado grande. Usa una imagen más chica.',
   'api.store_not_found': 'La tienda de recogida no existe.',

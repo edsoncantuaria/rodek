@@ -70,7 +70,7 @@ export default {
   'api.courier_busy': 'This courier already has 3 orders on route.',
   'api.courier_unavailable': 'This courier is not available now (paused or removed).',
   'api.invalid_state': 'The order changed state and this action no longer applies.',
-  'api.not_found': 'I could not find what you asked for.',
+  'api.not_found': 'The requested item was not found.',
   'api.photo_invalid': 'That file is not a JPG, PNG or WebP photo.',
   'api.photo_too_large': 'The photo is too large. Use a smaller image.',
   'api.store_not_found': 'The pickup store does not exist.',

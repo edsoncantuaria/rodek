@@ -134,7 +134,7 @@ export default {
   'receipt.print': 'Print',
   'receipt.copy': 'Copy link',
   'receipt.copied': 'Link to receipt {id} copied.',
-  'receipt.copyFailed': 'I could not copy the link in this browser.',
+  'receipt.copyFailed': 'The link could not be copied in this browser.',
   'team.title': 'Team — Rodek',
   'team.heading': 'Team',
   'team.invite': 'Invite',
