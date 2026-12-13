@@ -20,7 +20,7 @@ export default {
   'auth.acceptPost': 'e aceito os termos de uso.',
   'auth.registerSubmit': 'Criar conta',
   'auth.recoverTitle': 'Recupere o acesso',
-  'auth.recoverLead': 'Digite o e-mail da conta. Se ela existir, enviamos um link de uso único.',
+  'auth.recoverLead': 'Digite o e-mail da conta. Se ela existir, um link de uso único é enviado.',
   'auth.recoverSubmit': 'Enviar link',
   'auth.backToLogin': 'Voltar para entrar',
   'auth.resetTitle': 'Escolha uma nova senha',
