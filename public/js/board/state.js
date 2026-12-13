@@ -56,7 +56,6 @@ export function visible() {
     if (S.filter === 'sem' && o.status !== 'pending') return false;
     if (S.filter === 'rota' && !isActive(o) && o.status !== 'late') return false;
     if (S.filter === 'atraso' && o.status !== 'late') return false;
-    if (S.filter === 'ok' && o.status !== 'delivered') return false;
     return matches(o, S.q);
   });
   return lateSort(list);
@@ -65,12 +64,10 @@ export function visible() {
 export function counts() {
   const on = (fn) => S.orders.filter(fn).length;
   return {
-    todos: S.orders.length,
     ativos: on((o) => o.status !== 'delivered' && o.status !== 'canceled'),
     sem: on((o) => o.status === 'pending'),
     rota: on((o) => isActive(o)),
     atraso: on((o) => o.status === 'late'),
-    ok: on((o) => o.status === 'delivered'),
   };
 }
 

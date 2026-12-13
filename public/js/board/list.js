@@ -9,7 +9,6 @@ const FILTERS = [
   ['sem', 'filter.pending'],
   ['rota', 'filter.route'],
   ['atraso', 'filter.late'],
-  ['ok', 'filter.done'],
 ];
 
 export const statusHtml = (o) =>
@@ -32,7 +31,7 @@ export function renderQueue(newId) {
   const c = counts();
   $('#abas').innerHTML = FILTERS.map(
     ([key, label]) =>
-      `<button type="button" data-f="${key}" aria-pressed="${S.filter === key}">${t(label)}<span class="n num">${c[key]}</span></button>`,
+      `<button type="button" data-f="${key}"${key === 'atraso' && c.atraso > 0 ? ' class="aba--atraso"' : ''} aria-pressed="${S.filter === key}">${t(label)}<span class="n num">${c[key]}</span></button>`,
   ).join('');
   $('#n-fila').textContent = c.ativos;
   const rows = visible();
@@ -40,7 +39,7 @@ export function renderQueue(newId) {
   if (!rows.length) {
     const cta =
       !S.q && S.filter === 'ativos'
-        ? `<button class="btn btn--acao btn--pequeno" type="button" data-novo>${t('board.newOrder')}</button>`
+        ? `<button class="btn btn--acao btn--pequeno" type="button" data-novo>${t('board.newFirstOrder')}</button>`
         : `<button class="btn btn--pequeno" type="button" data-limpar>${t('list.clear')}</button>`;
     ul.innerHTML = `<li class="vazio"><h2 class="h3">${t('list.noneTitle')}</h2><p>${S.q ? t('list.noneSearch', { q: esc(S.q) }) : t('list.noneFilter')}</p>${cta}</li>`;
     return;
