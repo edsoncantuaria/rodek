@@ -5,7 +5,7 @@ import { S, counts, isActive, nowMs, statusClass, statusLabel, visible } from '.
 
 const $ = (s) => document.querySelector(s);
 const FILTERS = [
-  ['todos', 'filter.all'],
+  ['ativos', 'filter.active'],
   ['sem', 'filter.pending'],
   ['rota', 'filter.route'],
   ['atraso', 'filter.late'],
@@ -34,11 +34,15 @@ export function renderQueue(newId) {
     ([key, label]) =>
       `<button type="button" data-f="${key}" aria-pressed="${S.filter === key}">${t(label)}<span class="n num">${c[key]}</span></button>`,
   ).join('');
-  $('#n-fila').textContent = c.todos;
+  $('#n-fila').textContent = c.ativos;
   const rows = visible();
   const ul = $('#lista');
   if (!rows.length) {
-    ul.innerHTML = `<li class="vazio"><h2 class="h3">${t('list.noneTitle')}</h2><p>${S.q ? t('list.noneSearch', { q: esc(S.q) }) : t('list.noneFilter')}</p><button class="btn btn--pequeno" type="button" data-limpar>${t('list.clear')}</button></li>`;
+    const cta =
+      !S.q && S.filter === 'ativos'
+        ? `<button class="btn btn--acao btn--pequeno" type="button" data-novo>${t('board.newOrder')}</button>`
+        : `<button class="btn btn--pequeno" type="button" data-limpar>${t('list.clear')}</button>`;
+    ul.innerHTML = `<li class="vazio"><h2 class="h3">${t('list.noneTitle')}</h2><p>${S.q ? t('list.noneSearch', { q: esc(S.q) }) : t('list.noneFilter')}</p>${cta}</li>`;
     return;
   }
   ul.innerHTML = rows

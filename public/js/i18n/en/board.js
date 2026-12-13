@@ -8,6 +8,7 @@ export default {
   'board.searchLabel': 'Search order, customer or courier',
   'board.filterLabel': 'Filter orders',
   'board.detail': 'Order detail',
+  'filter.active': 'In queue',
   'filter.all': 'All',
   'filter.pending': 'To assign',
   'filter.route': 'On route',
@@ -35,6 +36,8 @@ export default {
   'order.pickup': 'Pickup',
   'order.dropoff': 'Drop-off',
   'order.courier': 'Courier',
+  'order.showProgress': 'See progress',
+  'order.hideProgress': 'Hide progress',
   'order.progress': 'Progress',
   'order.courierInfo':
     'The position comes from the courier app, only during a route and only after consent. The time shows when the last one arrived.',

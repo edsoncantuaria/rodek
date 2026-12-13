@@ -9,7 +9,7 @@ export const S = {
   payments: null,
   sel: null,
   detail: null,
-  filter: 'todos',
+  filter: 'ativos',
   q: '',
   mode: 'live',
   p: 0,
@@ -51,6 +51,8 @@ export function matches(o, q) {
 
 export function visible() {
   const list = S.orders.filter((o) => {
+    if (S.filter === 'ativos' && (o.status === 'delivered' || o.status === 'canceled'))
+      return false;
     if (S.filter === 'sem' && o.status !== 'pending') return false;
     if (S.filter === 'rota' && !isActive(o) && o.status !== 'late') return false;
     if (S.filter === 'atraso' && o.status !== 'late') return false;
@@ -64,6 +66,7 @@ export function counts() {
   const on = (fn) => S.orders.filter(fn).length;
   return {
     todos: S.orders.length,
+    ativos: on((o) => o.status !== 'delivered' && o.status !== 'canceled'),
     sem: on((o) => o.status === 'pending'),
     rota: on((o) => isActive(o)),
     atraso: on((o) => o.status === 'late'),

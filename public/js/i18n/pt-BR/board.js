@@ -8,6 +8,7 @@ export default {
   'board.searchLabel': 'Buscar pedido, cliente ou entregador',
   'board.filterLabel': 'Filtrar pedidos',
   'board.detail': 'Detalhe do pedido',
+  'filter.active': 'Na fila',
   'filter.all': 'Todos',
   'filter.pending': 'A atribuir',
   'filter.route': 'Em rota',
@@ -35,6 +36,8 @@ export default {
   'order.pickup': 'Coleta',
   'order.dropoff': 'Entrega',
   'order.courier': 'Entregador',
+  'order.showProgress': 'Ver andamento',
+  'order.hideProgress': 'Ocultar andamento',
   'order.progress': 'Andamento',
   'order.courierInfo':
     'A posição vem do app do entregador, só durante a rota e só depois do consentimento. O horário mostra quando chegou a última.',

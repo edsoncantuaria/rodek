@@ -97,9 +97,17 @@ export function renderInspector() {
         <div class="linha">${pinIcon('dest')}</div><p><b>${esc(o.regionName)}</b><span class="micro">${t('order.dropoff')}</span></p></div></div>
       <div class="bloco"><span class="rotulo">${t('order.courier')} <span class="info" data-info="${esc(t('order.courierInfo'))}" data-label="${esc(t('order.courierInfoLabel'))}" data-pos="esq"></span></span>${courierCard(o)}</div>
       <div class="bloco"><span class="rotulo">${t('order.progress')} <span class="info" data-info="${esc(t('order.progressInfo'))}" data-label="${esc(t('order.progressInfoLabel'))}" data-pos="esq"></span></span>
-        <ol class="passos">${stepsHtml(o)}</ol>${issueHtml(o)}</div>
+        <button class="btn btn--texto" type="button" data-andamento aria-expanded="false">${t('order.showProgress')}</button>
+        <ol class="passos" hidden>${stepsHtml(o)}</ol>${issueHtml(o)}</div>
       ${chargeHtml(o)}</div>
     ${footerHtml(o) ? `<div class="inspetor__rodape">${footerHtml(o)}</div>` : ''}`;
+  const andamento = box.querySelector('[data-andamento]');
+  andamento?.addEventListener('click', () => {
+    const lista = box.querySelector('.passos');
+    lista.hidden = !lista.hidden;
+    andamento.setAttribute('aria-expanded', String(!lista.hidden));
+    andamento.textContent = t(lista.hidden ? 'order.showProgress' : 'order.hideProgress');
+  });
   const more = $('#menu-ped');
   if (more) {
     menu(more, () => [
