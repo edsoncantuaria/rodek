@@ -65,8 +65,10 @@ test('the queue searches, filters and shows the empty state', async ({ page }, i
 
 test('the interface switches to English and Spanish', async ({ page }) => {
   await page.goto('/entrar.html');
-  await page.getByRole('button', { name: 'English' }).click();
+  await page.locator('#idioma > button').click();
+  await page.getByRole('menuitemradio', { name: 'English' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await page.getByRole('button', { name: 'Español' }).click();
+  await page.locator('#idioma > button').click();
+  await page.getByRole('menuitemradio', { name: 'Español' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 });

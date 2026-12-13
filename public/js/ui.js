@@ -204,17 +204,46 @@ export function toast(text) {
   setTimeout(() => node.remove(), 3800);
 }
 
-/** Language buttons (aria-pressed); the page reloads in the new language. */
+/** Language dropdown with flags; the page reloads in the new language. */
+const FLAGS = { 'pt-BR': ['br', 'PT'], en: ['us', 'EN'], es: ['es', 'ES'] };
 export function langSwitch(host, setLang, current, langs) {
-  host.innerHTML = langs
-    .map(
-      ([code, label]) =>
-        `<button type="button" data-lang="${code}" aria-pressed="${code === current}" lang="${code}">${esc(label)}</button>`,
-    )
-    .join('');
-  host.addEventListener('click', (e) => {
+  const [, short] = FLAGS[current] ?? FLAGS.en;
+  const label = langs.find(([code]) => code === current)?.[1] ?? current;
+  const img = (code) => `<img class="flag" src="flags/${FLAGS[code][0]}.svg" alt="" width="20" height="15">`;
+  const check =
+    '<svg class="idioma-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
+  host.innerHTML =
+    `<button type="button" class="idioma-btn" aria-haspopup="menu" aria-expanded="false" aria-label="${short}, ${esc(label)}">${img(current)}${short}` +
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+    '<div class="idioma-menu" role="menu" hidden>' +
+    langs
+      .map(
+        ([code, name]) =>
+          `<button type="button" role="menuitemradio" aria-checked="${code === current}" data-lang="${code}" lang="${code}"${code === current ? ' class="ativo"' : ''}>${img(code)}${esc(name)}${code === current ? check : ''}</button>`,
+      )
+      .join('') +
+    '</div>';
+  const btn = host.querySelector('.idioma-btn');
+  const menu = host.querySelector('.idioma-menu');
+  const close = () => {
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  };
+  btn.addEventListener('click', () => {
+    menu.hidden = !menu.hidden;
+    btn.setAttribute('aria-expanded', String(!menu.hidden));
+  });
+  document.addEventListener('click', (e) => {
+    if (!host.contains(e.target)) close();
+  });
+  host.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+  menu.addEventListener('click', (e) => {
     const b = e.target.closest('[data-lang]');
-    if (b && b.dataset.lang !== current) setLang(b.dataset.lang);
+    if (!b) return;
+    if (b.dataset.lang !== current) setLang(b.dataset.lang);
+    else close();
   });
 }
 
