@@ -1,0 +1,25 @@
+{
+  "nome": "Rodek",
+  "slug": "rodek",
+  "descricao": "Painel de despacho e app do entregador para last-mile: mapa ao vivo, atribuição, entrega confirmada por código e fila de posição offline.",
+  "paleta": [
+    "#14171A asfalto-campo",
+    "#1E2126 superficie-escura",
+    "#F6F8F7 tinta-clara",
+    "#D2380F vermelhao-acao",
+    "#BFD8DE agua-mapa",
+    "#D3DCC6 canteiro-mapa"
+  ],
+  "fontes": [
+    "Overpass"
+  ],
+  "forma": "placa de sinalização raio 12 com filete interno e pino em gota, sem sombra difusa",
+  "navegacao": "mapa em tela cheia sem barra superior nem sidebar; fila e inspetor como chapas sobre o mapa; folha inferior única no app do entregador",
+  "anti_padrao": [
+    "fundo claro genérico",
+    "grade de cards iguais",
+    "trio clonado"
+  ],
+  "campo": "asfalto escuro dominante com vermelhão contido em ação e sinalização; mapa noturno desenhado",
+  "layout": "Forma: placa de sinalização + pino gota; Navegação: mapa em tela cheia com chapas; Campo: asfalto #14171A; animação-assinatura: pino desliza pela rota deixando rastro, reduced-motion troca direto"
+}

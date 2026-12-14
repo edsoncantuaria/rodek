@@ -1,5 +1,11 @@
 # Changelog
 
+## Diferenciação visual — 2026-12-13
+
+- Mapa noturno de asfalto (quarteirões escuros, rio água-mapa, canteiros), landing em campo asfalto com placas de sinalização de filete interno, vermelhão `#D2380F` na rota e na ação, fonte Overpass.
+- Capturas regeneradas e `projeto.json` criado.
+
+
 ## Unreleased
 
 - Rebrand: Ronda is now Rodek (name, semantic trio and tokens). The D1 database

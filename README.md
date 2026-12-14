@@ -207,7 +207,7 @@ After the first deploy, register the provider webhooks (URLs in the table above)
 
 [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CHANGELOG.md](CHANGELOG.md)
 
-MIT. The Inter font is under the SIL Open Font License; MapLibre GL JS is BSD-3-Clause.
+MIT. The Overpass font is under the SIL Open Font License; MapLibre GL JS is BSD-3-Clause.
 
 <div align="center">
 
