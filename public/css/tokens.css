@@ -1,10 +1,18 @@
-/* Rodek — tokens enterprise: fundo neutro claro, superfície branca, vermelhão escuro só como acento fino. */
+/* Rodek — asfalto dominante, placa de sinalização, vermelhão contido em ação e rota. */
 @font-face {
-  font-family: 'Inter';
-  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-family: 'Overpass';
+  src: url('../fonts/overpass-latin-wght-normal.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+}
+@font-face {
+  font-family: 'Overpass';
+  src: url('../fonts/overpass-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 :root {
@@ -16,10 +24,10 @@
   --sinal: #5f6b7a;
   --meio-fio: #e3e6ea;
   --meio-fio-forte: #c9cfd6;
-  --vermelhao: #a52a0c;
-  --vermelhao-escuro: #832207;
-  --agua: #dde4e9;
-  --canteiro: #e7ece7;
+  --vermelhao: #d2380f;
+  --vermelhao-escuro: #a52a0c;
+  --agua: #bfd8de;
+  --canteiro: #d3dcc6;
   --sinal-claro: #5f6b7a;
   --ok: #2e6b4f;
   --ok-fundo: #eef0f2;
@@ -28,15 +36,15 @@
   --erro: var(--vermelhao);
   --aviso-fundo: #f1f2f4;
 
-  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte: 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --t-micro: 0.75rem;
   --t-corpo: 0.8125rem;
   --t-lead: 0.9375rem;
   --t-h3: 1.0625rem;
   --t-h2: clamp(1.5rem, 2.6vw, 2rem);
-  --t-display: clamp(2rem, 4vw, 2.75rem);
+  --t-display: clamp(2.4rem, 4.6vw, 3.4rem);
 
-  --raio: 6px;
+  --raio: 12px;
   --raio-pequeno: 4px;
   --sombra: 0 1px 2px rgba(26, 29, 33, 0.06);
 

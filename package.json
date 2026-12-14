@@ -25,6 +25,7 @@
     "predev": "node scripts/vendor.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/overpass": "^5.3.1",
     "drizzle-orm": "^0.44.0",
     "hono": "^4.8.0",
     "maplibre-gl": "^5.24.1",
