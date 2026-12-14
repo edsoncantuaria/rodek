@@ -213,10 +213,7 @@
 .dd__botao .ico {
   width: 18px;
   height: 18px;
-  transition: transform var(--m-feedback) var(--curva);
-}
-.dd__botao[aria-expanded='true'] .ico {
-  transform: rotate(180deg);
+  flex: none;
 }
 .dd__lista {
   position: absolute;
