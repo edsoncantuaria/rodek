@@ -1,6 +1,8 @@
 name = "rodek"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
+workers_dev = true
+routes = [{ pattern = "rodek.edsondev.com.br", custom_domain = true }]
 compatibility_flags = ["nodejs_compat"]
 
 # Static pages. API routes and the dispatcher pages go through the Worker first (session check).
@@ -28,7 +30,8 @@ new_sqlite_classes = ["LiveHub"]
 [[d1_databases]]
 binding = "DB"
 database_name = "ronda-db"
+database_id = "500b3e60-7ad6-434e-b483-4b5b7a7a137a"
 migrations_dir = "migrations"
 
 [vars]
-APP_URL = "http://127.0.0.1:8861"
+APP_URL = "https://rodek.edsondev.com.br"
