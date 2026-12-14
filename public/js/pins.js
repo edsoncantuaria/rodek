@@ -1,9 +1,9 @@
 /* Pin shapes shared by both maps, the legend and the order panel, so one thing has one icon. */
 export const PINS = {
   courier: (letter) =>
-    `<path d="M0 0 C-14 -16 -16 -22 -16 -28 A16 16 0 1 1 16 -28 C16 -22 14 -16 0 0Z" fill="#a52a0c" stroke="#ffffff" stroke-width="2.5"/><circle cx="0" cy="-28" r="9" fill="#ffffff"/>${
+    `<path d="M0 0 C-14 -16 -16 -22 -16 -28 A16 16 0 1 1 16 -28 C16 -22 14 -16 0 0Z" fill="#d2380f" stroke="#ffffff" stroke-width="2.5"/><circle cx="0" cy="-28" r="9" fill="#ffffff"/>${
       letter
-        ? `<text x="0" y="-22.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="13" fill="#1a1d21">${letter}</text>`
+        ? `<text x="0" y="-22.5" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="600" font-size="13" fill="#1a1d21">${letter}</text>`
         : ''
     }`,
   store: () =>

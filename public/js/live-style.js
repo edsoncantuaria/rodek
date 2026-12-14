@@ -82,19 +82,19 @@ function layers(shapes, view) {
     { id: 'ground', type: 'background', paint: { 'background-color': shapes.background } },
     { id: 'blocks', type: 'fill', source: 'blocks', paint: { 'fill-color': ['get', 'color'] } },
     line('casing', 'streets', { 'line-color': '#d4d9de', 'line-width': unitWidth(view, 4) }),
-    line('streets', 'streets', { 'line-color': '#ffffff', 'line-width': unitWidth(view) }),
+    line('streets', 'streets', { 'line-color': '#2c323a', 'line-width': unitWidth(view) }),
     line('center', 'center', {
       'line-color': '#b9c1c9',
       'line-width': 1.5,
       'line-dasharray': [8, 8],
     }),
-    { id: 'river', type: 'fill', source: 'river', paint: { 'fill-color': '#dde4e9' } },
+    { id: 'river', type: 'fill', source: 'river', paint: { 'fill-color': '#1d3038' } },
     line('banks', 'river', { 'line-color': '#c3ced6', 'line-width': 2 }),
     line('bridge-casing', 'bridges', {
       'line-color': '#d4d9de',
       'line-width': unitWidth(view, 4),
     }),
-    line('bridges', 'bridges', { 'line-color': '#ffffff', 'line-width': unitWidth(view) }),
+    line('bridges', 'bridges', { 'line-color': '#2c323a', 'line-width': unitWidth(view) }),
     line('halo', 'plan', { 'line-color': '#ffffff', 'line-width': 11 }, round),
     line(
       'plan',
@@ -111,7 +111,7 @@ function layers(shapes, view) {
       'trail',
       'trail',
       {
-        'line-color': '#a52a0c',
+        'line-color': '#d2380f',
         'line-width': when(6, 4),
         'line-opacity': when(1, 0.55),
       },

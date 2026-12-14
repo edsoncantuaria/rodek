@@ -522,3 +522,26 @@
     font-size: 1.875rem;
   }
 }
+
+/* Diferenciação: asfalto dominante, placa de sinalização, vermelhão na rota e na ação */
+.landing { background: #14171a; color: #f6f8f7; }
+.landing .secao .lead, .landing .nota-contrato, .landing .priv__nota { color: #b9c2cb; }
+.landing .secao__cab .rotulo, .landing .rodape .rotulo, .landing .micro { color: #ff8a66; }
+.landing .eventos li { color: #8d97a3; border-bottom-color: #2c323a; }
+.landing .eventos li.passou, .landing .eventos li.atual { color: #f6f8f7; }
+.landing .trilha-eventos span { color: #8d97a3; }
+.landing .rodape { border-top-color: #2c323a; color: #b9c2cb; }
+.landing .rodape .marca { color: #f6f8f7; }
+.cartaz__titulo.placa--escura {
+  background: #14171a; color: #f6f8f7; border-color: #2c323a;
+  box-shadow: inset 0 0 0 3px #14171a, inset 0 0 0 4px #f6f8f7;
+}
+.cartaz__titulo .lead { color: #c7d0d9; }
+.landing .placa, .landing .chapa {
+  background: #f6f8f7; color: #14171a; border-color: #2c323a;
+  box-shadow: inset 0 0 0 3px #f6f8f7, inset 0 0 0 4px #9aa6b2;
+}
+.landing .cartaz__titulo.placa { background: #14171a; color: #f6f8f7; box-shadow: inset 0 0 0 3px #14171a, inset 0 0 0 4px #f6f8f7; }
+.landing .placa .rotulo, .landing .chapa .rotulo, .landing .placa .micro, .landing .chapa .micro { color: #a52a0c; }
+.landing .cartaz__nav .nav__entrar { background: #d2380f; color: #ffffff; }
+.landing .cartaz__nav .nav__entrar:hover { background: #a52a0c; }
