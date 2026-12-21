@@ -203,8 +203,14 @@
 .fila .abas button.aba--atraso {
   color: var(--erro);
 }
-.fila .abas button.aba--atraso .n {
-  color: var(--erro);
+.fila .abas button.aba--atraso .ponto {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: var(--erro);
+  vertical-align: 2px;
 }
 .lista {
   flex: 1;
