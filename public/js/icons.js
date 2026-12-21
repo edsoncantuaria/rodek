@@ -54,6 +54,12 @@ const ICONS = {
     '<rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M9 3v18" />\n  <path d="m16 15-3-3 3-3" />',
   expande:
     '<rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M9 3v18" />\n  <path d="m14 9 3 3-3 3" />',
+  navvivo:
+    '<path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" />\n  <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" />\n  <circle cx="12" cy="9" r="2" />\n  <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" />\n  <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" />\n  <path d="M9.5 18h5" />\n  <path d="m8 22 4-11 4 11" />',
+  navhistorico:
+    '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />\n  <path d="M3 3v5h5" />\n  <path d="M12 7v5l4 2" />',
+  navequipe:
+    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />\n  <path d="M16 3.128a4 4 0 0 1 0 7.744" />\n  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />\n  <circle cx="9" cy="7" r="4" />',
   logo: '<path d="M11 21.7 4.3 17.9a2 2 0 0 1-1-1.7V7.8a2 2 0 0 1 1-1.7l6.7-3.8a2 2 0 0 1 2 0l6.7 3.8a2 2 0 0 1 1 1.7v8.4a2 2 0 0 1-1 1.7L13 21.7a2 2 0 0 1-2 0Z"/><path d="m15 10-4 4"/><path d="m11 14-2.5-2.5"/>',
 };
 

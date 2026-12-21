@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-i18n="board.title">Painel ao vivo — Rodek</title>
-    <meta name="theme-color" content="#17242e" />
+    <meta name="theme-color" content="#f4f7f9" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="vendor/maplibre-gl.css" />
@@ -27,25 +27,35 @@
             ><span data-marca></span>Rodek</a
           >
           <nav class="nav" data-i18n-attr="aria-label:nav.label">
-            <a href="painel.html" aria-current="page" data-i18n="nav.live">Ao vivo</a>
-            <a href="historico.html" data-i18n="nav.history">Histórico</a>
-            <a href="equipe.html" data-i18n="nav.team">Equipe</a>
+            <a href="painel.html" aria-current="page"
+              ><span data-ico="navvivo"></span><span data-i18n="nav.live">Ao vivo</span></a
+            >
+            <a href="historico.html"
+              ><span data-ico="navhistorico"></span
+              ><span data-i18n="nav.history">Histórico</span></a
+            >
+            <a href="equipe.html"
+              ><span data-ico="navequipe"></span><span data-i18n="nav.team">Equipe</span></a
+            >
           </nav>
-          <span class="menu-wrap"
-            ><button
-              class="btn btn--icone"
-              id="menu-conta"
-              type="button"
-              data-i18n-attr="aria-label:board.moreQueue"
-            ></button
-          ></span>
+          <div class="topo__lado">
+            <span class="conexao" id="conexao" data-estado="connecting" role="status"
+              ><i aria-hidden="true"></i><span id="conexao-txt"></span
+            ></span>
+            <span class="menu-wrap"
+              ><button
+                class="btn btn--icone"
+                id="menu-conta"
+                type="button"
+                data-i18n-attr="aria-label:board.moreQueue"
+              ></button
+            ></span>
+          </div>
         </header>
 
         <section class="fila chapa" aria-labelledby="t-fila">
           <div class="fila__topo">
-            <h1 id="t-fila">
-              <span data-i18n="board.queue">Fila</span> <span class="micro num" id="n-fila"></span>
-            </h1>
+            <h1 id="t-fila"><span data-i18n="board.queue">Fila</span></h1>
             <div class="acoes">
               <button
                 class="btn btn--acao btn--pequeno"
@@ -115,9 +125,6 @@
                 Replay
               </button>
             </div>
-            <span class="conexao" id="conexao" data-estado="connecting" role="status"
-              ><i aria-hidden="true"></i><span id="conexao-txt"></span
-            ></span>
           </div>
           <div class="velocidade">
             <div class="abas" role="group" id="vel" data-i18n-attr="aria-label:replay.speed">

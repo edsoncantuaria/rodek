@@ -38,6 +38,9 @@ const MAP = {
   baixar: 'download',
   colapsa: 'panel-left-close',
   expande: 'panel-left-open',
+  navvivo: 'radio-tower',
+  navhistorico: 'history',
+  navequipe: 'users',
 };
 
 // Ícone próprio do produto: PackageCheck do lucide com o check desenhado em traço duplo e corpo

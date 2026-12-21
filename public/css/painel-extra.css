@@ -17,7 +17,7 @@
   border-color: var(--meio-fio-forte);
 }
 
-/* estado da conexão ao vivo, ao lado de Tempo real */
+/* estado da conexão ao vivo, no topo do sistema, à direita */
 .replay__modo {
   display: flex;
   align-items: center;

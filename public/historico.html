@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-i18n="history.title">Histórico — Rodek</title>
-    <meta name="theme-color" content="#17242e" />
+    <meta name="theme-color" content="#f4f7f9" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="vendor/maplibre-gl.css" />
     <link rel="stylesheet" href="css/tokens.css" />
@@ -25,17 +25,22 @@
             ><span data-marca></span>Rodek</a
           >
           <nav class="nav" data-i18n-attr="aria-label:nav.label">
-            <a href="painel.html" data-i18n="nav.live">Ao vivo</a>
-            <a href="historico.html" aria-current="page" data-i18n="nav.history">Histórico</a>
-            <a href="equipe.html" data-i18n="nav.team">Equipe</a>
+            <a href="painel.html"
+              ><span data-ico="navvivo"></span><span data-i18n="nav.live">Ao vivo</span></a
+            >
+            <a href="historico.html" aria-current="page"
+              ><span data-ico="navhistorico"></span
+              ><span data-i18n="nav.history">Histórico</span></a
+            >
+            <a href="equipe.html"
+              ><span data-ico="navequipe"></span><span data-i18n="nav.team">Equipe</span></a
+            >
           </nav>
         </header>
 
         <section class="fila chapa" aria-labelledby="t-fila">
           <div class="fila__topo">
-            <h1 id="t-fila">
-              <span data-i18n="history.heading"></span> <span class="micro num" id="n-fila"></span>
-            </h1>
+            <h1 id="t-fila"><span data-i18n="history.heading"></span></h1>
             <div class="acoes">
               <button
                 class="btn btn--pequeno"

@@ -17,7 +17,7 @@
     "Golos Text (variável, interface)"
   ],
   "forma": "folha operacional hairline raio 6 sem sombra difusa nem filete interno; pinos de parada: marcador quadrado arredondado (coleta), alvo circular (entrega) e gota contida azul-rota (entregador) — fim da placa de sinalização e do pino gota vermelhão",
-  "navegacao": "faixa superior fina tinta #17242E com destinos em texto sem contadores + grade operacional de três zonas: fila colapsável à esquerda (estado persistido), mapa claro ao centro, detalhe sob demanda à direita; celular com a fila em folha inferior sobre o mapa e folha inferior no app do entregador",
+  "navegacao": "faixa superior fina papel-frio #F4F7F9 com logo e destinos em ícone lucide+rótulo à esquerda, ponto de conexão sem número e menu próprio à direita, sem contadores em faixa, abas ou filtros + grade operacional de três zonas: fila colapsável à esquerda (estado persistido), mapa claro ao centro, detalhe sob demanda à direita; celular com a fila em folha inferior sobre o mapa e folha inferior no app do entregador",
   "anti_padrao": [
     "mapa noturno desenhado",
     "placa de sinalização com filete",
@@ -26,6 +26,6 @@
     "cards SaaS clarinhos repetidos"
   ],
   "campo": "papel frio azulado dominante no trabalho, faixa tinta-azulada fina na landing e no topo do sistema, azul-rota contido em ação/rota/foco; mapa claro sóbrio com atribuição",
-  "layout": "Quadro de rotas do turno: faixa superior fina tinta em largura total + grade de três zonas (fila colapsável / mapa claro / detalhe sob demanda); landing em faixa tinta com prova de interface real do painel e foto real de rua (CC0), prova interativa da regra do código de 4 dígitos",
+  "layout": "Quadro de rotas do turno: faixa superior fina papel-frio em largura total + grade de três zonas (fila colapsável / mapa claro / detalhe sob demanda); landing em faixa tinta com prova de interface real do painel e foto real de rua (CC0), prova interativa da regra do código de 4 dígitos",
   "movimento": "os 4 dígitos do código assentam como tambor escalonado (padrão digit-roll do 60fps.design reescrito em CSS, nada copiado) e a folha de detalhe desliza da borda (padrão drawer/sheet do transitions.dev reescrito); reduced-motion mostra o estado final estático"
 }

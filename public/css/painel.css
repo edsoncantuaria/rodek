@@ -1,4 +1,4 @@
-/* Rodek — painel de despacho: faixa tinta no topo, grade de três zonas, mapa claro ao centro */
+/* Rodek — painel de despacho: faixa clara papel-frio no topo, grade de três zonas, mapa claro ao centro */
 :root {
   --col-esq: 416px;
   --col-dir: 364px;
@@ -9,7 +9,8 @@
   overflow: hidden;
 }
 
-/* faixa superior fina tinta: destinos em texto, sem contadores */
+/* faixa superior fina papel-frio: logo e destinos em ícone+rótulo à esquerda,
+ * conexão (ponto sem número) e menu próprio à direita, sem contadores */
 .topo {
   position: fixed;
   z-index: 20;
@@ -18,15 +19,20 @@
   top: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   height: var(--faixa);
   padding: 0 var(--e3);
-  background: var(--tinta);
-  color: var(--chapa);
+  background: var(--concreto);
+  color: var(--asfalto);
   border: 0;
   border-radius: 0;
-  border-bottom: 1px solid var(--tinta-2);
+  border-bottom: 1px solid var(--meio-fio);
+}
+.topo__lado {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 @media (max-width: 640px) {
   .topo {
@@ -34,12 +40,35 @@
     gap: 4px;
   }
   .topo .nav {
+    min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .topo .nav a {
+    gap: 5px;
     padding: 0 8px;
     font-size: var(--t-micro);
+  }
+  .topo .nav a .ico {
+    width: 14px;
+    height: 14px;
+  }
+  .topo__lado {
+    gap: 4px;
+  }
+  /* ponto de status fala por si; o texto segue para leitores de tela */
+  .conexao {
+    min-height: 36px;
+    padding: 0 9px;
+  }
+  .conexao #conexao-txt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 .topo .nav {
@@ -50,16 +79,23 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 7px;
   min-height: 44px;
   padding: 0 10px;
   text-decoration: none;
   font-weight: 600;
-  color: #b9c6d0;
+  color: var(--sinal);
   white-space: nowrap;
 }
+.topo .nav a .ico {
+  color: var(--sinal);
+}
 .topo .nav a[aria-current='page'] {
-  color: #fff;
+  color: var(--asfalto);
   font-weight: 600;
+}
+.topo .nav a[aria-current='page'] .ico {
+  color: var(--rota);
 }
 .topo .nav a[aria-current='page']::after {
   content: '';
@@ -71,7 +107,10 @@
   background: var(--rota);
 }
 .topo .nav a:hover {
-  color: #fff;
+  color: var(--asfalto);
+}
+.topo .nav a:hover .ico {
+  color: var(--asfalto);
 }
 
 .coluna-esq {
@@ -567,7 +606,7 @@
   gap: 12px;
   align-items: center;
 }
-/* Replay só existe em Replay; em Tempo real ficam só play/pausa + conexão; sem pedido, a barra some. */
+/* Replay só existe em Replay; em Tempo real fica só play/pausa (a conexão vive no topo); sem pedido, a barra some. */
 .replay[data-modo='vazio'] {
   display: none;
 }

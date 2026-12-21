@@ -145,7 +145,7 @@ test('live mode shows only play and connection; legend opens as a popover', asyn
   await expect(page.locator('#legenda')).toBeVisible();
   await page.locator('#legenda-btn').click();
   await expect(page.locator('#legenda')).toBeHidden();
-  // Pedido atribuido = ao vivo: so play/pausa + conexao na barra.
+  // Pedido atribuido = ao vivo: play/pausa na barra; conexao vive no topo.
   await page.getByRole('button', { name: 'Novo pedido' }).click();
   await fillOrder(page);
   await page.getByRole('button', { name: 'Criar pedido' }).click();

@@ -33,7 +33,6 @@ export function renderQueue(newId) {
     ([key, label]) =>
       `<button type="button" data-f="${key}" data-tip="${esc(t(label))}"${key === 'atraso' && c.atraso > 0 ? ' class="aba--atraso"' : ''} aria-pressed="${S.filter === key}">${t(label)}${key === 'atraso' && c.atraso > 0 ? `<span class="ponto" aria-hidden="true"></span>` : ''}</button>`,
   ).join('');
-  $('#n-fila').textContent = c.ativos;
   const rows = visible();
   const ul = $('#lista');
   if (!rows.length) {

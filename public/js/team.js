@@ -41,7 +41,6 @@ function renderList() {
   const rows = couriers.filter(
     (c) => !q || norm(`${c.name} ${t(`vehicle.${c.vehicle}`)}`).includes(norm(q)),
   );
-  $('#n-fila').textContent = rows.length;
   $('#lista').innerHTML = rows.length
     ? rows
         .map((c) => {

@@ -252,4 +252,6 @@ export function boot() {
   applyStatic();
   initInfos();
   for (const node of document.querySelectorAll('[data-marca]')) node.innerHTML = logoMark();
+  for (const node of document.querySelectorAll('[data-ico]'))
+    node.innerHTML = icon(node.dataset.ico);
 }

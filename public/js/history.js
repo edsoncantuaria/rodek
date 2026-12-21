@@ -39,7 +39,6 @@ const chargeHtml = () =>
     : '';
 
 function renderList() {
-  $('#n-fila').textContent = items.length;
   const avg = items.length
     ? Math.round(items.reduce((sum, o) => sum + o.durationMin, 0) / items.length)
     : 0;

@@ -63,6 +63,25 @@ test('the queue searches, filters and shows the empty state', async ({ page }, i
   clean();
 });
 
+test('the top band shows icon+label destinations, a count-free connection status and no queue counter', async ({
+  page,
+}, info) => {
+  const clean = watch(page, info);
+  await signIn(page);
+  await page.goto('/painel.html');
+  const nav = page.locator('.topo .nav');
+  await expect(nav.locator('a svg')).toHaveCount(3);
+  await expect(nav.locator('a').first()).toContainText('Ao vivo');
+  // conexão no topo: ponto + texto, sem número
+  const conn = page.locator('.topo #conexao');
+  await expect(conn).toBeVisible();
+  await expect(conn).not.toContainText(/\d/);
+  // fila sem contador no cabeçalho (o número não mora na navegação)
+  await expect(page.locator('#t-fila')).not.toContainText(/\d/);
+  await expect(page.locator('#n-fila')).toHaveCount(0);
+  clean();
+});
+
 test('the interface switches to English and Spanish', async ({ page }) => {
   await page.goto('/entrar.html');
   await page.locator('#idioma > button').click();
