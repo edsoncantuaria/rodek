@@ -20,10 +20,6 @@ export default {
   'land.ctaApp': 'See the courier app',
   'land.provaAlt': 'The Rodek board with the order queue, the light map and the delivery detail',
   'land.provaCap': 'Live board: queue, map and detail in three zones.',
-  'land.fotoAlt':
-    'A courier on a bicycle with a large yellow delivery backpack leaving a store on a street corner',
-  'land.fotoCap':
-    'A person with the delivery backpack on the street: the Rodek tracks only that leg.',
   'land.dk': 'The real rule',
   'land.dh': 'A delivery only closes with the right code.',
   'land.dp':

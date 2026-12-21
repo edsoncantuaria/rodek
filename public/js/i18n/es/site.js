@@ -21,10 +21,6 @@ export default {
   'land.provaAlt':
     'Panel de Rodek con la fila de pedidos, el mapa claro y el detalle de la entrega',
   'land.provaCap': 'Panel en vivo: fila, mapa y detalle en tres zonas.',
-  'land.fotoAlt':
-    'Repartidor en bicicleta con mochila térmica amarilla saliendo de una tienda en una esquina',
-  'land.fotoCap':
-    'Una persona con la mochila de entrega en la calle: Rodek acompaña solo ese tramo.',
   'land.dk': 'La regla real',
   'land.dh': 'La entrega solo se cierra con el código correcto.',
   'land.dp':

@@ -20,9 +20,6 @@ export default {
   'land.ctaApp': 'Ver o app do entregador',
   'land.provaAlt': 'Painel do Rodek com a fila de pedidos, o mapa claro e o detalhe da entrega',
   'land.provaCap': 'Painel ao vivo: fila, mapa e detalhe em três zonas.',
-  'land.fotoAlt':
-    'Entregador de bicicleta com mochila térmica amarela saindo de uma loja em uma esquina',
-  'land.fotoCap': 'Uma pessoa com a mochila de entrega, na rua: o Rodek acompanha só esse trecho.',
   'land.dk': 'A regra real',
   'land.dh': 'A entrega só fecha com o código certo.',
   'land.dp':

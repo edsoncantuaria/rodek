@@ -170,7 +170,7 @@ Tras el primer despliegue, registra los webhooks en los proveedores (URLs en la 
 
 [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CHANGELOG.md](CHANGELOG.md)
 
-MIT. Las fuentes Geologica y Golos Text usan la SIL Open Font License; los íconos vienen del paquete lucide-static (ISC); MapLibre GL JS es BSD-3-Clause. La foto de la página inicial es de Nilo Velez (WordPress Photo Directory, CC0).
+MIT. Las fuentes Geologica y Golos Text usan la SIL Open Font License; los íconos vienen del paquete lucide-static (ISC); MapLibre GL JS es BSD-3-Clause.
 
 <div align="center">
 
