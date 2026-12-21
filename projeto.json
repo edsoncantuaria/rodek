@@ -17,7 +17,7 @@
     "Golos Text (variável, interface)"
   ],
   "forma": "folha operacional hairline raio 6 sem sombra difusa nem filete interno; pinos de parada: marcador quadrado arredondado (coleta), alvo circular (entrega) e gota contida azul-rota (entregador) — fim da placa de sinalização e do pino gota vermelhão",
-  "navegacao": "faixa superior fina tinta #17242E com destinos em texto sem contadores + grade operacional de três zonas: fila colapsável à esquerda (estado persistido), mapa claro ao centro, detalhe sob demanda à direita; celular com abas inferiores próprias e folha inferior no app do entregador",
+  "navegacao": "faixa superior fina tinta #17242E com destinos em texto sem contadores + grade operacional de três zonas: fila colapsável à esquerda (estado persistido), mapa claro ao centro, detalhe sob demanda à direita; celular com a fila em folha inferior sobre o mapa e folha inferior no app do entregador",
   "anti_padrao": [
     "mapa noturno desenhado",
     "placa de sinalização com filete",

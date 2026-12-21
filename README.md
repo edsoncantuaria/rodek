@@ -207,7 +207,7 @@ After the first deploy, register the provider webhooks (URLs in the table above)
 
 [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CHANGELOG.md](CHANGELOG.md)
 
-MIT. The Overpass font is under the SIL Open Font License; MapLibre GL JS is BSD-3-Clause.
+MIT. The Geologica and Golos Text fonts are under the SIL Open Font License; the icons come from the lucide-static package (ISC); MapLibre GL JS is BSD-3-Clause. The photo on the landing page is by Nilo Velez (WordPress Photo Directory, CC0).
 
 <div align="center">
 
