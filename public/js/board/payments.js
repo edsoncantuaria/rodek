@@ -10,9 +10,11 @@ import { S } from './state.js';
 
 const enabled = () => !!S.payments?.enabled;
 
-/** Block in the inspector body: what the fee is and how much was already paid. */
+/** Block in the inspector body: what the fee is and how much was already paid.
+ * Canceled orders keep showing what was already paid: the money was charged and stays put. */
 export function chargeHtml(o) {
-  if (!enabled() || o.storedStatus === 'canceled') return '';
+  if (!enabled()) return '';
+  if (o.storedStatus === 'canceled' && !(o.paidCents > 0)) return '';
   const { feeCents, currency } = S.payments;
   const paid = Math.min(o.paidCents ?? 0, feeCents);
   const line =
@@ -43,11 +45,17 @@ export function openCharge(order, done) {
     body: `<p>${t('pay.intro', { fee: money(feeCents, currency) })}</p>
       <form id="form-cobranca" novalidate>
         <div class="campo"><span class="campo__rotulo">${t('pay.method')}</span>
-          <label class="check"><input type="radio" name="pay-method" value="pix" checked><span>${t('pay.pix')}</span></label>
-          <label class="check"><input type="radio" name="pay-method" value="card"><span>${t('pay.card')}</span></label></div>
+          <div class="segmentado" role="group" aria-label="${t('pay.method')}">
+            <button type="button" data-m="pix" aria-pressed="true">${t('pay.pix')}</button>
+            <button type="button" data-m="card" aria-pressed="false">${t('pay.card')}</button>
+          </div></div>
         <div class="campo"><label for="pay-parcelas">${t('pay.installments')}</label><div id="pay-parcelas"></div></div>
         <div class="campo"><label for="pay-amount">${t('pay.amount')} <span class="micro">(${t('pay.partialHint')})</span></label>
-          <input id="pay-amount" name="pay-amount" type="number" min="0.5" step="0.01" max="${(remaining / 100).toFixed(2)}" value="${(remaining / 100).toFixed(2)}" required>
+          <div class="passo">
+            <button type="button" class="btn btn--icone" data-passo="-1" aria-label="-1"></button>
+            <input id="pay-amount" name="pay-amount" type="number" inputmode="decimal" min="0.5" step="0.01" max="${(remaining / 100).toFixed(2)}" value="${(remaining / 100).toFixed(2)}" required>
+            <button type="button" class="btn btn--icone" data-passo="1" aria-label="+1"></button>
+          </div>
           <span class="erro"></span></div></form>`,
     actions: [
       { label: t('common.cancel') },
@@ -55,7 +63,7 @@ export function openCharge(order, done) {
         label: t('pay.charge'),
         primary: true,
         run: async (box) => {
-          const method = box.querySelector('[name="pay-method"]:checked')?.value ?? 'pix';
+          const method = box.querySelector('.segmentado [aria-pressed="true"]')?.dataset.m ?? 'pix';
           const reais = Number(box.querySelector('#pay-amount').value);
           if (!(reais >= 0.5) || Math.round(reais * 100) > remaining)
             return (box.querySelector('#pay-amount').focus(), false);
@@ -77,11 +85,31 @@ export function openCharge(order, done) {
   });
   m.el.querySelector('#pay-parcelas').appendChild(installments.el);
   const sync = () => (installments.el.hidden = methodOf(m.el) !== 'card');
-  m.el.querySelectorAll('[name="pay-method"]').forEach((r) => r.addEventListener('change', sync));
+  m.el.querySelectorAll('.segmentado [data-m]').forEach((b) =>
+    b.addEventListener('click', () => {
+      m.el
+        .querySelectorAll('.segmentado [data-m]')
+        .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      sync();
+    }),
+  );
+  m.el.querySelectorAll('[data-passo]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const input = m.el.querySelector('#pay-amount');
+      const next = Math.min(
+        remaining / 100,
+        Math.max(0.5, Number(input.value) + Number(b.dataset.passo)),
+      );
+      input.value = next.toFixed(2);
+    }),
+  );
+  m.el.querySelector('[data-passo="-1"]').innerHTML = icon('zoommenos');
+  m.el.querySelector('[data-passo="1"]').innerHTML = icon('zoommais');
   sync();
 }
 
-const methodOf = (box) => box.querySelector('[name="pay-method"]:checked')?.value ?? 'pix';
+const methodOf = (box) =>
+  box.querySelector('.segmentado [aria-pressed="true"]')?.dataset.m ?? 'pix';
 
 /** What the dispatcher sees after the charge is created: Pix code or the hosted checkout. */
 function paymentReady(payment, order) {

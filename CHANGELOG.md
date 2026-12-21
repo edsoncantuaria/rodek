@@ -1,10 +1,19 @@
 # Changelog
 
+## Renovação visual — 2026-12-21
+
+- Identidade nova "quadro de rotas do turno": papel frio `#EDF1F4`, faixa tinta `#17242E`, azul-rota `#1D6FB8` só em ação, rota e foco; fontes Geologica e Golos Text embutidas; raio máximo 6px, sem sombra decorativa.
+- Ícones do pacote lucide-static (gerados por `scripts/icons.mjs`), logo PackageCheck; fim dos ícones e do logo desenhados à mão, da placa de sinalização e do mapa noturno.
+- Landing nova com foto real CC0 (Nilo Velez, WordPress Photo Directory), prova de interface do painel e prova interativa do código de 4 dígitos.
+- Painel em três zonas: fila colapsável com estado persistido, mapa claro com atribuição, detalhe sob demanda. Abas da fila sem contador, salvo o de atrasados.
+- Corrigido: foco do controle de replay e aba de atrasados usavam uma variável CSS inexistente; cancelar um pedido já parcialmente pago passa a mostrar o valor pago; tema do Flutter com diálogo próprio.
+- Teste de jornada novo (`e2e/journey.spec.ts`): foto do entregador, atribuição, coleta, cobrança parcial, cancelamento preservando o pago, CSV e novo login.
+- Capturas, GIF, og e READMEs regenerados.
+
 ## Diferenciação visual — 2026-12-13
 
 - Mapa noturno de asfalto (quarteirões escuros, rio água-mapa, canteiros), landing em campo asfalto com placas de sinalização de filete interno, vermelhão `#D2380F` na rota e na ação, fonte Overpass.
 - Capturas regeneradas e `projeto.json` criado.
-
 
 ## Unreleased
 

@@ -4,6 +4,8 @@ export default {
   'board.newOrder': 'New order',
   'board.newFirstOrder': 'Create the first order',
   'board.moreQueue': 'More queue options',
+  'board.collapse': 'Collapse the queue and give the map room',
+  'board.expand': 'Expand the queue',
   'board.toggleSheet': 'Collapse or expand the list',
   'board.toggleDetail': 'Collapse or expand the detail',
   'board.searchLabel': 'Search order, customer or courier',

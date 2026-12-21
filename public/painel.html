@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-i18n="board.title">Painel ao vivo — Rodek</title>
-    <meta name="theme-color" content="#14171a" />
+    <meta name="theme-color" content="#17242e" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="vendor/maplibre-gl.css" />
@@ -31,6 +31,14 @@
             <a href="historico.html" data-i18n="nav.history">Histórico</a>
             <a href="equipe.html" data-i18n="nav.team">Equipe</a>
           </nav>
+          <span class="menu-wrap"
+            ><button
+              class="btn btn--icone"
+              id="menu-conta"
+              type="button"
+              data-i18n-attr="aria-label:board.moreQueue"
+            ></button
+          ></span>
         </header>
 
         <section class="fila chapa" aria-labelledby="t-fila">
@@ -48,14 +56,7 @@
               >
                 Novo pedido
               </button>
-              <span class="menu-wrap"
-                ><button
-                  class="btn btn--icone"
-                  id="menu-fila"
-                  type="button"
-                  data-i18n-attr="aria-label:board.moreQueue"
-                ></button
-              ></span>
+              <button class="btn btn--icone colapsa-fila" id="colapsa-fila" type="button"></button>
               <button
                 class="btn btn--icone folha-alca"
                 id="alca-fila"

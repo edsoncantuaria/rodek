@@ -30,6 +30,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   fonts:
-    - family: Overpass
+    - family: Geologica
       fonts:
-        - asset: assets/fonts/Overpass.ttf
+        - asset: assets/fonts/Geologica-Regular.ttf
+        - asset: assets/fonts/Geologica-SemiBold.ttf
+          weight: 600

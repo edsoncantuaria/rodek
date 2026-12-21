@@ -103,11 +103,12 @@ export function updatePositions() {
 
 function margins() {
   const rect = (s) => $(s).getBoundingClientRect();
+  const inspectorVisible = $('#inspetor').childElementCount > 0;
   if (!small())
     return {
       e: rect('.fila').right + 16,
-      d: innerWidth - rect('#inspetor').left + 16,
-      t: 16,
+      d: inspectorVisible ? innerWidth - rect('#inspetor').left + 16 : 16,
+      t: rect('.topo').bottom + 16,
       b: innerHeight - rect('.replay').top + 12,
     };
   const sheet = document.body.dataset.vista === 'fila' ? rect('.fila') : rect('#inspetor');

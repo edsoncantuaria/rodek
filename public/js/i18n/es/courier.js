@@ -40,7 +40,8 @@ export default {
   'app.expected': 'Previsto',
   'app.orderNote': 'Obs. del pedido',
   'app.arrived': 'Confirmar llegada',
-  'app.pausedNote': 'Uso compartido en pausa. El despacho no ve la ubicación y el pedido sigue asignado.',
+  'app.pausedNote':
+    'Uso compartido en pausa. El despacho no ve la ubicación y el pedido sigue asignado.',
   'app.queuedPoints': '{n} puntos',
   'app.queuedBody': 'Se envían en cuanto vuelva la red; no se pierde nada.',
   'app.call': 'Llamar',

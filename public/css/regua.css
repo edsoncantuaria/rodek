@@ -62,11 +62,11 @@ input[type='range']:focus-visible {
   outline: none;
 }
 input[type='range']:focus-visible::-webkit-slider-thumb {
-  outline: 3px solid var(--vermelhao);
+  outline: 3px solid var(--rota);
   outline-offset: 2px;
 }
 input[type='range']:focus-visible::-moz-range-thumb {
-  outline: 3px solid var(--vermelhao);
+  outline: 3px solid var(--rota);
   outline-offset: 2px;
 }
 .replay__trilho {

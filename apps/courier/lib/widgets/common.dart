@@ -75,7 +75,7 @@ class Notice extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: warning ? const Color(0xFFF5E8C8) : Tone.concrete,
+        color: warning ? const Color(0xFFF7F0DD) : Tone.concrete,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(

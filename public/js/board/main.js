@@ -7,6 +7,7 @@ import { createMap } from '../live-map.js';
 import { pinIcon } from '../pins.js';
 import { boot, icon, menu, toast } from '../ui.js';
 import { progressOf } from '../geo.js';
+import { wireCollapse } from '../colapso.js';
 import { accountItems } from './account.js';
 import { assign, cancelOrder, newOrder } from './actions.js';
 import { openCharge } from './payments.js';
@@ -153,9 +154,14 @@ function wireChrome() {
   $('#legenda-btn').innerHTML = icon('info');
   $('#banner-ico').innerHTML = icon('semsinal');
   $('#alca-fila').innerHTML = icon('baixo');
-  $('#menu-fila').innerHTML = icon('menu');
+  $('#menu-conta').innerHTML = icon('menu');
+  wireCollapse(
+    $('#colapsa-fila'),
+    { fechar: t('board.collapse'), abrir: t('board.expand') },
+    frame,
+  );
   legend();
-  menu($('#menu-fila'), () => [
+  menu($('#menu-conta'), () => [
     ...LANGS.map(([code, name]) => ({
       label: name,
       icon: code === lang ? 'ok' : 'mundo',

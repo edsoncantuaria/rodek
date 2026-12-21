@@ -22,9 +22,10 @@ dispatches from a computer and couriers work from their phones. The demo data is
 
 ## Not in the product
 
-- No payments and no price calculation.
-- No route optimisation: routes are drawn on the street grid, and ETA uses a fixed speed per vehicle.
-- No address search: the destination is chosen by neighbourhood inside the fictional city.
-- No store management screen: pickup stores come from the sample catalogue.
+- No route optimisation: the planned route is the simple L-shaped line between pickup and drop-off,
+  and ETA uses a fixed speed per vehicle.
 - One dispatcher user per business; there are no roles.
 - No messaging with the customer. Calls use the phone's dialer.
+- No delivery windows: the promise is 30 minutes from creation, so there is no rescheduling.
+- Tiles, geocoding, e-mail and the payment providers depend on what each deployment configures by
+  environment; without them the feature fails visibly instead of pretending to work.

@@ -64,7 +64,7 @@ Abre <http://localhost:8861> y crea la cuenta de tu operación en la pantalla de
 | Cola sin conexión                  | apaga la red en la pestaña del repartidor, muévete y vuelve a encenderla |
 | Entrega confirmada con código      | falla el código: los intentos cuentan y el tercero bloquea               |
 | Portabilidad                       | menú de la cuenta → exportar; historial → CSV                            |
-| Overpassfaz en EN, PT-BR y ES         | menú de la cuenta en el panel                                            |
+| Interfaz en EN, PT-BR y ES         | menú de la cuenta en el panel                                            |
 
 ## Qué valida
 
@@ -170,7 +170,7 @@ Tras el primer despliegue, registra los webhooks en los proveedores (URLs en la 
 
 [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CHANGELOG.md](CHANGELOG.md)
 
-MIT. La fuente Overpass usa la SIL Open Font License; MapLibre GL JS es BSD-3-Clause.
+MIT. Las fuentes Geologica y Golos Text usan la SIL Open Font License; los íconos vienen del paquete lucide-static (ISC); MapLibre GL JS es BSD-3-Clause. La foto de la página inicial es de Nilo Velez (WordPress Photo Directory, CC0).
 
 <div align="center">
 

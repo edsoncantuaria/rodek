@@ -87,14 +87,14 @@ function encodeGif(frames) {
 async function socialPreview(browser) {
   const { context, page } = await open(browser, 'en-US', { width: 1280, height: 640 });
   const board = readFileSync(`${OUT}/board-en.png`).toString('base64');
-  const font = readFileSync('public/fonts/inter-latin-wght-normal.woff2').toString('base64');
+  const font = readFileSync('public/fonts/geologica-latin-wght-normal.woff2').toString('base64');
   await page.setContent(`<style>
     @font-face{font-family:o;src:url(data:font/woff2;base64,${font})}
-    body{margin:0;width:1280px;height:640px;overflow:hidden;background:#ffffff;color:#1a1d21;font-family:o}
+    body{margin:0;width:1280px;height:640px;overflow:hidden;background:#edf1f4;color:#16222b;font-family:o}
     h1{margin:40px 64px 0;font-size:40px;line-height:1.1;font-weight:600}
-    p{margin:10px 64px 0;font-size:20px;color:#5f6b7a}
-    img{display:block;width:1152px;margin:28px 64px 0;border:1px solid #e3e6ea;border-radius:6px}
-  </style><h1>Rodek</h1><p>Dispatch on the map, deliver at the door.</p>
+    p{margin:10px 64px 0;font-size:20px;color:#5c6b78}
+    img{display:block;width:1152px;margin:28px 64px 0;border:1px solid #b9c4cd;border-radius:6px}
+  </style><h1>Rodek</h1><p>The whole delivery shift on one board.</p>
   <img src="data:image/png;base64,${board}">`);
   await page.waitForTimeout(300);
   await page.screenshot({ path: 'public/assets/og.png' });
