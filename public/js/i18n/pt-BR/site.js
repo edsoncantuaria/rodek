@@ -33,11 +33,13 @@ export default {
   'land.dS3': 'Coleta confirmada, rota aberta',
   'land.dS4': 'Código de 4 dígitos na porta',
   'land.dS5': 'Entregue, com recibo',
-  'land.dE1': 'O pedido R-2042 entra na fila com cliente, endereço geocodificado e janela de 30 minutos.',
+  'land.dE1':
+    'O pedido R-2042 entra na fila com cliente, endereço geocodificado e janela de 30 minutos.',
   'land.dE2':
     'O entregador mais perto recebe o pedido; trocar de entregador em cima da hora avisa conflito.',
   'land.dE3': 'O app confirma a coleta segurando o botão. A posição começa a ser enviada só agora.',
-  'land.dE4': 'O cliente passa o código de 4 dígitos. Código errado conta tentativa; na terceira, o pedido trava.',
+  'land.dE4':
+    'O cliente passa o código de 4 dígitos. Código errado conta tentativa; na terceira, o pedido trava.',
   'land.dE5': 'Código conferido, entrega fechada. A taxa vira cobrança real e recibo no histórico.',
   'land.dNext': 'Próximo passo',
   'land.dStart': 'Começar a demo',

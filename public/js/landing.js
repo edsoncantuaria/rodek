@@ -44,8 +44,7 @@ function demo(city) {
 
   const passos = $('#passos');
   passos.innerHTML = STEPS.map(
-    (key, i) =>
-      `<li data-i="${i}"><i class="num">${i + 1}</i><span>${t(key)}</span></li>`,
+    (key, i) => `<li data-i="${i}"><i class="num">${i + 1}</i><span>${t(key)}</span></li>`,
   ).join('');
 
   const avancar = $('#demo-avancar');

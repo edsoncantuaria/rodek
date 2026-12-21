@@ -47,7 +47,11 @@ export function createListDetail(cfg) {
     const box = cfg.box(state.sel);
     if (box) map.camera(box, margins(), 1.5);
   };
-  wireCollapse($('#colapsa-fila'), { fechar: t('board.collapse'), abrir: t('board.expand') }, frame);
+  wireCollapse(
+    $('#colapsa-fila'),
+    { fechar: t('board.collapse'), abrir: t('board.expand') },
+    frame,
+  );
   const view = (v) => {
     document.body.dataset.vista = v;
     document.body.dataset.folha = 'alta';

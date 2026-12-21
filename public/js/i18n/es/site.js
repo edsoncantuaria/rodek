@@ -18,7 +18,8 @@ export default {
     'El panel muestra la fila y a cada repartidor en el mapa, en vivo. La app del repartidor confirma la recolección, sigue la ruta y cierra la entrega con el código de 4 dígitos del cliente. Hecho para operaciones pequeñas.',
   'land.ctaBoard': 'Abrir el panel',
   'land.ctaApp': 'Ver la app del repartidor',
-  'land.provaAlt': 'Panel de Rodek con la fila de pedidos, el mapa claro y el detalle de la entrega',
+  'land.provaAlt':
+    'Panel de Rodek con la fila de pedidos, el mapa claro y el detalle de la entrega',
   'land.provaCap': 'Panel en vivo: fila, mapa y detalle en tres zonas.',
   'land.fotoAlt':
     'Repartidor en bicicleta con mochila térmica amarilla saliendo de una tienda en una esquina',
@@ -34,13 +35,16 @@ export default {
   'land.dS3': 'Recolección confirmada, ruta abierta',
   'land.dS4': 'Código de 4 dígitos en la puerta',
   'land.dS5': 'Entregado, con recibo',
-  'land.dE1': 'El pedido R-2042 entra en la fila con cliente, dirección geocodificada y ventana de 30 minutos.',
+  'land.dE1':
+    'El pedido R-2042 entra en la fila con cliente, dirección geocodificada y ventana de 30 minutos.',
   'land.dE2':
     'El repartidor más cercano recibe el pedido; reasignar a última hora avisa el conflicto.',
-  'land.dE3': 'La app confirma la recolección manteniendo el botón. La posición empieza a enviarse solo ahora.',
+  'land.dE3':
+    'La app confirma la recolección manteniendo el botón. La posición empieza a enviarse solo ahora.',
   'land.dE4':
     'El cliente pasa el código de 4 dígitos. Un código errado cuenta intento; al tercero, el pedido se bloquea.',
-  'land.dE5': 'Código verificado, entrega cerrada. La tarifa se vuelve cobro real y recibo en el historial.',
+  'land.dE5':
+    'Código verificado, entrega cerrada. La tarifa se vuelve cobro real y recibo en el historial.',
   'land.dNext': 'Siguiente paso',
   'land.dStart': 'Empezar la demo',
   'land.dReset': 'Reiniciar la demo',
@@ -50,8 +54,10 @@ export default {
   'land.dErr': 'Código errado. Intento {n} de 3.',
   'land.dLocked':
     'Código bloqueado tras 3 intentos. En el panel, el despacho decide: llamar al cliente, reasignar o cancelar.',
-  'land.dDone': 'Entregado. El recibo queda en el historial con el valor pagado y el tiempo de ruta.',
-  'land.dNote': 'Demostración con la regla real de bloqueo, en la ciudad ficticia de Rota Horizonte.',
+  'land.dDone':
+    'Entregado. El recibo queda en el historial con el valor pagado y el tiempo de ruta.',
+  'land.dNote':
+    'Demostración con la regla real de bloqueo, en la ciudad ficticia de Rota Horizonte.',
   'land.s1k': 'Dos puntas',
   'land.s1h': 'Quien despacha y quien entrega ven la misma entrega.',
   'land.c1k': 'Despacho',

@@ -155,7 +155,11 @@ function wireChrome() {
   $('#banner-ico').innerHTML = icon('semsinal');
   $('#alca-fila').innerHTML = icon('baixo');
   $('#menu-conta').innerHTML = icon('menu');
-  wireCollapse($('#colapsa-fila'), { fechar: t('board.collapse'), abrir: t('board.expand') }, frame);
+  wireCollapse(
+    $('#colapsa-fila'),
+    { fechar: t('board.collapse'), abrir: t('board.expand') },
+    frame,
+  );
   legend();
   menu($('#menu-conta'), () => [
     ...LANGS.map(([code, name]) => ({

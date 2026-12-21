@@ -209,7 +209,8 @@ const FLAGS = { 'pt-BR': ['br', 'PT'], en: ['us', 'EN'], es: ['es', 'ES'] };
 export function langSwitch(host, setLang, current, langs) {
   const [, short] = FLAGS[current] ?? FLAGS.en;
   const label = langs.find(([code]) => code === current)?.[1] ?? current;
-  const img = (code) => `<img class="flag" src="flags/${FLAGS[code][0]}.svg" alt="" width="20" height="15">`;
+  const img = (code) =>
+    `<img class="flag" src="flags/${FLAGS[code][0]}.svg" alt="" width="20" height="15">`;
   const check =
     '<svg class="idioma-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
   host.innerHTML =

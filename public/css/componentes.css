@@ -432,6 +432,78 @@
   }
 }
 
+/* seletor de idioma com bandeiras (flag-icons locais), tooltip próprio sem title= */
+.idioma {
+  position: relative;
+  display: inline-flex;
+}
+.idioma .flag {
+  width: 20px;
+  height: 15px;
+  border-radius: 3px;
+  border: 1px solid #d0d5dd;
+  object-fit: cover;
+  flex: none;
+}
+.idioma-btn {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--asfalto);
+  white-space: nowrap;
+}
+.idioma-btn:hover {
+  background: #f2f4f7;
+}
+.idioma-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  z-index: 60;
+  width: 208px;
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid var(--meio-fio);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgb(16 24 40 / 0.12);
+}
+.idioma-menu button {
+  width: 100%;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--asfalto);
+  text-align: left;
+}
+.idioma-menu button:hover {
+  background: #f2f4f7;
+}
+.idioma-menu button.ativo {
+  background: #f2f4f7;
+  font-weight: 600;
+}
+.idioma-check {
+  margin-left: auto;
+}
+
 /* controles próprios: checkbox/radio desenhados na identidade, sem cara de navegador */
 .check {
   display: flex;

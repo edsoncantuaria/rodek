@@ -22,7 +22,8 @@ export default {
   'land.provaCap': 'Live board: queue, map and detail in three zones.',
   'land.fotoAlt':
     'A courier on a bicycle with a large yellow delivery backpack leaving a store on a street corner',
-  'land.fotoCap': 'A person with the delivery backpack on the street: the Rodek tracks only that leg.',
+  'land.fotoCap':
+    'A person with the delivery backpack on the street: the Rodek tracks only that leg.',
   'land.dk': 'The real rule',
   'land.dh': 'A delivery only closes with the right code.',
   'land.dp':
@@ -33,13 +34,15 @@ export default {
   'land.dS3': 'Pickup confirmed, route open',
   'land.dS4': '4-digit code at the door',
   'land.dS5': 'Delivered, with receipt',
-  'land.dE1': 'Order R-2042 enters the queue with customer, geocoded address and a 30-minute window.',
+  'land.dE1':
+    'Order R-2042 enters the queue with customer, geocoded address and a 30-minute window.',
   'land.dE2':
     'The closest courier gets the order; reassigning at the last minute warns about the conflict.',
   'land.dE3': 'The app confirms pickup by holding the button. Position sharing starts only now.',
   'land.dE4':
-    "The customer gives the 4-digit code. A wrong code counts an attempt; on the third one the order locks.",
-  'land.dE5': 'Code checked, delivery closed. The fee becomes a real charge and a receipt in history.',
+    'The customer gives the 4-digit code. A wrong code counts an attempt; on the third one the order locks.',
+  'land.dE5':
+    'Code checked, delivery closed. The fee becomes a real charge and a receipt in history.',
   'land.dNext': 'Next step',
   'land.dStart': 'Start the demo',
   'land.dReset': 'Restart the demo',
