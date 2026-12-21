@@ -3,23 +3,29 @@
   "slug": "rodek",
   "descricao": "Painel de despacho e app do entregador para last-mile: mapa ao vivo, atribuição, entrega confirmada por código e fila de posição offline.",
   "paleta": [
-    "#14171A asfalto-campo",
-    "#1E2126 superficie-escura",
-    "#F6F8F7 tinta-clara",
-    "#D2380F vermelhao-acao",
-    "#BFD8DE agua-mapa",
-    "#D3DCC6 canteiro-mapa"
+    "#EDF1F4 papel-frio-trabalho",
+    "#17242E tinta-faixa",
+    "#FFFFFF folha",
+    "#16222B tinta-texto",
+    "#1D6FB8 azul-rota-acao",
+    "#227E5B verde-entregue-pago",
+    "#9A6A00 ambar-atraso",
+    "#B3261E vermelho-falha-travado"
   ],
   "fontes": [
-    "Overpass"
+    "Geologica (variável, títulos/valores/código/ETA, tabular)",
+    "Golos Text (variável, interface)"
   ],
-  "forma": "placa de sinalização raio 12 com filete interno e pino em gota, sem sombra difusa",
-  "navegacao": "mapa em tela cheia sem barra superior nem sidebar; fila e inspetor como chapas sobre o mapa; folha inferior única no app do entregador",
+  "forma": "folha operacional hairline raio 6 sem sombra difusa nem filete interno; pinos de parada: marcador quadrado arredondado (coleta), alvo circular (entrega) e gota contida azul-rota (entregador) — fim da placa de sinalização e do pino gota vermelhão",
+  "navegacao": "faixa superior fina tinta #17242E com destinos em texto sem contadores + grade operacional de três zonas: fila colapsável à esquerda (estado persistido), mapa claro ao centro, detalhe sob demanda à direita; celular com abas inferiores próprias e folha inferior no app do entregador",
   "anti_padrao": [
-    "fundo claro genérico",
-    "grade de cards iguais",
-    "trio clonado"
+    "mapa noturno desenhado",
+    "placa de sinalização com filete",
+    "pino gota vermelhão",
+    "hero centralizado com gradiente",
+    "cards SaaS clarinhos repetidos"
   ],
-  "campo": "asfalto escuro dominante com vermelhão contido em ação e sinalização; mapa noturno desenhado",
-  "layout": "Forma: placa de sinalização + pino gota; Navegação: mapa em tela cheia com chapas; Campo: asfalto #14171A; animação-assinatura: pino desliza pela rota deixando rastro, reduced-motion troca direto"
+  "campo": "papel frio azulado dominante no trabalho, faixa tinta-azulada fina na landing e no topo do sistema, azul-rota contido em ação/rota/foco; mapa claro sóbrio com atribuição",
+  "layout": "Quadro de rotas do turno: faixa superior fina tinta em largura total + grade de três zonas (fila colapsável / mapa claro / detalhe sob demanda); landing em faixa tinta com prova de interface real do painel e foto real de rua (CC0), prova interativa da regra do código de 4 dígitos",
+  "movimento": "os 4 dígitos do código assentam como tambor escalonado (padrão digit-roll do 60fps.design reescrito em CSS, nada copiado) e a folha de detalhe desliza da borda (padrão drawer/sheet do transitions.dev reescrito); reduced-motion mostra o estado final estático"
 }

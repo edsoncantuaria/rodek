@@ -1,4 +1,5 @@
 /* Shared skeleton of the pages "list + detail over the map" (history, team). */
+import { wireCollapse } from './colapso.js';
 import { icon } from './icons.js';
 import { esc } from './ui.js';
 import { t } from './i18n.js';
@@ -35,8 +36,8 @@ export function createListDetail(cfg) {
     if (!small())
       return {
         e: rect('.fila').right + 16,
-        d: innerWidth - rect('#inspetor').left + 16,
-        t: 16,
+        d: $('#inspetor').childElementCount ? innerWidth - rect('#inspetor').left + 16 : 16,
+        t: rect('.topo').bottom + 12,
         b: 16,
       };
     const sheet = document.body.dataset.vista === 'fila' ? rect('.fila') : rect('#inspetor');
@@ -46,6 +47,7 @@ export function createListDetail(cfg) {
     const box = cfg.box(state.sel);
     if (box) map.camera(box, margins(), 1.5);
   };
+  wireCollapse($('#colapsa-fila'), { fechar: t('board.collapse'), abrir: t('board.expand') }, frame);
   const view = (v) => {
     document.body.dataset.vista = v;
     document.body.dataset.folha = 'alta';

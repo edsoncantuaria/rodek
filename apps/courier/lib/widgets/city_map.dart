@@ -100,10 +100,10 @@ class _CityPainter extends CustomPainter {
 
   void _streets(Canvas canvas, City map) {
     final casing = Paint()
-      ..color = const Color(0xFF0E1113)
+      ..color = const Color(0xFFC6D0D8)
       ..strokeWidth = 22;
     final street = Paint()
-      ..color = const Color(0xFF454E55)
+      ..color = const Color(0xFFF8FAFC)
       ..strokeWidth = 18;
     const reach = 1200.0;
     for (final paint in [casing, street]) {

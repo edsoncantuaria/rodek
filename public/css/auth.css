@@ -141,7 +141,7 @@
 .idioma-btn {
   min-height: 36px; display: inline-flex; align-items: center; gap: 7px; padding: 0 10px;
   background: #ffffff; border: 1px solid #d0d5dd; border-radius: 6px; cursor: pointer;
-  font: inherit; font-size: 13px; font-weight: 600; color: #1a1d21;
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--asfalto);
 }
 .idioma-btn:hover { background: #f2f4f7; }
 .idioma-menu {
@@ -151,7 +151,7 @@
 .idioma-menu button {
   width: 100%; min-height: 36px; display: flex; align-items: center; gap: 10px; padding: 6px 10px;
   background: none; border: 0; border-radius: 4px; cursor: pointer; font: inherit; font-size: 13px;
-  font-weight: 500; color: #1a1d21; text-align: left;
+  font-weight: 500; color: var(--asfalto); text-align: left;
 }
 .idioma-menu button:hover { background: #f2f4f7; }
 .idioma-menu button.ativo { background: #f2f4f7; font-weight: 600; }

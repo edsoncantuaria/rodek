@@ -1,62 +1,156 @@
-/* Rodek — painel de despacho: mapa em tela cheia, chapas flutuantes, régua de replay */
+/* Rodek — painel de despacho: faixa tinta no topo, grade de três zonas, mapa claro ao centro */
 :root {
   --col-esq: 416px;
   --col-dir: 364px;
+  --faixa: 52px;
   --gap: 16px;
 }
 .painel {
   overflow: hidden;
 }
 
-.coluna-esq {
-  position: absolute;
-  z-index: 10;
-  left: var(--gap);
-  top: var(--gap);
-  bottom: var(--gap);
-  width: var(--col-esq);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  gap: 12px;
-  min-height: 0;
-}
+/* faixa superior fina tinta: destinos em texto, sem contadores */
 .topo {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
+  gap: 8px;
+  height: var(--faixa);
+  padding: 0 var(--e3);
+  background: var(--tinta);
+  color: var(--chapa);
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--tinta-2);
 }
-.nav {
+@media (max-width: 640px) {
+  .topo {
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .topo .nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topo .nav a {
+    padding: 0 8px;
+    font-size: var(--t-micro);
+  }
+}
+.topo .nav {
   display: flex;
   gap: 4px;
 }
-.nav a {
+.topo .nav a {
   position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 8px;
+  padding: 0 10px;
   text-decoration: none;
   font-weight: 600;
-  color: var(--sinal);
+  color: #b9c6d0;
+  white-space: nowrap;
 }
-.nav a[aria-current='page'] {
-  color: var(--asfalto);
+.topo .nav a[aria-current='page'] {
+  color: #fff;
   font-weight: 600;
 }
-.nav a[aria-current='page']::after {
+.topo .nav a[aria-current='page']::after {
   content: '';
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 4px;
+  left: 10px;
+  right: 10px;
+  bottom: 6px;
   height: 2px;
-  background: var(--vermelhao);
+  background: var(--rota);
 }
-.nav a:hover {
-  color: var(--asfalto);
+.topo .nav a:hover {
+  color: #fff;
+}
+
+.coluna-esq {
+  position: absolute;
+  z-index: 10;
+  left: var(--gap);
+  top: calc(var(--faixa) + var(--gap));
+  bottom: var(--gap);
+  width: var(--col-esq);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* fila colapsável: a coluna recolhe para uma faixa estreita de abas (só desktop) */
+@media (min-width: 1101px) {
+  .painel[data-fila='estreita'] .coluna-esq {
+    width: 72px;
+  }
+  .painel[data-fila='estreita'] .fila {
+    align-items: center;
+    padding: 14px 4px 8px;
+  }
+  .painel[data-fila='estreita'] .fila__topo,
+  .painel[data-fila='estreita'] .fila__busca,
+  .painel[data-fila='estreita'] .lista,
+  .painel[data-fila='estreita'] .fila__topo h1,
+  .painel[data-fila='estreita'] .menu-wrap {
+    display: none;
+  }
+  .painel[data-fila='estreita'] .fila .abas {
+    flex-direction: column;
+    gap: 6px;
+    border-bottom: 0;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .painel[data-fila='estreita'] .fila .abas button {
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: var(--raio);
+    border: 1px solid transparent;
+    font-size: 0;
+    position: relative;
+  }
+  .painel[data-fila='estreita'] .fila .abas button .n {
+    font-size: 0.8125rem;
+  }
+  /* tooltip próprio da faixa recolhida (sem title= nativo) */
+  .painel[data-fila='estreita'] .fila .abas button::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    translate: 0 -50%;
+    padding: 4px 8px;
+    background: var(--tinta);
+    color: var(--chapa);
+    border-radius: var(--raio-pequeno);
+    font-size: var(--t-micro);
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+  }
+  .painel[data-fila='estreita'] .fila .abas button:hover::after,
+  .painel[data-fila='estreita'] .fila .abas button:focus-visible::after {
+    opacity: 1;
+  }
+  .painel[data-fila='estreita'] .fila .abas button[aria-selected='true'] {
+    background: var(--rota-campo);
+    border-color: var(--meio-fio);
+  }
+  .painel[data-fila='estreita'] .fila .abas button[aria-selected='true']::after {
+    display: none;
+  }
 }
 
 /* fila */
@@ -149,7 +243,7 @@
   bottom: 10px;
   width: 2px;
   border-radius: 2px;
-  background: var(--vermelhao);
+  background: var(--rota);
 }
 .pedido__id {
   font-weight: 600;
@@ -231,18 +325,21 @@
   width: 55%;
 }
 
-/* inspetor */
+/* inspetor: detalhe sob demanda, desliza da borda direita (padrão drawer reescrito) */
 .inspetor {
   position: absolute;
   z-index: 10;
   right: var(--gap);
-  top: var(--gap);
+  top: calc(var(--faixa) + var(--gap));
   bottom: var(--gap);
   width: var(--col-dir);
   display: flex;
   flex-direction: column;
   min-height: 0;
   padding: 14px 8px 8px;
+}
+.inspetor:empty {
+  display: none;
 }
 .inspetor__corpo {
   flex: 1;
@@ -441,6 +538,10 @@
   display: grid;
   gap: 6px;
 }
+.replay:has(+ .inspetor:empty),
+.painel:has(.inspetor:empty) .replay {
+  right: var(--gap);
+}
 .replay__rodape {
   display: flex;
   align-items: center;
@@ -480,8 +581,8 @@
   bottom: 92px;
 }
 
-/* Chapas do painel no formato placa de sinalização (raio 12 + filete interno). */
+/* folhas da grade operacional: hairline raio 6, sem filete interno nem sombra difusa */
 .painel .chapa {
-  border-radius: 12px;
-  box-shadow: var(--sombra), inset 0 0 0 3px var(--chapa), inset 0 0 0 4px var(--meio-fio-forte);
+  border-radius: var(--raio);
+  border-color: var(--meio-fio);
 }

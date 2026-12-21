@@ -38,18 +38,18 @@ function baseSvg(city) {
   return [
     `<rect x="-900" y="-900" width="3400" height="2800" fill="${shapes.background}"/>`,
     blocks,
-    strokes(shapes.streets, '#101216', 4),
-    strokes(shapes.streets, '#2c323a'),
-    `<path d="${lineD(AVENUE)}" stroke="#6b7683" stroke-width="1.5" stroke-dasharray="14 14"/>`,
-    `<path d="${lineD(shapes.river)}Z" fill="#1d3038" stroke="#33505c" stroke-width="3"/>`,
-    strokes(shapes.bridges, '#101216', 4),
-    strokes(shapes.bridges, '#2c323a'),
+    strokes(shapes.streets, '#c6d0d8', 4),
+    strokes(shapes.streets, '#f8fafc'),
+    `<path d="${lineD(AVENUE)}" stroke="#d9a441" stroke-width="1.5" stroke-dasharray="14 14"/>`,
+    `<path d="${lineD(shapes.river)}Z" fill="#c9ddec" stroke="#a9c2d4" stroke-width="3"/>`,
+    strokes(shapes.bridges, '#c6d0d8', 4),
+    strokes(shapes.bridges, '#f8fafc'),
     labels,
   ].join('');
 }
 
 const MAP_CSS =
-  '.mp-txt{font-family:Overpass,sans-serif;paint-order:stroke;stroke-linejoin:round}.mp-rua{font-size:14px;font-weight:600;letter-spacing:.04em;fill:#9aa6b2;stroke:#14171a;stroke-width:4px}.mp-av{font-size:15px;font-weight:600;letter-spacing:.04em;fill:#c7d0d9;stroke:#14171a;stroke-width:5px}.mp-park{font-size:15px;font-weight:600;fill:#a9bfa0;stroke:#14171a;stroke-width:4px}.mp-rio{font-size:14px;font-weight:600;letter-spacing:.4em;fill:#7fa3b5;stroke:none}';
+  '.mp-txt{font-family:Geologica,sans-serif;paint-order:stroke;stroke-linejoin:round}.mp-rua{font-size:14px;font-weight:600;letter-spacing:.04em;fill:#6b7a87;stroke:#e3e9ee;stroke-width:4px}.mp-av{font-size:15px;font-weight:600;letter-spacing:.04em;fill:#4c5d6b;stroke:#e3e9ee;stroke-width:5px}.mp-park{font-size:15px;font-weight:600;fill:#5d7a52;stroke:#e3e9ee;stroke-width:4px}.mp-rio{font-size:14px;font-weight:600;letter-spacing:.4em;fill:#5e8aa6;stroke:none}';
 
 /** Creates the map inside `container`. `label` is the accessible name. */
 export function createMap(container, city, label) {
@@ -112,7 +112,7 @@ export function createMap(container, city, label) {
         'calc(11px / var(--ks, 1))';
       const plan = el(
         'path',
-        { d: lineD(pts), stroke: active ? '#d2380f' : '#9aa4ae', 'stroke-dasharray': '1 11' },
+        { d: lineD(pts), stroke: active ? '#1d6fb8' : '#9aa4ae', 'stroke-dasharray': '1 11' },
         g,
       );
       plan.style.strokeWidth = 'calc(4px / var(--ks, 1))';
@@ -122,7 +122,7 @@ export function createMap(container, city, label) {
         {
           d: lineD(pts),
           pathLength: '1',
-          stroke: '#d2380f',
+          stroke: '#1d6fb8',
           'stroke-dasharray': '1',
           'stroke-dashoffset': String(1 - progress),
         },

@@ -4,6 +4,8 @@ export default {
   'board.newOrder': 'Nuevo pedido',
   'board.newFirstOrder': 'Crear el primer pedido',
   'board.moreQueue': 'Más opciones de la cola',
+  'board.collapse': 'Contraer la fila y dar espacio al mapa',
+  'board.expand': 'Expandir la fila',
   'board.toggleSheet': 'Contraer o expandir la lista',
   'board.toggleDetail': 'Contraer o expandir el detalle',
   'board.searchLabel': 'Buscar pedido, cliente o repartidor',

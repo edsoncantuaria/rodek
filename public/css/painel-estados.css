@@ -4,7 +4,7 @@
   position: absolute;
   z-index: 12;
   left: 50%;
-  top: var(--gap);
+  top: calc(var(--faixa) + var(--gap));
   transform: translateX(-50%);
   max-width: min(560px, calc(100vw - 32px));
   padding: 12px 18px;
@@ -15,7 +15,10 @@
 
 .mapa-ctrl.pos {
   right: calc(var(--col-dir) + var(--gap) * 2);
-  top: var(--gap);
+  top: calc(var(--faixa) + var(--gap));
+}
+.painel:has(.inspetor:empty) .mapa-ctrl.pos {
+  right: var(--gap);
 }
 .legenda.pos {
   right: calc(var(--col-dir) + var(--gap) * 2);
@@ -30,19 +33,13 @@
   .coluna-esq {
     right: var(--gap);
     width: auto;
-    top: var(--gap);
+    top: calc(var(--faixa) + var(--gap));
     bottom: var(--gap);
     pointer-events: none;
     display: block;
   }
   .coluna-esq > * {
     pointer-events: auto;
-  }
-  .topo {
-    position: absolute;
-    left: 0;
-    top: 0;
-    padding: 4px 14px;
   }
   .nav a {
     padding: 0 6px;

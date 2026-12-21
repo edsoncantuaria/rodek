@@ -8,7 +8,7 @@ const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 export const logoMark = () =>
-  '<svg viewBox="0 0 28 34" aria-hidden="true"><path d="M14 33C7 25 2 20.5 2 13.5a12 12 0 0 1 24 0C26 20.5 21 25 14 33z" fill="#d2380f"/><circle cx="14" cy="13.5" r="6.6" fill="#ffffff"/><path d="M14 13.5 18.5 9" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="13.5" r="1.9" fill="#1a1d21"/></svg>';
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1D6FB8"/><path d="M11.4 20.6a1.4 1.4 0 0 0 1.2 0l5.2-3a1.4 1.4 0 0 0 .7-1.2V8.6a1.4 1.4 0 0 0-.7-1.2l-5.2-3a1.4 1.4 0 0 0-1.2 0l-5.2 3a1.4 1.4 0 0 0-.7 1.2v7.8a1.4 1.4 0 0 0 .7 1.2z" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20.4V12" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/><path d="M4.4 7.6 12 12l7.6-4.4" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m13.6 16.4 2.1 2.1 3.6-3.6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const CLOSE_ALL = 'rodek:close-popovers';
 
@@ -213,7 +213,7 @@ export function langSwitch(host, setLang, current, langs) {
   const check =
     '<svg class="idioma-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
   host.innerHTML =
-    `<button type="button" class="idioma-btn" aria-haspopup="menu" aria-expanded="false" aria-label="${short}, ${esc(label)}">${img(current)}${short}` +
+    `<button type="button" class="idioma-btn" aria-haspopup="menu" aria-expanded="false" aria-label="${short}, ${esc(label)}">${img(current)}<span class="idioma-cod">${short}</span>` +
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
     '<div class="idioma-menu" role="menu" hidden>' +
     langs

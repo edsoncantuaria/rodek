@@ -25,6 +25,8 @@
     "predev": "node scripts/vendor.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/geologica": "5.3.1",
+    "@fontsource-variable/golos-text": "5.3.1",
     "@fontsource-variable/overpass": "^5.3.1",
     "drizzle-orm": "^0.44.0",
     "hono": "^4.8.0",
@@ -40,6 +42,7 @@
     "drizzle-kit": "^0.31.0",
     "eslint": "^9.28.0",
     "globals": "^16.2.0",
+    "lucide-static": "^1.94.0",
     "miniflare": "^4.20250604.0",
     "prettier": "^3.5.0",
     "tsx": "^4.19.0",

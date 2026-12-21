@@ -13,12 +13,12 @@ body {
   font-size: var(--t-corpo);
   line-height: 1.45;
   color: var(--asfalto);
-  background: var(--concreto);
+  background: var(--campo);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 ::selection {
-  background: #e8ebee;
+  background: var(--rota-campo);
   color: var(--asfalto);
 }
 h1,
@@ -54,7 +54,7 @@ textarea {
   color: inherit;
 }
 :focus-visible {
-  outline: 2px solid var(--vermelhao);
+  outline: 2px solid var(--rota);
   outline-offset: 2px;
 }
 .sr-only {
@@ -74,18 +74,21 @@ textarea {
 
 /* tipografia */
 .display {
+  font-family: var(--fonte-titulo);
   font-size: var(--t-display);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
 .h2 {
+  font-family: var(--fonte-titulo);
   font-size: var(--t-h2);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
 .h3 {
+  font-family: var(--fonte-titulo);
   font-size: var(--t-h3);
   font-weight: 600;
   line-height: 1.15;
@@ -108,36 +111,35 @@ textarea {
   color: var(--sinal);
 }
 .num {
+  font-family: var(--fonte-titulo);
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
 }
 
-/* chapa: placa de borda simples com sombra suave */
+/* chapa: folha operacional de hairline, raio 6, sem sombra difusa */
 .chapa {
   position: relative;
   background: var(--chapa);
   color: var(--asfalto);
   border: 1px solid var(--meio-fio);
   border-radius: var(--raio);
-  box-shadow: var(--sombra);
 }
 .chapa--solida {
   background: var(--chapa);
 }
 .placa {
-  /* placa de sinalização: filete duplo */
+  /* folha de folha de turno: hairline simples (nome antigo mantido por compatibilidade) */
   position: relative;
   background: var(--chapa);
   color: var(--asfalto);
   border: 1px solid var(--meio-fio);
-  border-radius: 12px;
-  box-shadow: var(--sombra), inset 0 0 0 3px var(--chapa), inset 0 0 0 4px var(--meio-fio-forte);
+  border-radius: var(--raio);
 }
 .placa--escura {
   background: var(--chapa);
   color: var(--asfalto);
   border-color: var(--meio-fio);
-  border-top: 2px solid var(--vermelhao);
+  border-top: 2px solid var(--rota);
 }
 
 /* botão: gramática única — placa de borda simples */
@@ -168,13 +170,13 @@ textarea {
   transform: translateY(1px) scale(0.99);
 }
 .btn--acao {
-  background: var(--vermelhao);
-  border-color: var(--vermelhao-escuro);
+  background: var(--rota);
+  border-color: var(--rota-escuro);
   color: #fff;
 }
 .btn--acao:hover {
-  background: var(--vermelhao-escuro);
-  border-color: var(--vermelhao-escuro);
+  background: var(--rota-escuro);
+  border-color: var(--rota-escuro);
 }
 .btn--acao:focus-visible {
   outline-color: var(--asfalto);
@@ -263,7 +265,7 @@ textarea {
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: var(--vermelhao);
+  background: var(--rota);
 }
 .abas .n {
   font-weight: 600;
@@ -309,18 +311,18 @@ textarea {
 .campo select:focus-visible,
 .campo textarea:focus-visible {
   outline-offset: 0;
-  border-color: var(--asfalto);
+  border-color: var(--rota);
 }
 .campo [aria-invalid='true'] {
-  border-color: var(--aviso);
-  box-shadow: inset 0 0 0 1px var(--aviso);
+  border-color: var(--erro);
+  box-shadow: inset 0 0 0 1px var(--erro);
 }
 .campo .erro {
   display: none;
   align-items: flex-start;
   gap: 6px;
   font-size: var(--t-micro);
-  color: var(--aviso);
+  color: var(--erro);
   font-weight: 600;
 }
 .campo [aria-invalid='true'] ~ .erro {

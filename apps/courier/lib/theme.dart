@@ -1,39 +1,42 @@
 import 'package:flutter/material.dart';
 
-/// Tokens shared with the web app (public/css/tokens.css).
+/// Tokens shared with the web app (public/css/tokens.css): cold work paper,
+/// ink text, route-blue action; green/amber/red only as semantics.
 abstract final class Tone {
-  static const field = Color(0xFF14171A);
-  static const concrete = Color(0xFFC9CFCB);
-  static const plate = Color(0xFFF2F4F3);
-  static const asphalt = Color(0xFF15181B);
-  static const sign = Color(0xFF566067);
-  static const curb = Color(0xFFC9CFD1);
-  static const action = Color(0xFFD2380F);
-  static const actionPressed = Color(0xFFA62A0A);
-  static const water = Color(0xFF1E4854);
-  static const delivered = Color(0xFF1F7A55);
-  static const late = Color(0xFF8A5E00);
+  static const field = Color(0xFFEDF1F4);
+  static const concrete = Color(0xFFE2E8EE);
+  static const plate = Color(0xFFFFFFFF);
+  static const asphalt = Color(0xFF16222B);
+  static const sign = Color(0xFF5C6B78);
+  static const curb = Color(0xFFB9C4CD);
+  static const ink = Color(0xFF17242E);
+  static const action = Color(0xFF1D6FB8);
+  static const actionPressed = Color(0xFF155A96);
+  static const water = Color(0xFFC9DDEC);
+  static const delivered = Color(0xFF227E5B);
+  static const late = Color(0xFF9A6A00);
+  static const failure = Color(0xFFB3261E);
 }
 
 ThemeData rodekTheme() {
   final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(6));
   const button = Size(48, 52);
   const label = TextStyle(
-    fontFamily: 'Overpass',
+    fontFamily: 'Geologica',
     fontSize: 16,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w600,
   );
   return ThemeData(
     useMaterial3: true,
-    fontFamily: 'Overpass',
-    scaffoldBackgroundColor: Tone.concrete,
+    fontFamily: 'Geologica',
+    scaffoldBackgroundColor: Tone.field,
     colorScheme: const ColorScheme.light(
       primary: Tone.action,
       onPrimary: Colors.white,
       surface: Tone.plate,
       onSurface: Tone.asphalt,
       outline: Tone.curb,
-      error: Tone.action,
+      error: Tone.failure,
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(

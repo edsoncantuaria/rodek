@@ -256,14 +256,14 @@
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
-  background: var(--vermelhao);
-  border: 1px solid var(--vermelhao-escuro);
+  background: var(--rota);
+  border: 1px solid var(--rota-escuro);
   border-radius: var(--raio-pequeno);
 }
 .segurar .enche {
   position: absolute;
   inset: 0;
-  background: var(--vermelhao-escuro);
+  background: var(--rota-escuro);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 160ms var(--curva);
