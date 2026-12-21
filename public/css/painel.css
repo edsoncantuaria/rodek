@@ -201,10 +201,10 @@
 }
 /* Atraso é a exceção acionável da fila: salta aos olhos quando há algum. */
 .fila .abas button.aba--atraso {
-  color: var(--vermelhao);
+  color: var(--erro);
 }
 .fila .abas button.aba--atraso .n {
-  color: var(--vermelhao);
+  color: var(--erro);
 }
 .lista {
   flex: 1;

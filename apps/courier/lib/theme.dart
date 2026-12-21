@@ -38,6 +38,21 @@ ThemeData rodekTheme() {
       outline: Tone.curb,
       error: Tone.failure,
     ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: Tone.plate,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(6),
+        side: const BorderSide(color: Tone.curb),
+      ),
+      titleTextStyle: const TextStyle(
+        fontFamily: 'Geologica',
+        fontSize: 18,
+        fontWeight: FontWeight.w600,
+        color: Tone.asphalt,
+      ),
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         shape: shape,
