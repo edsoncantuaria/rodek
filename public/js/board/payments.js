@@ -10,9 +10,11 @@ import { S } from './state.js';
 
 const enabled = () => !!S.payments?.enabled;
 
-/** Block in the inspector body: what the fee is and how much was already paid. */
+/** Block in the inspector body: what the fee is and how much was already paid.
+ * Canceled orders keep showing what was already paid: the money was charged and stays put. */
 export function chargeHtml(o) {
-  if (!enabled() || o.storedStatus === 'canceled') return '';
+  if (!enabled()) return '';
+  if (o.storedStatus === 'canceled' && !(o.paidCents > 0)) return '';
   const { feeCents, currency } = S.payments;
   const paid = Math.min(o.paidCents ?? 0, feeCents);
   const line =
@@ -85,14 +87,19 @@ export function openCharge(order, done) {
   const sync = () => (installments.el.hidden = methodOf(m.el) !== 'card');
   m.el.querySelectorAll('.segmentado [data-m]').forEach((b) =>
     b.addEventListener('click', () => {
-      m.el.querySelectorAll('.segmentado [data-m]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      m.el
+        .querySelectorAll('.segmentado [data-m]')
+        .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       sync();
     }),
   );
   m.el.querySelectorAll('[data-passo]').forEach((b) =>
     b.addEventListener('click', () => {
       const input = m.el.querySelector('#pay-amount');
-      const next = Math.min(remaining / 100, Math.max(0.5, Number(input.value) + Number(b.dataset.passo)));
+      const next = Math.min(
+        remaining / 100,
+        Math.max(0.5, Number(input.value) + Number(b.dataset.passo)),
+      );
       input.value = next.toFixed(2);
     }),
   );
@@ -101,7 +108,8 @@ export function openCharge(order, done) {
   sync();
 }
 
-const methodOf = (box) => box.querySelector('.segmentado [aria-pressed="true"]')?.dataset.m ?? 'pix';
+const methodOf = (box) =>
+  box.querySelector('.segmentado [aria-pressed="true"]')?.dataset.m ?? 'pix';
 
 /** What the dispatcher sees after the charge is created: Pix code or the hosted checkout. */
 function paymentReady(payment, order) {

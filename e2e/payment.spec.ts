@@ -91,7 +91,7 @@ test('sends card charges to the hosted checkout with installments', async ({ pag
   await createOrderInUi(page);
   await page.locator('#lista .pedido').first().click();
   await page.getByRole('button', { name: 'Cobrar entrega' }).click();
-  await page.getByLabel('Cartão (até 12x)').check();
+  await page.getByRole('button', { name: 'Cartão (até 12x)' }).click();
   await page.getByRole('combobox', { name: 'Parcelas' }).click();
   await page.getByRole('option', { name: '3x' }).click();
   const popup = page.waitForEvent('popup');
